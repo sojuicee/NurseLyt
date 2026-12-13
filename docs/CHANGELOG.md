@@ -1,3 +1,19 @@
+# V1.4.10 — Practice question revisions
+
+- Rewrote all 247 concept-recall items to test a specific finding, decision or distinction. Reworked 10 additional items with repeated wording or weak distractors.
+- Distributed the correct choices across all four answer positions and retained answer shuffling during practice.
+- Preserved question IDs for bookmarks, missed items and scheduled review. Previous answers resolve to their original choices and key. New attempts, retries and unanswered questions in saved sessions use the new wording.
+- Made search tolerant of straight, curly and omitted apostrophes in names such as Conn’s disease.
+
+# V1.4.9 — Search, practice and progress recovery
+
+- Load the app scripts in parallel with the study data and prepare searchable text only when needed.
+- Reuse the question list and timer during an exam. Check the deadline before accepting input and keep the last NCLEX answer editable when a student cancels submission.
+- Clear stale difficulty filters when opening a drill from notes or progress.
+- Save one snapshot when starting an exam or resetting appearance. Opening or closing an idle tab no longer writes progress over a newer session.
+- Check section scores and saved breaks before restoring a backup. Recover missing local progress from the IndexedDB mirror.
+- Check the offline file list with one cache query. Validate package and boot versions in the release tests.
+
 # V1.4.8 — Clean source and release tooling
 
 - Retain uploaded readable source formatting and unchanged educational data.

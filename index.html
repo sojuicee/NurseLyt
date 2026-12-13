@@ -7,12 +7,14 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#854124" />
-    <title>BoardReady | Reviewer 2026–2027</title>
+    <title>BoardReady | Reviewer 2026 - 2027</title>
     <meta
       name="description"
       content="BoardReady is an independent nursing study tool for PNLE, NCLEX-RN and mock board preparation, with practice questions, rationales and progress tracking."
     />
     <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="preload" href="./js/app.js" as="script" />
+    <link rel="preload" href="./js/pwa.js" as="script" fetchpriority="low" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
     <link rel="icon" href="./assets/icons/icon-192.png" />
@@ -25,7 +27,7 @@
       <div class="top">
         <button class="brand" onclick="go('home')">
           <span class="mark">✚</span
-          ><span>BoardReady<small>REVIEWER · 2026–2027</small></span>
+          ><span>BoardReady<small>REVIEWER · 2026 - 2027</small></span>
         </button>
         <nav aria-label="Main navigation">
           <button data-page="home" onclick="go('home')">Home</button
@@ -60,7 +62,7 @@
       <p class="muted" id="loading">Opening BoardReady…</p>
     </main>
     <footer>
-      Created by @joshoucreates_ · BoardReady Reviewer · 2026–2027 · V1.4.8
+      Created by @joshoucreates_ · BoardReady Reviewer · 2026 - 2027 · V1.4.10
     </footer>
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
       <button data-page="home" onclick="go('home')">Home</button
@@ -93,8 +95,8 @@
         }
       };
     </script>
-    <script defer src="./data/content.js" onerror="BRStartFailure()"></script>
     <script defer src="./js/storage.js" onerror="BRStartFailure()"></script>
+    <script defer src="./data/content.js" onerror="BRStartFailure()"></script>
     <script defer src="./js/boot.js" onerror="BRStartFailure()"></script>
   </body>
 </html>

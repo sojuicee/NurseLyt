@@ -37,6 +37,7 @@ const caches = {
       addAll: async (rs) => {
         for (const r of rs) m.set(r.url, response(r));
       },
+      keys: async () => [...m.keys()].map((url) => new Request(url)),
       match: async (u) => m.get(typeof u === "string" ? u : u.url)?.clone(),
       put: async (u, r) => m.set(u, r),
     };
@@ -105,6 +106,18 @@ async function ready(e) {
     ).includes("BOARDREADY_DATA"),
   );
   assert.equal(fetches, 0);
+  const deepLink = { ...req(scope), url: scope + "index.html?from=home" };
+  assert.match(
+    await (await event(a, "fetch", { request: deepLink })).text(),
+    /BoardReady/,
+  );
+  for (const request of [
+    req(scope + "other.js"),
+    { ...req(scope), method: "POST" },
+    req(scope + "js/app.js?unverified"),
+  ]) {
+    assert.equal(await event(a, "fetch", { request }), undefined);
+  }
   assert.equal(
     await event(a, "fetch", { request: req("https://external.invalid/") }),
     undefined,
@@ -131,6 +144,7 @@ async function ready(e) {
   );
   const store = [...stores.values()][0];
   store.delete(scope + "data/content.js");
+  store.set(scope + "other.js", new Response("unrelated"));
   assert(!(await ready(b)).ready);
   corrupt = "data/content.js";
   await assert.rejects(

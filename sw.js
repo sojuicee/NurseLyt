@@ -1,13 +1,13 @@
 /* BoardReady offline shell. Every release must have a new RELEASE and refreshed integrity hashes. */
-const RELEASE = "1.4.8";
+const RELEASE = "1.4.10";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
 const ASSETS = {
-  "./index.html": "sha256-tFXiNPEUv1XBbCBMS5zoMjdLn8v8Ojq+PlGBANX7RCI=",
+  "./index.html": "sha256-b+Se1gePhEt8jKEHOWhfueL/T/jIkEO+G5s6VNWtT9Q=",
   "./css/styles.css": "sha256-aXVirSZkO+4TLml/NRqA4LWdgTShN4+AHe4ymX07SIU=",
-  "./data/content.js": "sha256-gvvkP2CNaQ8A5Exnzh4UzGESqBk4aNAGwjTRsNaiDuQ=",
-  "./js/storage.js": "sha256-hSZJ+CA3KSkw4IdJfPNgf271gFZiZBb5nKci/EFwoZY=",
-  "./js/boot.js": "sha256-M137DEekVgqpxC53z3YdaTZXZFIEQkrJjqsg5lUgKuE=",
-  "./js/app.js": "sha256-vEWLJNHckc2M7IadJ0AeKr2PLkyUlEBeRBdDbMCCif4=",
+  "./data/content.js": "sha256-vgcQ7pC+oDQnzYZEB7WZlqT53J2NouUJj0MUfpgpy8E=",
+  "./js/storage.js": "sha256-isF6Dr8T5HMnbbt775Nw3C0kaUZ+8q5J9HzjxKdJLRQ=",
+  "./js/boot.js": "sha256-vb4NPCs2LlHKxIXwSrVT/8g7y12eAPJ6X0fu5zmcE18=",
+  "./js/app.js": "sha256-UB7xK+mToc/LnJnFtLC4uXOiJaHjgFRNDl4/r3g5+1E=",
   "./js/pwa.js": "sha256-eXuJXbVvKsPBk+5ENpR0NCez+AsLTjq0/hwJF7RLlIg=",
   "./manifest.webmanifest": "sha256-onEjjTiNFGpweaedw6/Q1RmVfjbxPeowiIQgLhNAQTE=",
   "./assets/icons/icon-192.png": "sha256-l797cdqevTiSYyoXiyhFPG+79P2qX+GCm/72/MVqcEY=",
@@ -15,18 +15,14 @@ const ASSETS = {
   "./assets/icons/apple-touch-icon.png": "sha256-kpG+K31ht295/Qg8M8NXhg5LmarzYx8s2svbMAJRnYg=",
   "./assets/icons/maskable-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8="
 };
-const REVISION = "e6cad333bbd8183b";
+const REVISION = "69bb1ea60015e1dc";
 const CACHE = PREFIX + RELEASE + ":" + REVISION;
-const URLS = Object.keys(ASSETS).map(
-    (p) => new URL(p, self.registration.scope).href,
-  ),
-  INDEX = URLS[0];
+const SCOPE = new URL(self.registration.scope);
+const INDEX = new URL("./index.html", SCOPE);
 const INTEGRITY = new Map(
-  Object.keys(ASSETS).map((p) => [
-    new URL(p, self.registration.scope).href,
-    ASSETS[p],
-  ]),
+  Object.entries(ASSETS).map(([path, hash]) => [new URL(path, SCOPE).href, hash]),
 );
+const URLS = [...INTEGRITY.keys()];
 function verifiedRequest(url) {
   return new Request(url, { cache: "reload", integrity: INTEGRITY.get(url) });
 }
@@ -59,23 +55,23 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const scope = new URL(self.registration.scope);
   const isEntry =
     req.mode === "navigate" &&
-    (url.pathname === scope.pathname ||
-      url.pathname === new URL(INDEX).pathname);
-  if (!isEntry && !URLS.includes(url.href)) return;
+    (url.pathname === SCOPE.pathname || url.pathname === INDEX.pathname);
+  if (!isEntry && !INTEGRITY.has(url.href)) return;
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE),
-        key = isEntry ? INDEX : url.href,
+        key = isEntry ? INDEX.href : url.href,
         hit = await cache.match(key);
       if (hit) return hit;
       const response = await fetch(verifiedRequest(key));
       if (!response.ok) throw Error("Required release file unavailable");
       try {
         await cache.put(key, response.clone());
-      } catch (e) {}
+      } catch (error) {
+        console.warn("BoardReady could not cache the repaired asset.", error);
+      }
       return response;
     })(),
   );
@@ -86,10 +82,11 @@ self.addEventListener("message", (event) => {
   event.waitUntil(
     (async () => {
       try {
-        const cache = await caches.open(CACHE),
-          matches = await Promise.all(URLS.map((url) => cache.match(url)));
+        const cache = await caches.open(CACHE);
+        const keys = await cache.keys();
+        const cached = new Set(keys.map((request) => request.url));
         event.ports[0].postMessage({
-          ready: matches.every(Boolean),
+          ready: URLS.every((url) => cached.has(url)),
           release: RELEASE,
         });
       } catch (e) {

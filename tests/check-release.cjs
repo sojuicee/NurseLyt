@@ -58,6 +58,10 @@ try {
     /window\s*\.\s*BRAppRelease\s*=\s*(["'])([^"']+)\1/,
   );
   assert(appRelease && appRelease[2] === release, "App version mismatch");
+  assert.equal(JSON.parse(read("package.json")).version, release);
+  const boot = read("js/boot.js").toString();
+  const expected = boot.match(/BRAppRelease\s*!==\s*["']([^"']+)["']/);
+  assert.equal(expected?.[1], release, "Boot version mismatch");
   for (const file of [
     "data/content.js",
     "js/storage.js",
@@ -69,9 +73,7 @@ try {
   }
   for (const file of ["js/app.js", "js/pwa.js"]) {
     assert(
-      read("js/boot.js")
-        .toString()
-        .includes("./" + file),
+      boot.includes("./" + file),
       "Missing boot dependency: " + file,
     );
   }

@@ -179,28 +179,67 @@ const auditWarnings = {
 for (const q of BASE)
   if (auditWarnings[q.id])
     q.warning = [q.warning, auditWarnings[q.id]].filter(Boolean).join(" ");
-const allQuestions = [
-  ...BASE,
-  ...(Array.isArray(state.imports) ? state.imports : []),
-];
-const map = new Map(allQuestions.map((q) => [q.id, q])),
+const map = new Map(),
   unique = new Map(),
   aliases = new Map();
-for (const q of allQuestions) {
-  const key = questionKey(q);
+function registerQuestion(q, key = questionKey(q)) {
+  map.set(q.id, q);
   if (!unique.has(key)) unique.set(key, q);
   aliases.set(q.id, unique.get(key).id);
 }
+for (const q of BASE) registerQuestion(q);
+if (Array.isArray(state.imports))
+  for (const q of state.imports) registerQuestion(q);
 let BANK = [...unique.values()];
-const searchText = (q) =>
-  norm([q.q, q.topic, q.rationale, q.context, ...q.options].join(" "));
-const bankIndex = new Map(BANK.map((q) => [q.id, searchText(q)]));
-const noteIndex = new Map(
-  NOTES.map((n) => [
-    n.id,
-    norm([n.topic, n.definition, n.section, ...n.bullets].join(" ")),
-  ]),
+// Earlier attempts stored option indices. Resolve their original text and key
+// from the notes that supplied the old choices, without adding them to BANK.
+const previousQuestions = new Map(
+  Object.entries(window.BOARDREADY_DATA?.previousQuestions || {}),
 );
+const notesById = new Map(NOTES.map((note) => [note.id, note]));
+for (const [id, noteIds] of Object.entries(
+  window.BOARDREADY_DATA?.previousRecallNotes || {},
+)) {
+  const notes = noteIds.map((noteId) => notesById.get(noteId));
+  previousQuestions.set(id, {
+    q: `Which description matches ${notes[0].topic}?`,
+    options: notes.map((note) => note.definition),
+    answers: [0],
+    rationale: notes[0].definition,
+  });
+}
+function questionForItem(item) {
+  const current = map.get(item.id);
+  if (item.revision || !previousQuestions.has(item.id)) return current;
+  return { ...current, ...previousQuestions.get(item.id) };
+}
+function updateUnanswered(session) {
+  for (const section of session?.sections || []) {
+    for (const item of section.items) {
+      if (
+        !item.revision &&
+        !item.locked &&
+        !item.selected.length &&
+        previousQuestions.has(item.id)
+      ) {
+        item.revision = map.get(item.id).revision;
+      }
+    }
+  }
+}
+updateUnanswered(state.session);
+const searchQuery = (text) => norm(text).replace(/['’]/g, "");
+// A restored question can reuse an ID with different text. Cache by object.
+const searchIndex = new WeakMap();
+function searchText(item) {
+  if (!searchIndex.has(item)) {
+    const fields = item.options
+      ? [item.q, item.topic, item.rationale, item.context, ...item.options]
+      : [item.topic, item.definition, item.section, ...item.bullets];
+    searchIndex.set(item, searchQuery(fields.join(" ")));
+  }
+  return searchIndex.get(item);
+}
 const formatCount = (n) => n.toLocaleString("en-US");
 const canonical = (id) => aliases.get(id) || id;
 for (const field of ["bookmarks", "missed"]) {
@@ -227,8 +266,8 @@ function recordItem(it) {
   const id = canonical(it.id),
     st = state.itemStats[id] || { attempts: 0, right: 0, lastCorrect: false };
   st.attempts++;
-  if (correct(it)) st.right++;
   st.lastCorrect = correct(it);
+  if (st.lastCorrect) st.right++;
   state.itemStats[id] = st;
   if (!migrating) updateSchedule(id, it, st.lastCorrect);
 }
@@ -240,8 +279,6 @@ if (!state.statsMigrated) {
   state.statsMigrated = true;
 }
 migrating = false;
-const answeredCount = () =>
-  BANK.filter((q) => state.itemStats[q.id]?.attempts > 0).length;
 const difficultyOf = (q) =>
   q.difficulty ||
   (q.kind === "concept recall"
@@ -259,18 +296,23 @@ function sourceInfo(q) {
     : "";
 }
 function progressSummary() {
-  return [...NPS, "NCLEX"].map((np) => {
-    const qs = BANK.filter((q) => q.np === np),
-      seen = qs.filter((q) => state.itemStats[q.id]?.attempts > 0),
-      right = seen.filter((q) => state.itemStats[q.id].lastCorrect).length;
-    return {
-      np,
-      total: qs.length,
-      seen: seen.length,
-      right,
-      accuracy: pct(right, seen.length),
-    };
-  });
+  const subjects = Object.fromEntries(
+    Object.keys(TITLES).map((np) => [np, { np, total: 0, seen: 0, right: 0 }]),
+  );
+  for (const q of BANK) {
+    const row = subjects[q.np];
+    if (!row) continue;
+    row.total++;
+    const stats = state.itemStats[q.id];
+    if (stats?.attempts > 0) {
+      row.seen++;
+      if (stats.lastCorrect) row.right++;
+    }
+  }
+  return Object.values(subjects).map((row) => ({
+    ...row,
+    accuracy: pct(row.right, row.seen),
+  }));
 }
 let page = "home",
   timer = null,
@@ -282,13 +324,26 @@ function save() {
     if (window.BRStorage) {
       persist = window.BRStorage.save(state, function (ok) {
         persist = ok;
+        updateSaveNotice();
       });
-      return;
+    } else {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      persist = true;
     }
-    localStorage.setItem(KEY, JSON.stringify(state));
-    persist = true;
   } catch (e) {
     persist = false;
+  }
+  updateSaveNotice();
+}
+function updateSaveNotice() {
+  const notice = $("#save-notice");
+  if (persist || !["home", "history", "exam"].includes(page)) {
+    notice?.remove();
+  } else if (!notice) {
+    app.insertAdjacentHTML(
+      "afterbegin",
+      '<div id="save-notice" class="notice" role="status"><b>Progress may not be saved:</b> Keep BoardReady open to retain your current session. Back up your progress in Settings if this viewer supports downloads.</div>',
+    );
   }
 }
 function esc(s) {
@@ -331,11 +386,9 @@ function paint(html) {
     (window.BRPWA && ["home", "settings"].includes(page)
       ? window.BRPWA.markup()
       : "") +
-    (!persist && ["home", "history", "exam"].includes(page)
-      ? '<div class="notice" role="status"><b>Progress may not be saved:</b> Keep BoardReady open to retain your current session. Back up your progress in Settings if this viewer supports downloads.</div>'
-      : "") +
     html +
     footer();
+  updateSaveNotice();
   document.querySelectorAll("nav button").forEach((b) => {
     const active =
       b.dataset.page === page ||
@@ -463,16 +516,15 @@ function safeQuestions() {
   return BANK.filter((q) => !q.warning);
 }
 function dueQuestions() {
+  const today = dayKey();
   return safeQuestions()
-    .filter(
-      (q) => state.reviewPlan[q.id] && state.reviewPlan[q.id].due <= dayKey(),
-    )
+    .filter((q) => state.reviewPlan[q.id]?.due <= today)
     .sort((a, b) =>
       state.reviewPlan[a.id].due.localeCompare(state.reviewPlan[b.id].due),
     );
 }
-function weakest() {
-  return progressSummary()
+function weakest(summary = progressSummary()) {
+  return summary
     .filter((x) => x.seen >= 5)
     .sort((a, b) => a.accuracy - b.accuracy || b.seen - a.seen)[0];
 }
@@ -558,9 +610,8 @@ function setPref(k, v) {
   }
 }
 function resetAppearance() {
+  Object.assign(state.preferences, { theme: "light", text: "normal" });
   setPref("preset", "earthy");
-  setPref("theme", "light");
-  setPref("text", "normal");
   const a = $("#appearancemode"),
     t = $("#appearancetext");
   if (a) a.value = "light";
@@ -575,6 +626,7 @@ function confidenceMarkup(it) {
   return `<div class="confidence"><b>How sure are you? <small>(Optional)</small></b><div class="flex" style="margin-top:8px">${["confident", "unsure", "guessed"].map((c) => `<button class="btn secondary" aria-pressed="${it.confidence === c}" onclick="setConfidence('${c}')">${c[0].toUpperCase() + c.slice(1)}</button>`).join("")}</div><small>Helps choose when to review this question again.</small></div>`;
 }
 function setConfidence(c) {
+  if (timeExpired()) return;
   const { it } = get();
   if (!it.locked) {
     it.confidence = c;
@@ -603,10 +655,11 @@ function dashboardProgress() {
     )}</div><div class="between"><small>${streak()} day study streak</small><small>${d.answered ? pct(d.right, d.answered) + "% correct today" : "No answers recorded today"}</small></div><div class="between"><small>Last 7 days: ${weekN} answered</small><small>${weekN ? pct(weekRight, weekN) + "% correct" : "No weekly scores yet"}</small></div><p class="helptext">Counts answered, scored questions in completed sessions since this update. Older scores remain in attempt history.</p></div>`;
 }
 function home() {
-  const weak = weakest(),
+  const summary = progressSummary(),
+    weak = weakest(summary),
     due = dueQuestions().length,
     last = state.history[0],
-    answered = answeredCount();
+    answered = summary.reduce((sum, row) => sum + row.seen, 0);
   paint(
     `<section class="hero"><div><div class="eyebrow">Nursing board preparation</div><h1>Study with purpose.</h1><p>Review nursing concepts, practice questions and prepare for PNLE, NCLEX and mock boards at your own pace.</p><div class="flex">${state.session ? btn("Continue saved session", "go('exam')") : btn("Start smart practice", "startSmart()")}${btn("Choose practice mode", "go('practice')", "secondary")}</div></div><aside>${goalMarkup()}<div class="between" style="margin-top:15px"><small>${streak()} day study streak</small><small>${due} due for review</small></div>${due ? btn("Review due questions", "startSmart('due')", "secondary") : ""}</aside></section><div class="stats"><div class="stat"><b>${formatCount(BANK.length)}</b><span>Practice questions</span></div><div class="stat"><b>${formatCount(NOTES.length)}</b><span>Study topics</span></div><div class="stat"><b>${last ? last.percent + "%" : "—"}</b><span>Last practice score</span></div></div><h2 class="section">What would you like to do?</h2><div class="homeactions">${tile("STUDY", "Study notes", "Read explanations and review nursing concepts by subject.", "Open study notes", "go('review')")}${tile("PRACTICE", "Quick practice", "Answer a short set of questions with explanations.", "Start quick practice", "startSmart('quick')")}${tile("EXAMS", "Mock boards & exams", "Choose PNLE, NCLEX or a focused mock board.", "Choose an exam", "go('practice')")}${tile("QUESTIONS", "Question library", "Search topics, find unanswered questions or review bookmarks.", "Browse questions", "openBank()")}</div><div class="card section"><h2>Continue learning</h2><p>${formatCount(answered)} of ${formatCount(BANK.length)} questions answered.</p><div class="progress"><i style="width:${pct(answered, BANK.length)}%"></i></div>${weak ? `<p><b>Suggested focus: ${esc(weak.np)} · ${esc(TITLES[weak.np])}</b><br><small>${weak.accuracy}% correct on latest answers (${weak.seen} questions answered).</small></p>` : '<p class="muted">Complete practice questions to get study recommendations.</p>'}<div class="flex">${btn("Practice unanswered", "openBank('unanswered')")}${btn("Review missed", "openBank('missed')", "secondary")}${btn("View progress", "go('history')", "secondary")}</div></div><p class="source section">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect.</p>`,
   );
@@ -654,7 +707,7 @@ function settings() {
 }
 function about() {
   paint(
-    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.8</h2><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.8 maintains the mobile layout fixes and improves release preparation and offline file verification. Mobile exam navigation, footer spacing and answer-review controls from V1.4.6 are retained. Installable web app support and offline access remain available. Seven color presets, appearance settings and protected study-progress reset are retained. Smart practice, scheduled reviews, study tracking and progress backups remain available.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from smart practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
+    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.10</h2><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.10 revises 257 questions. Previously answered items retain the wording and scoring from your original attempt. New attempts use the revised choices.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from smart practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
   );
 }
 function resetProgressDialog() {
@@ -697,7 +750,8 @@ function validProgress(x) {
     typeof x !== "object" ||
     Array.isArray(x) ||
     !Array.isArray(x.history) ||
-    x.history.length > 25
+    x.history.length > 25 ||
+    (x.imports != null && !Array.isArray(x.imports))
   )
     throw Error("This is not a supported BoardReady progress backup.");
   const imports = Array.isArray(x.imports) ? x.imports : [];
@@ -711,14 +765,19 @@ function validProgress(x) {
       typeof q.q !== "string" ||
       !Array.isArray(q.options) ||
       q.options.length < 2 ||
+      q.options.length > 10 ||
       !q.options.every((o) => typeof o === "string") ||
       !Array.isArray(q.answers) ||
       !q.answers.length ||
+      new Set(q.answers).size !== q.answers.length ||
       !q.answers.every(
         (a) => Number.isInteger(a) && a >= 0 && a < q.options.length,
       ) ||
       typeof q.rationale !== "string" ||
       typeof q.warning !== "string" ||
+      ["topic", "context", "referenceUrl", "reference", "difficulty"].some(
+        (key) => q[key] != null && typeof q[key] !== "string",
+      ) ||
       ![...NPS, "NCLEX"].includes(q.np)
     )
       throw Error("Invalid imported question in backup.");
@@ -728,6 +787,7 @@ function validProgress(x) {
     const q = ids.get(it?.id);
     return (
       q &&
+      (it.revision === undefined || it.revision === q.revision) &&
       Array.isArray(it.order) &&
       it.order.length === q.options.length &&
       new Set(it.order).size === it.order.length &&
@@ -750,19 +810,29 @@ function validProgress(x) {
         sec &&
         Array.isArray(sec.items) &&
         sec.items.length > 0 &&
-        sec.items.length <= 10000 &&
+        typeof sec.name === "string" &&
+        sec.items.length <= Math.max(10000, ids.size) &&
         sec.items.every(validItem),
     );
+  const validScore = (score) =>
+    Number.isSafeInteger(score.total) &&
+    Number.isSafeInteger(score.right) &&
+    score.right >= 0 &&
+    score.right <= score.total &&
+    Number.isFinite(score.percent) &&
+    score.percent >= 0 &&
+    score.percent <= 100;
   if (
     x.history.some(
       (r) =>
         !r ||
+        !(typeof r.id === "string" || Number.isSafeInteger(r.id)) ||
         !/^\d+$/.test(String(r.id)) ||
         !validSections(r.sections) ||
         typeof r.title !== "string" ||
-        !Number.isFinite(r.percent) ||
-        !Number.isFinite(r.right) ||
-        !Number.isFinite(r.total),
+        (r.date != null && !Number.isFinite(new Date(r.date).getTime())) ||
+        !validScore(r) ||
+        !r.sections.every(validScore),
     )
   )
     throw Error("The backup contains an unsupported attempt.");
@@ -775,6 +845,14 @@ function validProgress(x) {
       !x.session.sections[x.session.sec].items[x.session.pos] ||
       !["instant", "end"].includes(x.session.mode) ||
       typeof x.session.title !== "string" ||
+      (x.session.break && x.session.sec + 1 >= x.session.sections.length) ||
+      (x.session.timed &&
+        x.session.sections.slice(x.session.sec + 1).some(
+          (sec) =>
+            !Number.isFinite(sec.minutes) ||
+            sec.minutes <= 0 ||
+            (sec.deadline != null && !Number.isFinite(sec.deadline)),
+        )) ||
       (x.session.timed &&
         !Number.isFinite(x.session.sections[x.session.sec].deadline) &&
         !x.session.break))
@@ -802,13 +880,13 @@ function validProgress(x) {
       daily[k] = { answered: v.answered, right: v.right };
   return {
     session: x.session || null,
-    history: x.history,
+    history: x.history.map((record) => ({ ...record, id: String(record.id) })),
     imports,
     bookmarks: cleanMap(x.bookmarks, (v) => v === true),
     missed: cleanMap(x.missed, (v) => Number.isFinite(v) && v > 0),
     mastered: Object.fromEntries(
       Object.entries(x.mastered || {}).filter(
-        ([k, v]) => NOTES.some((n) => n.id === k) && v === true,
+        ([k, v]) => notesById.has(k) && v === true,
       ),
     ),
     itemStats: cleanMap(
@@ -846,21 +924,15 @@ function validProgress(x) {
     ),
   };
 }
-function applyBackup(x) {
-  const restored = validProgress(x);
+function applyBackup(restored) {
   state = restored;
   map.clear();
   unique.clear();
   aliases.clear();
-  bankIndex.clear();
-  for (const q of [...BASE, ...state.imports]) {
-    map.set(q.id, q);
-    const k = questionKey(q);
-    if (!unique.has(k)) unique.set(k, q);
-    aliases.set(q.id, unique.get(k).id);
-  }
+  for (const q of BASE) registerQuestion(q);
+  for (const q of state.imports) registerQuestion(q);
   BANK = [...unique.values()];
-  for (const q of BANK) bankIndex.set(q.id, searchText(q));
+  updateUnanswered(state.session);
   if (!state.statsMigrated) {
     migrating = true;
     for (const r of [...state.history].reverse())
@@ -892,11 +964,16 @@ async function restoreProgress() {
             r.onerror = rej;
             r.readAsText(f);
           });
-    const x = JSON.parse(raw);
-    validProgress(x);
+    if (
+      !dlg.hasAttribute("open") ||
+      !status.isConnected ||
+      $("#restorefile").files[0] !== f
+    )
+      return;
+    const restored = validProgress(JSON.parse(raw));
     if (!confirm("Replace your current study progress with this backup?"))
       return;
-    applyBackup(x);
+    applyBackup(restored);
     dlg.close();
     go("home");
     toast(
@@ -945,6 +1022,7 @@ function weighted(pool, n) {
 function makeItem(q) {
   let order = q.options.map((_, i) => i);
   if (
+    q.revision === 2 ||
     !q.options.some((x) =>
       /all (?:of )?(?:the )?above|none (?:of )?(?:the )?above|both [A-D]|[A-D] and [A-D]|[A-D] only|all of these|(?:option|choice) [A-D]|(?:[1-5]|[IV]+) (?:and|only) (?:[1-5]|[IV]+)|^[A-D]\s*(?:,|&|and)\s*[A-D]/i.test(
         x,
@@ -954,6 +1032,7 @@ function makeItem(q) {
     order = shuffle(order);
   return {
     id: q.id,
+    ...(q.revision && { revision: q.revision }),
     order,
     selected: [],
     locked: false,
@@ -1087,7 +1166,6 @@ function startConfigured() {
     started: Date.now(),
   };
   activateSection();
-  save();
   dlg.close();
   go("exam");
 }
@@ -1104,7 +1182,7 @@ function get() {
   let s = state.session,
     sec = s.sections[s.sec],
     it = sec.items[s.pos],
-    q = map.get(it.id);
+    q = questionForItem(it);
   return { s, sec, it, q };
 }
 function isStrict(s) {
@@ -1114,20 +1192,16 @@ function same(a, b) {
   return a.length === b.length && a.every((x) => b.includes(x));
 }
 function correct(it) {
-  return same(it.selected, map.get(it.id).answers);
+  return same(it.selected, questionForItem(it).answers);
 }
 function refreshQuestion(showFeedback = false) {
-  const y = window.scrollY,
-    details = $(".questionnav details"),
-    open = details && details.open;
+  const y = window.scrollY;
   const active = document.activeElement,
     action = active && active.getAttribute("onclick");
   const keyboard = active && active.matches && active.matches(":focus-visible");
-  exam();
-  const nextDetails = $(".questionnav details");
-  if (nextDetails && details) nextDetails.open = open;
+  renderQuestion();
   if (keyboard && action) {
-    const button = [...app.querySelectorAll("button[onclick]")].find(
+    const button = [...$("#question").querySelectorAll("button[onclick]")].find(
       (b) => b.getAttribute("onclick") === action && !b.disabled,
     );
     if (button)
@@ -1150,21 +1224,45 @@ function exam() {
     showBreak();
     return;
   }
-  let { sec, it, q } = get();
+  const { sec, q } = get();
   if (!q) {
     toast("Question unavailable.");
     go("home");
     return;
   }
-  let revealed = s.mode === "instant" && it.locked,
-    answered = sec.items.filter((x) => x.selected.length).length;
-  let strict = isStrict(s);
+  const strict = isStrict(s);
   paint(
-    `<div class="examhead"><div class="between"><div><div class="eyebrow">${esc(s.title)} · Section ${s.sec + 1}/${s.sections.length}</div><b class="exam-title">${esc(sec.name)}${TITLES[sec.name] ? " · " + esc(TITLES[sec.name]) : ""}</b></div><span id="clock" class="timer" aria-live="off">${s.timed ? "--:--" : "Untimed"}</span></div><div class="between"><small>Question ${s.pos + 1} of ${sec.items.length}</small><small>${answered} answered</small></div><div class="progress"><i style="width:${pct(answered, sec.items.length)}%"></i></div></div><div class="examgrid"><section class="card"><div class="between"><span class="tag">${esc(q.kind === "concept recall" ? "Concept recall" : q.answers.length > 1 ? "Select all that apply" : q.kind === "NGN case" ? "Clinical judgment" : "Single best answer")}</span><div class="flex">${btn(it.flag ? "Flagged" : "Flag", "flag()", "ghost")}${btn(state.bookmarks[canonical(q.id)] ? "Saved" : "Bookmark", "bookmarkCurrent()", "ghost")}</div></div>${q.context ? `<div class="case"><b>Situation</b><br>${esc(q.context)}</div>` : ""}<div class="stem">${esc(q.q)}</div>${it.order.map((o, i) => `<button class="option ${it.selected.includes(o) ? "selected" : ""} ${revealed ? (q.answers.includes(o) ? "correct" : it.selected.includes(o) ? "wrong" : "") : ""}" aria-pressed="${it.selected.includes(o)}" ${it.locked ? "disabled" : ""} onclick="choose(${o})"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(q.options[o])}</span></button>`).join("")}${s.mode === "instant" && !it.locked && it.selected.length ? confidenceMarkup(it) : ""}${revealed ? feedback(q, it) : ""}<div class="footnav">${strict ? '<span class="source">No backtracking in NCLEX exam mode.</span>' : `<button class="btn secondary" onclick="move(-1)" ${s.pos === 0 ? "disabled" : ""}>Previous</button>`}${s.mode === "instant" && !it.locked ? `<button class="btn" onclick="checkAnswer()" ${it.selected.length ? "" : "disabled"}>Check answer</button>` : `<button class="btn" onclick="next()" ${strict && !it.selected.length ? "disabled" : ""}>${s.pos === sec.items.length - 1 ? "Finish section" : "Next question"}</button>`}</div><p class="source" style="margin-top:12px">${revealed ? "Review the explanation above." : "Answer feedback " + (s.mode === "end" ? "hidden until completion." : "available after submission.")}</p></section><aside class="card questionnav"><details ${!strict && window.innerWidth > 900 ? "open" : ""}><summary>Question list</summary><p class="source">${strict ? "Forward-only · answered items are locked." : "Olive = answered · outline = flagged."}</p><div class="palette">${sec.items.map((x, i) => `<button class="${x.selected.length ? "done" : ""} ${x.flag ? "flag" : ""} ${i === s.pos ? "current" : ""}" ${strict ? "disabled" : ""} onclick="jump(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`).join("")}</div></details><div class="flex" style="margin-top:16px">${btn("Submit section", "finishAsk()", "secondary")}${btn("Save & exit", "save();go('home')", "ghost")}</div><p class="source" style="margin-top:12px">${s.timed ? "Timer continues while you are away or the page is closed." : "No time limit."} Your choices autosave.</p></aside></div>`,
+    `<div class="examhead"><div class="between"><div><div class="eyebrow">${esc(s.title)} · Section ${s.sec + 1}/${s.sections.length}</div><b class="exam-title">${esc(sec.name)}${TITLES[sec.name] ? " · " + esc(TITLES[sec.name]) : ""}</b></div><span id="clock" class="timer" aria-live="off">${s.timed ? "--:--" : "Untimed"}</span></div><div class="between"><small>Question <span id="position"></span> of ${sec.items.length}</small><small id="answered"></small></div><div class="progress"><i id="completion"></i></div></div><div class="examgrid"><section class="card" id="question"></section><aside class="card questionnav"><details ${!strict && window.innerWidth > 900 ? "open" : ""}><summary>Question list</summary><p class="source">${strict ? "Forward-only · answered items are locked." : "Olive = answered · outline = flagged."}</p><div class="palette">${sec.items.map((x, i) => `<button class="${x.selected.length ? "done" : ""} ${x.flag ? "flag" : ""} ${i === s.pos ? "current" : ""}" ${strict ? "disabled" : ""} onclick="jump(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`).join("")}</div></details><div class="flex" style="margin-top:16px">${btn("Submit section", "finishAsk()", "secondary")}${btn("Save & exit", "go('home')", "ghost")}</div><p class="source" style="margin-top:12px">${s.timed ? "Timer continues while you are away or the page is closed." : "No time limit."} Your choices autosave.</p></aside></div>`,
   );
+  renderQuestion();
   clearInterval(timer);
-  tick();
-  timer = setInterval(tick, 1000);
+  if (s.timed) {
+    timer = setInterval(tick, 1000);
+    tick();
+  }
+}
+
+// Keep the section controls, countdown and question list mounted during practice.
+function renderQuestion() {
+  const { s, sec, it, q } = get();
+  const revealed = s.mode === "instant" && it.locked;
+  const strict = isStrict(s);
+  const answered = sec.items.filter((item) => item.selected.length).length;
+  paintRevision++;
+  $("#position").textContent = s.pos + 1;
+  $("#answered").textContent = `${answered} answered`;
+  $("#completion").style.width = pct(answered, sec.items.length) + "%";
+  const palette = $(".palette");
+  palette.querySelector(".current")?.classList.remove("current");
+  const button = palette.children[s.pos];
+  button.classList.add("current");
+  button.classList.toggle("done", it.selected.length > 0);
+  button.classList.toggle("flag", !!it.flag);
+  $("#question").innerHTML =
+    `<div class="between"><span class="tag">${esc(q.kind === "concept recall" ? "Concept recall" : q.answers.length > 1 ? "Select all that apply" : q.kind === "NGN case" ? "Clinical judgment" : "Single best answer")}</span><div class="flex">${btn(it.flag ? "Flagged" : "Flag", "flag()", "ghost")}${btn(state.bookmarks[canonical(q.id)] ? "Saved" : "Bookmark", "bookmarkCurrent()", "ghost")}</div></div>${q.context ? `<div class="case"><b>Situation</b><br>${esc(q.context)}</div>` : ""}<div class="stem">${esc(q.q)}</div>
+    ${it.order.map((o, i) => `<button class="option ${it.selected.includes(o) ? "selected" : ""} ${revealed ? (q.answers.includes(o) ? "correct" : it.selected.includes(o) ? "wrong" : "") : ""}" aria-pressed="${it.selected.includes(o)}" ${it.locked ? "disabled" : ""} onclick="choose(${o})"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(q.options[o])}</span></button>`).join("")}
+    ${s.mode === "instant" && !it.locked && it.selected.length ? confidenceMarkup(it) : ""}${revealed ? feedback(q, it) : ""}
+    <div class="footnav">${strict ? '<span class="source">No backtracking in NCLEX exam mode.</span>' : `<button class="btn secondary" onclick="move(-1)" ${s.pos === 0 ? "disabled" : ""}>Previous</button>`}${s.mode === "instant" && !it.locked ? `<button class="btn" onclick="checkAnswer()" ${it.selected.length ? "" : "disabled"}>Check answer</button>` : `<button class="btn" onclick="next()" ${strict && !it.selected.length ? "disabled" : ""}>${s.pos === sec.items.length - 1 ? "Finish section" : "Next question"}</button>`}</div><p class="source" style="margin-top:12px">${revealed ? "Review the explanation above." : "Answer feedback " + (s.mode === "end" ? "hidden until completion." : "available after submission.")}</p>`;
 }
 function studentWarning(w) {
   return String(w || "")
@@ -1186,10 +1284,17 @@ function studentWarning(w) {
 function feedback(q, it) {
   return `<div class="rationale"><b class="${correct(it) ? "righttext" : "wrongtext"}">${correct(it) ? "Correct" : "Incorrect"}</b><p><b>Answer:</b> ${esc(q.answers.map((i) => q.options[i]).join(" · "))}</p><p>${esc(q.rationale)}</p>${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<span class="source">Study feedback</span>${sourceInfo(q)}</div>`;
 }
+function timeExpired() {
+  const s = state.session;
+  if (!s || page !== "exam" || s.break) return true;
+  if (!s.timed || Date.now() < s.sections[s.sec].deadline) return false;
+  toast("Time expired. Section submitted.");
+  finishSection();
+  return true;
+}
 function tick() {
-  if (page !== "exam" || !state.session || state.session.break) return;
-  let { s, sec } = get();
-  if (!s.timed) return;
+  if (timeExpired()) return;
+  const { sec } = get();
   let rem = Math.max(0, Math.ceil((sec.deadline - Date.now()) / 1000));
   let c = $("#clock");
   if (c)
@@ -1200,13 +1305,9 @@ function tick() {
     ]
       .map((x) => String(x).padStart(2, "0"))
       .join(":");
-  if (rem <= 0) {
-    clearInterval(timer);
-    toast("Time expired. Section submitted.");
-    finishSection();
-  }
 }
 function choose(o) {
+  if (timeExpired()) return;
   let { it, q } = get();
   if (it.locked) return;
   if (q.answers.length > 1) {
@@ -1218,6 +1319,7 @@ function choose(o) {
   refreshQuestion();
 }
 function checkAnswer() {
+  if (timeExpired()) return;
   let { it } = get();
   if (!it.selected.length) return;
   it.locked = true;
@@ -1225,12 +1327,14 @@ function checkAnswer() {
   refreshQuestion(true);
 }
 function flag() {
+  if (timeExpired()) return;
   let { it } = get();
   it.flag = !it.flag;
   save();
   refreshQuestion();
 }
 function bookmarkCurrent() {
+  if (timeExpired()) return;
   let { q } = get();
   toggleBookmark(q.id);
   refreshQuestion();
@@ -1241,44 +1345,37 @@ function toggleBookmark(id) {
   else state.bookmarks[id] = true;
   save();
 }
-function move(d) {
-  let { s, sec, it } = get();
-  if (isStrict(s)) return;
-  if (s.pos + d < 0 || s.pos + d >= sec.items.length) return;
-  s.pos += d;
+function showQuestion(index) {
+  state.session.pos = index;
   save();
-  exam();
+  renderQuestion();
   focusPage();
   scrollAfterRender();
+}
+function move(d) {
+  jump(state.session.pos + d);
 }
 function jump(i) {
-  let { s } = get();
-  if (isStrict(s)) return;
-  s.pos = i;
-  save();
-  exam();
-  focusPage();
-  scrollAfterRender();
+  if (timeExpired()) return;
+  const { s, sec } = get();
+  if (isStrict(s) || !Number.isInteger(i) || !sec.items[i]) return;
+  showQuestion(i);
 }
 function next() {
-  let { s, sec, it } = get();
-  if (isStrict(s)) {
-    if (!it.selected.length) return;
-    it.locked = true;
-  }
+  if (timeExpired()) return;
+  const { s, sec, it } = get();
+  if (isStrict(s) && !it.selected.length) return;
   if (s.pos === sec.items.length - 1) {
     finishAsk();
     return;
   }
-  s.pos++;
-  save();
-  exam();
-  focusPage();
-  scrollAfterRender();
+  if (isStrict(s)) it.locked = true;
+  showQuestion(s.pos + 1);
 }
 function finishAsk() {
-  let { sec, s } = get();
-  let unanswered = sec.items.filter((x) => !x.selected.length).length;
+  if (timeExpired()) return;
+  const { sec } = get();
+  const unanswered = sec.items.filter((x) => !x.selected.length).length;
   if (
     confirm(
       `Submit ${sec.name}? ${unanswered} unanswered item(s) will be marked incorrect. You cannot return to this section.`,
@@ -1366,6 +1463,13 @@ function complete() {
   result.id = record.id;
   go("result");
 }
+function sectionBreakdown(section) {
+  // Earlier versions could store unvalidated section scores in local history.
+  const percent = Number.isFinite(section.percent) ? section.percent : 0;
+  return `<div class="listrow"><div><strong>${esc(section.name)}</strong>
+    <small>${esc(section.right)}/${esc(section.total)} · ${percent}%</small></div>
+    <div style="width:45%"><div class="progress"><i style="width:${percent}%"></i></div></div></div>`;
+}
 function result() {
   let r = state.history.find((x) => x.id === result.id) || state.history[0];
   if (!r) {
@@ -1375,10 +1479,9 @@ function result() {
   let full = ["full", "mockfull"].includes(r.type),
     pn =
       full || r.type === "subject" || r.type === "exact" || r.type === "custom",
-    pass = full && r.percent >= 75 && r.sections.every((x) => x.percent >= 60),
-    filtered = r.sections.flatMap((x) => x.items);
+    pass = full && r.percent >= 75 && r.sections.every((x) => x.percent >= 60);
   paint(
-    `<div class="eyebrow">Attempt report</div><h1>${esc(r.title)}</h1><div class="grid"><div class="card"><div class="resultnum">${r.percent}%</div><p>${r.right} / ${r.total} scored items</p></div><div class="card"><h3>${full ? (pass ? "Practice thresholds met" : "Practice thresholds not met") : pn ? "Practice score" : "Practice result only"}</h3><p>${full ? "75% average and each subject at least 60%." : pn ? "Single-subject score is not an official pass decision." : "No official NCLEX pass prediction or CAT ability estimate."}</p></div><div class="card"><h3>Review next</h3><p>${r.total - r.right} incorrect or blank scored items.</p>${btn("Retry missed items", `retry('${r.id}')`, "secondary")}</div></div><div class="card section"><h2>Section breakdown</h2>${r.sections.map((x) => `<div class="listrow"><div><strong>${esc(x.name)}</strong><small>${x.right}/${x.total} · ${x.percent}%</small></div><div style="width:45%"><div class="progress"><i style="width:${x.percent}%"></i></div></div></div>`).join("")}</div><div class="section between"><h2>Answer review</h2><div class="flex"><select id="resultfilter" onchange="result.offset=0;renderResultItems()"><option value="all">All items</option><option value="wrong">Incorrect / unanswered</option><option value="flag">Flagged</option><option value="unscored">Unscored</option></select>${btn("Print current page", "print()", "secondary")}</div></div><div id="resultitems"></div><div class="result-actions"><div class="pagebuttons" id="resultpages"></div>${btn("Back to progress", "go('history')", "secondary")}</div>`,
+    `<div class="eyebrow">Attempt report</div><h1>${esc(r.title)}</h1><div class="grid"><div class="card"><div class="resultnum">${r.percent}%</div><p>${r.right} / ${r.total} scored items</p></div><div class="card"><h3>${full ? (pass ? "Practice thresholds met" : "Practice thresholds not met") : pn ? "Practice score" : "Practice result only"}</h3><p>${full ? "75% average and each subject at least 60%." : pn ? "Single-subject score is not an official pass decision." : "No official NCLEX pass prediction or CAT ability estimate."}</p></div><div class="card"><h3>Review next</h3><p>${r.total - r.right} incorrect or blank scored items.</p>${btn("Retry missed items", `retry('${r.id}')`, "secondary")}</div></div><div class="card section"><h2>Section breakdown</h2>${r.sections.map(sectionBreakdown).join("")}</div><div class="section between"><h2>Answer review</h2><div class="flex"><select id="resultfilter" onchange="result.offset=0;renderResultItems()"><option value="all">All items</option><option value="wrong">Incorrect / unanswered</option><option value="flag">Flagged</option><option value="unscored">Unscored</option></select>${btn("Print current page", "print()", "secondary")}</div></div><div id="resultitems"></div><div class="result-actions"><div class="pagebuttons" id="resultpages"></div>${btn("Back to progress", "go('history')", "secondary")}</div>`,
   );
   result.record = r;
   result.offset = 0;
@@ -1408,7 +1511,7 @@ function renderResultItems() {
     a
       .slice(result.offset * size, (result.offset + 1) * size)
       .map(({ it, i }) => {
-        let q = map.get(it.id);
+        const q = questionForItem(it);
         return `<details class="reviewitem"><summary><span class="${correct(it) ? "righttext" : "wrongtext"}">${it.unscored ? "Unscored" : correct(it) ? "Correct" : "Incorrect"}</span> · ${i + 1}. ${esc(q.q)}</summary>${q.context ? `<div class="case">${esc(q.context)}</div>` : ""}<p><b>Your answer:</b> ${esc(it.selected.map((o) => q.options[o]).join(" · ") || "Unanswered")}</p>${feedback(q, it)}<p class="source">${it.unscored ? "Not included in score." : ""}</p></details>`;
       })
       .join("") || "<p>No matching questions.</p>";
@@ -1429,7 +1532,7 @@ function bank() {
   renderBank();
 }
 function filtered() {
-  let q = norm(view.q);
+  const q = searchQuery(view.q);
   return BANK.filter(
     (x) =>
       (view.np === "all" || x.np === view.np) &&
@@ -1444,7 +1547,7 @@ function filtered() {
         (view.kind === "missed" && state.missed[x.id]) ||
         (view.kind === "written" && x.kind !== "concept recall") ||
         x.kind === view.kind) &&
-      (!q || bankIndex.get(x.id).includes(q)),
+      (!q || searchText(x).includes(q)),
   );
 }
 function renderBank() {
@@ -1470,15 +1573,16 @@ function drillFiltered() {
 }
 function notes() {
   paint(
-    `<div class="eyebrow">Study notes</div><h1>Full topic reviewer</h1><p class="muted">Explore ${NOTES.length} nursing topics, review key concepts, and mark topics you have mastered. For study, not clinical guidance.</p><div class="toolbar"><input type="search" aria-label="Search study notes" placeholder="Search topic or note text" value="${esc(notesview.q)}" oninput="notesview.q=this.value;notesview.p=0;renderNotes()"><select aria-label="Nursing subject" onchange="notesview.np=this.value;notesview.p=0;renderNotes()"><option value="all">All subjects</option>${NPS.map((n) => `<option value="${n}" ${notesview.np === n ? "selected" : ""}>${n + " · " + TITLES[n]}</option>`).join("")}</select>${btn("Subject question drills", "view.np=notesview.np;view.kind='all';view.q='';view.p=0;go('bank')", "secondary")}</div><div id="notecount"></div><div id="notelist"></div><div class="pagebuttons" id="notepages"></div>`,
+    `<div class="eyebrow">Study notes</div><h1>Full topic reviewer</h1><p class="muted">Explore ${NOTES.length} nursing topics, review key concepts, and mark topics you have mastered. For study, not clinical guidance.</p><div class="toolbar"><input type="search" aria-label="Search study notes" placeholder="Search topic or note text" value="${esc(notesview.q)}" oninput="notesview.q=this.value;notesview.p=0;renderNotes()"><select aria-label="Nursing subject" onchange="notesview.np=this.value;notesview.p=0;renderNotes()"><option value="all">All subjects</option>${NPS.map((n) => `<option value="${n}" ${notesview.np === n ? "selected" : ""}>${n + " · " + TITLES[n]}</option>`).join("")}</select>${btn("Subject question drills", "openBank('all',notesview.np)", "secondary")}</div><div id="notecount"></div><div id="notelist"></div><div class="pagebuttons" id="notepages"></div>`,
   );
   renderNotes();
 }
 function renderNotes() {
+  const query = searchQuery(notesview.q);
   let a = NOTES.filter(
     (n) =>
       (notesview.np === "all" || notesview.np === n.np) &&
-      noteIndex.get(n.id).includes(norm(notesview.q)),
+      (!query || searchText(n).includes(query)),
   );
   let size = 25;
   notesview.p = Math.min(
@@ -1524,12 +1628,9 @@ function renderCatalog() {
 }
 function history() {
   const summary = progressSummary();
-  const ranked = summary
-    .filter((x) => x.seen >= 5)
-    .sort((a, b) => a.accuracy - b.accuracy || b.seen - a.seen);
-  const weak = ranked[0];
+  const weak = weakest(summary);
   paint(
-    `<div class="eyebrow">Your learning</div><h1>Progress</h1>${dashboardProgress()}<div class="stats"><div class="stat"><b>${state.history.length}</b><span>Saved attempts (last 25)</span></div><div class="stat"><b>${Object.values(state.mastered).filter(Boolean).length}</b><span>Mastered topics</span></div><div class="stat"><b>${Object.keys(state.missed).length}</b><span>Items to revisit</span></div></div><div class="flex">${btn("Retry missed", "view.kind='missed';view.np='all';view.q='';view.p=0;go('bank')")}${btn("Bookmarks", "view.kind='bookmarked';view.np='all';view.q='';view.p=0;go('bank')", "secondary")}${btn("Back up progress", "go('settings')", "secondary")}${btn("Practice unanswered", "openBank('unanswered')", "secondary")}</div>${state.session ? `<div class="card section"><h3>In-progress session</h3><p>${esc(state.session.title)}</p>${btn("Resume", "go('exam')")}</div>` : ""}<div class="card section"><h2>Subject performance</h2><p class="muted">Latest scored answer per question in completed attempts. Subjects with at least five answered items qualify for the weakest-subject suggestion. Older history is limited to available saved attempts.</p>${weak ? `<div class="rule"><b>Focus next: ${esc(weak.np)}</b> · ${weak.accuracy}% (${weak.right}/${weak.seen}) ${btn("Practice subject", `openBank('all','${weak.np}')`, "secondary")}</div>` : '<p class="source">Answer at least five questions in a subject to receive a focus suggestion.</p>'}<div class="subjectstats">${summary.map((x) => `<div class="card"><b>${esc(x.np)}</b><p>${x.seen}/${x.total} answered · ${x.seen ? x.accuracy + "% latest correct" : "No scores yet"}</p><div class="progress"><i style="width:${pct(x.seen, x.total)}%"></i></div>${btn("Practice unanswered", `openBank('unanswered','${x.np}')`, "secondary")}</div>`).join("")}</div></div><div class="card section"><h2>Attempt history</h2>${state.history.map((r) => `<div class="listrow"><div><strong>${esc(r.title)} · ${r.percent}%</strong><small>${new Date(r.date).toLocaleString()} · ${r.right}/${r.total}</small></div>${btn("Review", `result.id='${r.id}';go('result')`, "secondary")}</div>`).join("") || '<p class="muted">Complete a practice session to see your results.</p>'}</div>`,
+    `<div class="eyebrow">Your learning</div><h1>Progress</h1>${dashboardProgress()}<div class="stats"><div class="stat"><b>${state.history.length}</b><span>Saved attempts (last 25)</span></div><div class="stat"><b>${Object.values(state.mastered).filter(Boolean).length}</b><span>Mastered topics</span></div><div class="stat"><b>${Object.keys(state.missed).length}</b><span>Items to revisit</span></div></div><div class="flex">${btn("Retry missed", "openBank('missed')")}${btn("Bookmarks", "openBank('bookmarked')", "secondary")}${btn("Back up progress", "go('settings')", "secondary")}${btn("Practice unanswered", "openBank('unanswered')", "secondary")}</div>${state.session ? `<div class="card section"><h3>In-progress session</h3><p>${esc(state.session.title)}</p>${btn("Resume", "go('exam')")}</div>` : ""}<div class="card section"><h2>Subject performance</h2><p class="muted">Latest scored answer per question in completed attempts. Subjects with at least five answered items qualify for the weakest-subject suggestion. Older history is limited to available saved attempts.</p>${weak ? `<div class="rule"><b>Focus next: ${esc(weak.np)}</b> · ${weak.accuracy}% (${weak.right}/${weak.seen}) ${btn("Practice subject", `openBank('all','${weak.np}')`, "secondary")}</div>` : '<p class="source">Answer at least five questions in a subject to receive a focus suggestion.</p>'}<div class="subjectstats">${summary.map((x) => `<div class="card"><b>${esc(x.np)}</b><p>${x.seen}/${x.total} answered · ${x.seen ? x.accuracy + "% latest correct" : "No scores yet"}</p><div class="progress"><i style="width:${pct(x.seen, x.total)}%"></i></div>${btn("Practice unanswered", `openBank('unanswered','${x.np}')`, "secondary")}</div>`).join("")}</div></div><div class="card section"><h2>Attempt history</h2>${state.history.map((r) => `<div class="listrow"><div><strong>${esc(r.title)} · ${r.percent}%</strong><small>${new Date(r.date).toLocaleString()} · ${r.right}/${r.total}</small></div>${btn("Review", `result.id='${r.id}';go('result')`, "secondary")}</div>`).join("") || '<p class="muted">Complete a practice session to see your results.</p>'}</div>`,
   );
 }
 
@@ -1546,10 +1647,10 @@ function downloadJSON(name, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportBank() {
-  downloadJSON("BoardReady_V1.4.8_QuestionBank.json", BANK);
+  downloadJSON("BoardReady_V1.4.10_QuestionBank.json", BANK);
 }
 function exportProgress() {
-  downloadJSON("BoardReady_V1.4.8_Progress.json", state);
+  downloadJSON("BoardReady_V1.4.10_Progress.json", state);
 }
 function importDialog() {
   $("#dialogbody").innerHTML =
@@ -1577,11 +1678,16 @@ async function readImport() {
             r.onerror = reject;
             r.readAsText(file);
           });
+    if (
+      !dlg.hasAttribute("open") ||
+      !status.isConnected ||
+      $("#importfile").files[0] !== file
+    )
+      return;
     const arr = JSON.parse(raw);
     if (!Array.isArray(arr) || !arr.length || arr.length > 10000)
       throw Error("Expected a JSON array of 1–10,000 questions.");
-    const seen = new Set(unique.keys()),
-      added = [];
+    const added = new Map();
     let duplicates = 0;
     for (const [i, x] of arr.entries()) {
       if (
@@ -1605,14 +1711,13 @@ async function readImport() {
       )
         throw Error(`Invalid question at item ${i + 1}. Nothing was imported.`);
       const key = questionKey(x);
-      if (seen.has(key)) {
+      if (unique.has(key) || added.has(key)) {
         duplicates++;
         continue;
       }
-      seen.add(key);
       let id = `IMP${Date.now()}_${i}`;
       while (map.has(id)) id += "_";
-      added.push({
+      added.set(key, {
         id,
         np: x.np,
         q: x.q,
@@ -1626,25 +1731,21 @@ async function readImport() {
         warning: "User-imported answer key; not independently validated.",
       });
     }
-    if (!added.length) {
+    if (!added.size) {
       status.textContent = `No new questions. ${formatCount(duplicates)} duplicates skipped.`;
       return;
     }
     if (!Array.isArray(state.imports)) state.imports = [];
-    for (const x of added) {
+    for (const [key, x] of added) {
       state.imports.push(x);
       BANK.push(x);
-      map.set(x.id, x);
-      unique.set(questionKey(x), x);
-      aliases.set(x.id, x.id);
-      bankIndex.set(x.id, searchText(x));
+      registerQuestion(x, key);
     }
     save();
     dlg.close();
-    view = { q: "", np: "all", kind: "all", p: 0 };
-    go("bank");
+    openBank();
     toast(
-      `${formatCount(added.length)} added · ${formatCount(duplicates)} duplicates skipped${persist ? "" : " · storage unavailable"}.`,
+      `${formatCount(added.size)} added · ${formatCount(duplicates)} duplicates skipped${persist ? "" : " · storage unavailable"}.`,
     );
   } catch (e) {
     status.textContent = e.message || "Unable to import this file.";
@@ -1652,7 +1753,6 @@ async function readImport() {
 }
 const header = $("header");
 applyPreferences();
-save();
 const syncHeader = () =>
   document.documentElement.style.setProperty(
     "--header-height",
@@ -1662,10 +1762,6 @@ if (typeof ResizeObserver !== "undefined")
   new ResizeObserver(syncHeader).observe(header);
 else window.addEventListener("resize", syncHeader);
 syncHeader();
-window.addEventListener("pagehide", save);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "hidden") save();
-});
 go("home");
 
-window.BRAppRelease = "1.4.8";
+window.BRAppRelease = "1.4.10";

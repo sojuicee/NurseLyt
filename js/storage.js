@@ -4,7 +4,6 @@
   var key = "boardready2027-v1",
     db = null,
     last = 0,
-    queue = Promise.resolve(),
     localOK = false;
   function parse(raw) {
     try {
@@ -19,10 +18,6 @@
   }
   function openDB() {
     return new Promise(function (resolve) {
-      if (!window.indexedDB) {
-        resolve(null);
-        return;
-      }
       var done = false,
         req,
         t = setTimeout(function () {
@@ -39,7 +34,7 @@
         resolve(v);
       }
       try {
-        req = indexedDB.open(
+        req = window.indexedDB.open(
           "BoardReady-progress:" + new URL("./", location.href).pathname,
           1,
         );
@@ -81,7 +76,7 @@
           .objectStore("snapshots")
           .get(key);
         r.onsuccess = function () {
-          finish(parse(r.result));
+          finish(r.result);
         };
         r.onerror = function () {
           finish(null);
@@ -91,7 +86,7 @@
       }
     });
   }
-  function writeDB(raw) {
+  function writeDB(raw, revision) {
     return new Promise(function (resolve) {
       if (!db) {
         resolve(false);
@@ -99,8 +94,9 @@
       }
       try {
         var tx = db.transaction("snapshots", "readwrite");
+        var written = false;
         tx.oncomplete = function () {
-          resolve(true);
+          resolve(written);
         };
         tx.onabort = tx.onerror = function () {
           resolve(false);
@@ -108,12 +104,22 @@
         var store = tx.objectStore("snapshots"),
           r = store.get(key);
         r.onsuccess = function () {
-          if (stamp(parse(raw)) >= stamp(parse(r.result))) store.put(raw, key);
+          if (revision < stamp(parse(r.result))) return;
+          store.put(raw, key);
+          written = true;
         };
       } catch (e) {
         resolve(false);
       }
     });
+  }
+  function writeLocal(raw) {
+    try {
+      localStorage.setItem(key, raw);
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
   var api = {
     initial: {},
@@ -122,52 +128,54 @@
       last = Math.max(Date.now(), last + 1, stamp(state) + 1);
       state._savedAt = last;
       var raw = JSON.stringify(state),
-        written = false,
+        written = writeLocal(raw),
         revision = last;
-      try {
-        localStorage.setItem(key, raw);
-        written = true;
-      } catch (e) {}
-      localOK = written;
       api.available = written;
       if (db) {
-        queue = queue
-          .then(function () {
-            return writeDB(raw);
-          })
-          .then(
-            function (ok) {
-              if (revision === last) {
-                api.available = localOK || ok;
-                if (callback) callback(api.available);
-              }
-              return true;
-            },
-            function () {
-              return false;
-            },
-          );
+        // IndexedDB orders read/write transactions on the same object store.
+        writeDB(raw, revision).then(function (ok) {
+          if (revision !== last) return;
+          api.available = written || ok;
+          if (callback) callback(api.available);
+        });
       }
       return written;
     },
   };
   api.ready = (async function () {
-    var local = null;
+    var localRaw = null;
     try {
-      local = parse(localStorage.getItem(key));
+      localRaw = localStorage.getItem(key);
       localStorage.setItem(key + "-probe", "1");
       localStorage.removeItem(key + "-probe");
       localOK = true;
-    } catch (e) {}
+    } catch (error) {
+      localOK = false;
+    }
     db = await openDB();
     if (db)
       db.onversionchange = function () {
         db.close();
         db = null;
       };
-    var mirror = await readDB();
+    var mirrorRaw = await readDB();
+    var local = parse(localRaw);
+    var mirror = mirrorRaw === localRaw ? local : parse(mirrorRaw);
     api.initial = stamp(mirror) > stamp(local) ? mirror : local || mirror || {};
     last = stamp(api.initial);
+    // Repair only a missing or older copy, preserving the original save time.
+    if (mirror && mirror !== local && api.initial === mirror && localOK) {
+      try {
+        if (localStorage.getItem(key) === localRaw) localOK = writeLocal(mirrorRaw);
+      } catch (error) {
+        localOK = false;
+      }
+    } else if (db && local && (!mirror || last > stamp(mirror))) {
+      const revision = last;
+      writeDB(localRaw, revision).then(function (ok) {
+        if (last === revision) api.available = localOK || ok;
+      });
+    }
     api.available = localOK || !!db;
   })();
   window.BRStorage = api;

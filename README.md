@@ -1,6 +1,6 @@
-# BoardReady Reviewer V1.4.8
+# BoardReady Reviewer V1.4.10
 
-Offline-first nursing study tool for PNLE, NCLEX and mock board preparation. This maintenance release keeps the existing study content, appearance and learning features, and repairs release preparation after source formatting.
+Offline-first nursing study tool for PNLE, NCLEX and mock board preparation. Version 1.4.10 revises 247 concept-recall questions and 10 additional practice items. New attempts use the revised questions. Saved answers retain their original choices and scoring.
 
 ## Start locally
 
@@ -9,7 +9,7 @@ From the project root, run `npm run serve` and visit http://localhost:8000/. Pyt
 ## Update and deploy
 
 1. Review and format the source files. Use two spaces and LF line endings.
-2. Run `npm run release` to generate matching hashes and execute both validation tests. No npm install is required.
+2. Run `npm run release` to generate matching hashes and execute all validation tests. No npm install is required.
 3. Run `git add .` and `git --no-pager diff --cached --stat` to review changes.
 4. Commit and push only if tests pass. Check the GitHub Pages deployment and test on real devices.
 
@@ -32,7 +32,7 @@ See [update instructions](docs/UPDATE_EXISTING.md), [deployment guide](docs/DEPL
 | `tests/` | Automated validation |
 | `docs/` | Release documentation |
 
-The existing source formatting is retained, with optional Prettier and EditorConfig settings. Format-on-save is disabled for this workspace to reduce accidental changes after building. Prettier is not bundled or required. If you format files manually, run `npm run release` again before committing. Increment the release identifier for changes to worker logic and update the app, boot and footer version strings consistently. The cache revision additionally changes when cached asset bytes change.
+If you format files manually, run `npm run release` again before committing. Increment the release identifier for changes to worker logic and update the app, boot and footer version strings consistently. The cache revision additionally changes when cached asset bytes change.
 
 ## Limits
 
