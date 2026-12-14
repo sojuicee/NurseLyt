@@ -1,3 +1,14 @@
+# V1.4.11 — Safety, Reliability & Quality Assurance
+
+- Protect study progress against stale-window writes with transactional checks and conflict handling (BR-01).
+- Request persistent storage and record last backup request; no schema migration (BR-12).
+- Exclude flagged questions from all new scored practice. Keep source ethics review and flagged records as reference; update dedicated CHN mock to 80 scorable items (BR-05).
+- Fix option shuffling, preserve existing attempt order, and suppress incomplete note lead lines (BR-16, BR-18).
+- Show live filter and scorable counts, disable unavailable choices and clear filters (BR-13).
+- Improve exam semantics, dialog labels, touch targets and text scaling (BR-14).
+- Add content lint, regression tests and optional Playwright smoke tests; document all 22 audit findings (BR-15).
+- Preserve all study data, seven themes, progress keys, existing 25-attempt retention, offline assets and update lifecycle. Remove Finder metadata from release package.
+
 # V1.4.10 — Practice question revisions
 
 - Rewrote all 247 concept-recall items to test a specific finding, decision or distinction. Reworked 10 additional items with repeated wording or weak distractors.

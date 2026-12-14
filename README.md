@@ -1,6 +1,6 @@
-# BoardReady Reviewer V1.4.10
+# BoardReady Reviewer V1.4.11
 
-Offline-first nursing study tool for PNLE, NCLEX and mock board preparation. Version 1.4.10 revises 247 concept-recall questions and 10 additional practice items. New attempts use the revised questions. Saved answers retain their original choices and scoring.
+Offline-first nursing study tool for PNLE, NCLEX and mock board preparation. Version 1.4.11 protects saved progress, excludes flagged content from scores, improves practice filters and accessibility, and adds backup reminders. The V1.4.10 study data and historical-answer handling are preserved.
 
 ## Start locally
 
@@ -14,6 +14,20 @@ From the project root, run `npm run serve` and visit http://localhost:8000/. Pyt
 4. Commit and push only if tests pass. Check the GitHub Pages deployment and test on real devices.
 
 See [update instructions](docs/UPDATE_EXISTING.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), [student guide](docs/USER_GUIDE.md), [changelog](docs/CHANGELOG.md) and [QA report](docs/QA_REPORT.md).
+
+## Automated checks
+
+`npm test` runs release validation, service-worker simulation, content lint and 22 Node application/storage tests. No npm install is required. `npm run release` regenerates the hashes and runs the tests after deliberate source changes. The existing Prettier configuration is retained; format before running the release command, not after.
+
+Optional browser tests (development-only):
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+npm run test:browser
+```
+
+For environments that block localhost, `python3 tests/browser-smoke.py --in-memory` checks the rendered interface but skips real storage and service-worker tests. See [QA results](docs/QA_REPORT.md), [audit tracker](docs/AUDIT_TRACKER.md) and [independent audit](docs/INDEPENDENT_AUDIT.html).
 
 ## Project map
 

@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "questions": 1096,
+    "topics": 635,
+    "catalog": 37
+  },
+  "contentFingerprint": "309e9d52ec5836be217463ceef70ab42d8560ebb63807ff4b7eac93f0329de24",
+  "warnings": 41,
+  "incompleteNoteIds": [
+    "NP1:138",
+    "NP1:27",
+    "NP1:28",
+    "NP1:30",
+    "NP1:130",
+    "NP1:131",
+    "NP1:132",
+    "NP1:136",
+    "NP1:137",
+    "NP1:72",
+    "NP1:88",
+    "NP2:145",
+    "NP2:146",
+    "NP2:147",
+    "NP2:143",
+    "NP2:142",
+    "NP2:140",
+    "NP2:141",
+    "NP2:133",
+    "NP2:134",
+    "NP2:139",
+    "NP3:135",
+    "NP3:83",
+    "NP4:23",
+    "NP4:144",
+    "NP4:62",
+    "NP4:84",
+    "NP5:62",
+    "NP5:91",
+    "NP5:106",
+    "NP5:109"
+  ],
+  "cueBiasBySource": {
+    "Uploaded HTML": {
+      "singleAnswer": 271,
+      "uniquelyLongestCorrect": 136
+    },
+    "CHN 2026 mock PDF": {
+      "singleAnswer": 100,
+      "uniquelyLongestCorrect": 56
+    },
+    "CHN rationale PDF": {
+      "singleAnswer": 60,
+      "uniquelyLongestCorrect": 28
+    },
+    "NCLEX-RN PDF": {
+      "singleAnswer": 6,
+      "uniquelyLongestCorrect": 0
+    },
+    "Original practice": {
+      "singleAnswer": 56,
+      "uniquelyLongestCorrect": 41
+    },
+    "Uploaded HTML notes": {
+      "singleAnswer": 247,
+      "uniquelyLongestCorrect": 83
+    },
+    "Original NCLEX-style cases": {
+      "singleAnswer": 12,
+      "uniquelyLongestCorrect": 8
+    },
+    "BoardReady V1.3 original educational draft": {
+      "singleAnswer": 222,
+      "uniquelyLongestCorrect": 145
+    },
+    "BoardReady V1.4 original educational draft": {
+      "singleAnswer": 91,
+      "uniquelyLongestCorrect": 80
+    }
+  },
+  "errors": []
+}
+PASS structural content lint. This is not clinical or copyright verification.

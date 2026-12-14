@@ -12,3 +12,9 @@
 Apple instructions: https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios
 
 Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. Use authoritative references and independent nursing-educator guidance.
+
+## V1.4.11 safety changes
+
+Use one active BoardReady window for studying. If another window updates your progress, BoardReady pauses saving in the older window and offers reload or a separate unsaved copy. Reload uses the latest saved progress. Do not restore an old copy over newer progress unless you intend to replace it. Use Save & exit and wait for saving to complete before closing. On some devices, browser storage can still be cleared. Download progress backups regularly; the date records a backup request, not whether the file was successfully retained.
+
+Flagged questions are reference-only. The CHN mock uses 80 unflagged items, and the flagged NCLEX ethics review is available in the library without a score. Question counts update with filters. Difficulty labels are estimates. Clear filters if you have no matches.

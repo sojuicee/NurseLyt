@@ -1,21 +1,21 @@
 /* BoardReady offline shell. Every release must have a new RELEASE and refreshed integrity hashes. */
-const RELEASE = "1.4.10";
+const RELEASE = "1.4.11";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
 const ASSETS = {
-  "./index.html": "sha256-b+Se1gePhEt8jKEHOWhfueL/T/jIkEO+G5s6VNWtT9Q=",
-  "./css/styles.css": "sha256-aXVirSZkO+4TLml/NRqA4LWdgTShN4+AHe4ymX07SIU=",
+  "./index.html": "sha256-qorBFPwbaDJ+343T43odGsyAY8SRUy9Dfk2KfOEGRa0=",
+  "./css/styles.css": "sha256-kC6oyJGVTC9vMc5hh86pin0afvFT6B4j9Vz5Ftl4S/U=",
   "./data/content.js": "sha256-vgcQ7pC+oDQnzYZEB7WZlqT53J2NouUJj0MUfpgpy8E=",
-  "./js/storage.js": "sha256-isF6Dr8T5HMnbbt775Nw3C0kaUZ+8q5J9HzjxKdJLRQ=",
-  "./js/boot.js": "sha256-vb4NPCs2LlHKxIXwSrVT/8g7y12eAPJ6X0fu5zmcE18=",
-  "./js/app.js": "sha256-UB7xK+mToc/LnJnFtLC4uXOiJaHjgFRNDl4/r3g5+1E=",
-  "./js/pwa.js": "sha256-eXuJXbVvKsPBk+5ENpR0NCez+AsLTjq0/hwJF7RLlIg=",
+  "./js/storage.js": "sha256-e+tjPpiF0f+gRcG3CHuqFkOe2vP+HH6/oOW+3FFn3qM=",
+  "./js/boot.js": "sha256-VpAP6TSWHxPaJTqgbuVFVmfdVB35XUKHzji2pQpsuTo=",
+  "./js/app.js": "sha256-TZbYO6Y1jtBFPVgTo2WVJ3ZZILeHKqiWbQhyQjC0Av8=",
+  "./js/pwa.js": "sha256-Gn0ltvobQLzZPe4tSm96FiOjpPualdmQdsuij08zeUo=",
   "./manifest.webmanifest": "sha256-onEjjTiNFGpweaedw6/Q1RmVfjbxPeowiIQgLhNAQTE=",
   "./assets/icons/icon-192.png": "sha256-l797cdqevTiSYyoXiyhFPG+79P2qX+GCm/72/MVqcEY=",
   "./assets/icons/icon-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8=",
   "./assets/icons/apple-touch-icon.png": "sha256-kpG+K31ht295/Qg8M8NXhg5LmarzYx8s2svbMAJRnYg=",
   "./assets/icons/maskable-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8="
 };
-const REVISION = "69bb1ea60015e1dc";
+const REVISION = "266cbf0f99ea68a3";
 const CACHE = PREFIX + RELEASE + ":" + REVISION;
 const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./index.html", SCOPE);

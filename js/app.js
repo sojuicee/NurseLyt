@@ -12,9 +12,18 @@ if (typeof dlg.showModal !== "function") {
     this.removeAttribute("open");
   };
 }
+function openDialog() {
+  const heading = $("#dialogbody h2");
+  if (heading) {
+    heading.id = "active-dialog-title";
+    dlg.setAttribute("aria-labelledby", heading.id);
+    dlg.removeAttribute("aria-label");
+  }
+  dlg.showModal();
+}
 const BASE = window.BOARDREADY_DATA
-    ? window.BOARDREADY_DATA.bankdata
-    : JSON.parse($("#bankdata").textContent),
+  ? window.BOARDREADY_DATA.bankdata
+  : JSON.parse($("#bankdata").textContent),
   NOTES = window.BOARDREADY_DATA
     ? window.BOARDREADY_DATA.notesdata
     : JSON.parse($("#notesdata").textContent),
@@ -228,6 +237,14 @@ function updateUnanswered(session) {
   }
 }
 updateUnanswered(state.session);
+function excludeFlaggedFromSession(session) {
+  for (const section of session?.sections || []) {
+    for (const item of section.items) {
+      if (map.get(item.id)?.warning) item.unscored = true;
+    }
+  }
+}
+excludeFlaggedFromSession(state.session);
 const searchQuery = (text) => norm(text).replace(/['’]/g, "");
 // A restored question can reuse an ID with different text. Cache by object.
 const searchIndex = new WeakMap();
@@ -319,6 +336,29 @@ let page = "home",
   view = { q: "", np: "all", kind: "all", p: 0, difficulty: "all" },
   notesview = { q: "", np: "all", p: 0 },
   catsearch = "";
+function showStorageConflict() {
+  clearInterval(timer);
+  if (typeof document.createElement !== "function" || $("#storage-conflict")) return;
+  if (dlg.open) dlg.close();
+  const panel = document.createElement("dialog");
+  panel.id = "storage-conflict";
+  panel.setAttribute("aria-labelledby", "storage-conflict-title");
+  panel.innerHTML = `<h2 id="storage-conflict-title">Progress updated in another window</h2>
+    <p>To protect your newer saved progress, saving is paused in this window. Reload to continue with the latest saved progress.</p>
+    <p>Any changes made only in this window may not have been saved. You can download a separate copy before reloading. Restoring that copy later would replace your saved progress.</p>
+    <div class="flex"><button class="btn" onclick="location.reload()">Reload BoardReady</button>
+    <button class="btn secondary" onclick="downloadJSON('BoardReady-unsaved-copy.json', state)">Download unsaved copy</button></div>`;
+  document.body.appendChild(panel);
+  panel.addEventListener("cancel", (event) => event.preventDefault());
+  if (typeof panel.showModal === "function") panel.showModal();
+  else {
+    panel.setAttribute("open", "");
+    panel.classList.add("legacy-dialog");
+    for (const element of [app, $("header"), $(".mobile-bottom-nav")]) {
+      if (element) element.inert = true;
+    }
+  }
+}
 function save() {
   try {
     if (window.BRStorage) {
@@ -333,11 +373,21 @@ function save() {
   } catch (e) {
     persist = false;
   }
+  if (window.BRStorage?.conflicted) showStorageConflict();
   updateSaveNotice();
 }
+async function saveAndExit() {
+  save();
+  if (window.BRStorage?.flush) await window.BRStorage.flush();
+  if (!window.BRStorage?.conflicted) go("home");
+}
 function updateSaveNotice() {
+  const indicator = $("#save-state");
+  if (indicator) {
+    indicator.textContent = window.BRStorage?.pending ? "Saving changes…" : persist ? "Changes saved on this device." : "Progress may not be saved.";
+  }
   const notice = $("#save-notice");
-  if (persist || !["home", "history", "exam"].includes(page)) {
+  if (persist || !["home", "history", "exam", "settings", "result"].includes(page)) {
     notice?.remove();
   } else if (!notice) {
     app.insertAdjacentHTML(
@@ -545,8 +595,8 @@ function startSmart(type = "smart") {
       ? dueQuestions()
       : type === "quick"
         ? shuffle(
-            safeQuestions().filter((q) => !state.itemStats[q.id]?.attempts),
-          )
+          safeQuestions().filter((q) => !state.itemStats[q.id]?.attempts),
+        )
         : smartPool();
   if (type === "due" && !pool.length) {
     toast("No scheduled reviews are due today.");
@@ -661,13 +711,29 @@ function home() {
     last = state.history[0],
     answered = summary.reduce((sum, row) => sum + row.seen, 0);
   paint(
-    `<section class="hero"><div><div class="eyebrow">Nursing board preparation</div><h1>Study with purpose.</h1><p>Review nursing concepts, practice questions and prepare for PNLE, NCLEX and mock boards at your own pace.</p><div class="flex">${state.session ? btn("Continue saved session", "go('exam')") : btn("Start smart practice", "startSmart()")}${btn("Choose practice mode", "go('practice')", "secondary")}</div></div><aside>${goalMarkup()}<div class="between" style="margin-top:15px"><small>${streak()} day study streak</small><small>${due} due for review</small></div>${due ? btn("Review due questions", "startSmart('due')", "secondary") : ""}</aside></section><div class="stats"><div class="stat"><b>${formatCount(BANK.length)}</b><span>Practice questions</span></div><div class="stat"><b>${formatCount(NOTES.length)}</b><span>Study topics</span></div><div class="stat"><b>${last ? last.percent + "%" : "—"}</b><span>Last practice score</span></div></div><h2 class="section">What would you like to do?</h2><div class="homeactions">${tile("STUDY", "Study notes", "Read explanations and review nursing concepts by subject.", "Open study notes", "go('review')")}${tile("PRACTICE", "Quick practice", "Answer a short set of questions with explanations.", "Start quick practice", "startSmart('quick')")}${tile("EXAMS", "Mock boards & exams", "Choose PNLE, NCLEX or a focused mock board.", "Choose an exam", "go('practice')")}${tile("QUESTIONS", "Question library", "Search topics, find unanswered questions or review bookmarks.", "Browse questions", "openBank()")}</div><div class="card section"><h2>Continue learning</h2><p>${formatCount(answered)} of ${formatCount(BANK.length)} questions answered.</p><div class="progress"><i style="width:${pct(answered, BANK.length)}%"></i></div>${weak ? `<p><b>Suggested focus: ${esc(weak.np)} · ${esc(TITLES[weak.np])}</b><br><small>${weak.accuracy}% correct on latest answers (${weak.seen} questions answered).</small></p>` : '<p class="muted">Complete practice questions to get study recommendations.</p>'}<div class="flex">${btn("Practice unanswered", "openBank('unanswered')")}${btn("Review missed", "openBank('missed')", "secondary")}${btn("View progress", "go('history')", "secondary")}</div></div><p class="source section">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect.</p>`,
+    `<section class="hero"><div><div class="eyebrow">Nursing board preparation</div><h1>Study with purpose.</h1><p>Review nursing concepts, practice questions and prepare for PNLE, NCLEX and mock boards at your own pace.</p><div class="flex">${state.session ? btn("Continue saved session", "go('exam')") : btn("Start smart practice", "startSmart()")}${btn("Choose practice mode", "go('practice')", "secondary")}</div></div><aside>${goalMarkup()}<div class="between" style="margin-top:15px"><small>${streak()} day study streak</small><small>${due} due for review</small></div>${due ? btn("Review due questions", "startSmart('due')", "secondary") : ""}</aside></section><div class="stats"><div class="stat"><b>${formatCount(BANK.length)}</b><span>Practice questions</span></div><div class="stat"><b>${formatCount(NOTES.length)}</b><span>Study topics</span></div><div class="stat"><b>${last && last.total ? last.percent + "%" : "—"}</b><span>Last practice score</span></div></div><h2 class="section">What would you like to do?</h2><div class="homeactions">${tile("STUDY", "Study notes", "Read explanations and review nursing concepts by subject.", "Open study notes", "go('review')")}${tile("PRACTICE", "Quick practice", "Answer a short set of questions with explanations.", "Start quick practice", "startSmart('quick')")}${tile("EXAMS", "Mock boards & exams", "Choose PNLE, NCLEX or a focused mock board.", "Choose an exam", "go('practice')")}${tile("QUESTIONS", "Question library", "Search topics, find unanswered questions or review bookmarks.", "Browse questions", "openBank()")}</div><div class="card section"><h2>Continue learning</h2><p>${formatCount(answered)} of ${formatCount(BANK.length)} questions answered.</p><div class="progress"><i style="width:${pct(answered, BANK.length)}%"></i></div>${weak ? `<p><b>Suggested focus: ${esc(weak.np)} · ${esc(TITLES[weak.np])}</b><br><small>${weak.accuracy}% correct on latest answers (${weak.seen} questions answered).</small></p>` : '<p class="muted">Complete practice questions to get study recommendations.</p>'}<div class="flex">${btn("Practice unanswered", "openBank('unanswered')")}${btn("Review missed", "openBank('missed')", "secondary")}${btn("View progress", "go('history')", "secondary")}</div></div><p class="source section">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect.</p>`,
   );
 }
 function practice() {
   paint(
     `<h1>Practice</h1><p class="muted">Choose a study activity or a board-style examination.</p>${state.session ? `<div class="rule"><b>Saved session: ${esc(state.session.title)}</b><div class="flex">${btn("Continue session", "go('exam')")}</div></div>` : ""}<div class="grid">${tile("PERSONALIZED", "Smart practice", "Reviews due questions, missed answers and topics that need attention.", "Start smart practice", "startSmart()")}${tile("SHORT SESSION", "Quick practice", "A short, untimed practice session by default.", "Start quick practice", "startSmart('quick')")}${tile("REVIEW", "Scheduled review", `${dueQuestions().length} questions are due today. Review previously answered questions.`, "Review due questions", "startSmart('due')")}${tile("PNLE", "PNLE practice", "Full 500-question or individual nursing practice subject.", "Choose PNLE", "go('pnle')")}${tile("NCLEX", "NCLEX-RN practice", "Fixed-length 85- or 150-item exam-style practice.", "Choose NCLEX", "go('nclex')")}${tile("MOCK", "Mock boards", "Full board-style or focused subject practice.", "Choose mock board", "go('mock')")}${tile("QUESTIONS", "Custom practice", "Choose questions by subject, difficulty and type.", "Browse questions", "openBank()")}${tile("MISTAKES", "Review missed", "Find questions you answered incorrectly.", "Review mistakes", "openBank('missed')")}${tile("SAVED", "Bookmarks", "Revisit your saved questions.", "View bookmarks", "openBank('bookmarked')")}</div>`,
   );
+}
+const BACKUP_KEY = KEY + "-backup-at";
+function backupTimestamp() {
+  try {
+    const value = Number(localStorage.getItem(BACKUP_KEY));
+    return Number.isFinite(value) && value > 0 && value <= Date.now() ? value : 0;
+  } catch (error) {
+    return 0;
+  }
+}
+function backupStatus() {
+  const timestamp = backupTimestamp();
+  const days = timestamp ? Math.floor((Date.now() - timestamp) / 86400000) : 0;
+  const label = timestamp ? new Date(timestamp).toLocaleDateString() : "Not recorded";
+  const remind = state.history.length && (!timestamp || days >= 7);
+  return `<p class="helptext"><b>Last backup requested:</b> ${esc(label)}${timestamp ? ` (${days} day${days === 1 ? "" : "s"} ago)` : ""}.</p>${remind ? '<p class="helptext">Keep a recent backup in case your device clears saved progress.</p>' : ""}`;
 }
 function settings() {
   const p = state.preferences;
@@ -702,18 +768,18 @@ function settings() {
         [100, "100 questions"],
       ],
       p.goal,
-    )}</select></label><p class="helptext">Your goal counts answered questions in completed sessions.</p></section><section class="card reset-card"><h2>Reset study progress</h2><p>Start fresh by clearing your study history, bookmarks and saved session. Your study materials and appearance stay the same.</p>${btn("Reset all progress", "resetProgressDialog()", "reset-entry")}</section></div><div class="settings-column"><section class="card"><h2>Progress backup</h2><p>Save a backup before changing devices or clearing browser data. Restoring a backup replaces current progress.</p><div class="flex">${btn("Download backup", "exportProgress()")}${btn("Restore backup", "restoreDialog()", "secondary")}</div><p class="helptext">${persist ? "Progress is saved on this device. Keep a backup for safekeeping." : "Automatic saving is unavailable or still being checked. Keep a backup."}</p></section><section class="card"><h2>About BoardReady</h2><p>Version details, study guidance and references.</p>${btn("About & references", "go('about')", "secondary")}<details><summary>Advanced question bank tools</summary><p class="helptext">Optional tools for managing authorized question banks. No additional files are needed to study.</p><div class="flex">${btn("Import questions", "importDialog()", "secondary")}${btn("Export questions", "exportBank()", "secondary")}</div></details></section></div></div></div>`,
+    )}</select></label><p class="helptext">Your goal counts answered questions in completed sessions.</p></section><section class="card reset-card"><h2>Reset study progress</h2><p>Start fresh by clearing your study history, bookmarks and saved session. Your study materials and appearance stay the same.</p>${btn("Reset all progress", "resetProgressDialog()", "reset-entry")}</section></div><div class="settings-column"><section class="card"><h2>Progress backup</h2><p>Save a backup before changing devices or clearing browser data. Restoring a backup replaces current progress.</p><div id="backup-status">${backupStatus()}</div><div class="flex">${btn("Download backup", "exportProgress()")}${btn("Restore backup", "restoreDialog()", "secondary")}</div><p class="helptext">${persist ? "Progress is saved on this device. Keep a backup for safekeeping." : "Automatic saving is unavailable or still being checked. Keep a backup."}</p></section><section class="card"><h2>About BoardReady</h2><p>Version details, study guidance and references.</p>${btn("About & references", "go('about')", "secondary")}<details><summary>Advanced question bank tools</summary><p class="helptext">Optional tools for managing authorized question banks. No additional files are needed to study.</p><div class="flex">${btn("Import questions", "importDialog()", "secondary")}${btn("Export questions", "exportBank()", "secondary")}</div></details></section></div></div></div>`,
   );
 }
 function about() {
   paint(
-    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.10</h2><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.10 revises 257 questions. Previously answered items retain the wording and scoring from your original attempt. New attempts use the revised choices.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from smart practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
+    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.11</h2><p>This update protects saved progress across windows, excludes flagged questions from new scores, improves filters and accessibility, and adds backup reminders. Difficulty labels remain estimates.</p><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.10 revises 257 questions. Previously answered items retain the wording and scoring from your original attempt. New attempts use the revised choices.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from all new scored practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
   );
 }
 function resetProgressDialog() {
   $("#dialogbody").innerHTML =
     `<h2 id="resettitle">Reset all study progress?</h2><p>This deletes your exam history, saved exam, bookmarks, missed questions, completed study notes, study activity, streaks and scheduled reviews on this device.</p><p>Your question bank, imported questions, color preset, text size and daily goal will stay unchanged.</p><p><b>This cannot be undone without a backup.</b></p><div class="flex">${btn("Cancel", "dlg.close()", "secondary")}${btn("Download backup", "exportProgress()", "secondary")}</div><label class="reset-confirm"><input id="resetconfirm" type="checkbox" onchange="$('#resetcommit').disabled=!this.checked"> I understand that my study progress will be deleted.</label><button type="button" class="btn danger" id="resetcommit" disabled onclick="resetStudyProgress()">Reset all progress</button>`;
-  dlg.showModal();
+  openDialog();
 }
 function resetStudyProgress() {
   if (!$("#resetconfirm") || !$("#resetconfirm").checked) return;
@@ -742,7 +808,7 @@ function resetStudyProgress() {
 function restoreDialog() {
   document.querySelector("#dialogbody").innerHTML =
     `<h2>Restore progress</h2><p>Choose a BoardReady progress backup. Restoring replaces current progress, bookmarks, imported questions and any saved session.</p><input class="restorearea" id="restorefile" type="file" accept=".json,application/json"><div class="flex">${btn("Restore", "restoreProgress()")}${btn("Cancel", "dlg.close()", "secondary")}</div><p id="restorestatus" role="status" class="source"></p>`;
-  dlg.showModal();
+  openDialog();
 }
 function validProgress(x) {
   if (
@@ -933,6 +999,7 @@ function applyBackup(restored) {
   for (const q of state.imports) registerQuestion(q);
   BANK = [...unique.values()];
   updateUnanswered(state.session);
+  excludeFlaggedFromSession(state.session);
   if (!state.statsMigrated) {
     migrating = true;
     for (const r of [...state.history].reverse())
@@ -959,11 +1026,11 @@ async function restoreProgress() {
       typeof f.text === "function"
         ? await f.text()
         : await new Promise((res, rej) => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.onerror = rej;
-            r.readAsText(f);
-          });
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsText(f);
+        });
     if (
       !dlg.hasAttribute("open") ||
       !status.isConnected ||
@@ -1001,12 +1068,12 @@ function pnle() {
 }
 function mock() {
   paint(
-    `<div class="eyebrow">Exam rehearsal</div><h1>Mock board</h1><p class="muted">Select a dedicated exam or a randomized practice simulation.</p><div class="grid">${tile("DEDICATED · 100 ITEMS", "Community Health Nursing mock", "100 questions on community health. Some historical guidance is flagged for review.", "Configure", "setup('exact')")}${tile("FULL · 500 ITEMS", "Comprehensive mock", "Randomized questions across all five nursing practice subjects.", "Configure", "setup('mockfull')")}${tile("CUSTOM", "Focused mock", "Choose NP I–V and the desired number of items.", "Configure", "setup('custom')")}</div>${rulePN()}`,
+    `<div class="eyebrow">Exam rehearsal</div><h1>Mock board</h1><p class="muted">Select a dedicated exam or a randomized practice simulation.</p><div class="grid">${tile(`DEDICATED · ${sourcePool("CHN 2026 mock PDF").length} ITEMS`, "Community Health Nursing mock", `${sourcePool("CHN 2026 mock PDF").length} questions on community health. Flagged items are excluded from scoring.`, "Configure", "setup('exact')")}${tile("FULL · 500 ITEMS", "Comprehensive mock", "Randomized questions across all five nursing practice subjects.", "Configure", "setup('mockfull')")}${tile("CUSTOM", "Focused mock", "Choose NP I–V and the desired number of items.", "Configure", "setup('custom')")}</div>${rulePN()}`,
   );
 }
 function nclex() {
   paint(
-    `<div class="eyebrow">National Council Licensure Examination</div><h1>NCLEX practice</h1><p class="muted">Practice clinical judgment and entry-level registered nursing. PNLE and NCLEX share nursing concepts, but have different blueprints and scoring.</p>${ruleNC()}<div class="grid">${tile("RN · 85 ITEMS", "Minimum-length practice", "85 questions, including 18 clinical judgment case questions and 15 simulated unscored questions.", "Configure", "setup('rn85')")}${tile("RN · 150 ITEMS", "Maximum-length practice", "150 questions, five-hour timer and no backtracking in exam mode.", "Configure", "setup('rn150')")}${tile("RN · QUICK REVIEW", "Ethics and management of care", "10 questions on nursing responsibilities, ethics and delegation.", "Configure", "setup('rnsource')")}${tile("PN · EXAM GUIDE", "NCLEX-PN", "For practical and vocational nursing. Official test plan; no practice exam in this version.", "View official plan", "window.open(SOURCES.nclex,'_blank','noopener')")}</div><div class="notice">These practice exams cover shared nursing concepts and simplified clinical judgment cases. They do not reproduce official NCLEX adaptive scoring or every question format.</div>`,
+    `<div class="eyebrow">National Council Licensure Examination</div><h1>NCLEX practice</h1><p class="muted">Practice clinical judgment and entry-level registered nursing. PNLE and NCLEX share nursing concepts, but have different blueprints and scoring.</p>${ruleNC()}<div class="grid">${tile("RN · 85 ITEMS", "Minimum-length practice", "85 questions, including 18 clinical judgment case questions and 15 simulated unscored questions.", "Configure", "setup('rn85')")}${tile("RN · 150 ITEMS", "Maximum-length practice", "150 questions, five-hour timer and no backtracking in exam mode.", "Configure", "setup('rn150')")}${tile("RN · REFERENCE REVIEW", "Ethics and management of care", "These source questions are flagged for review and are not scored. Read the questions and their warnings in the library.", "Review questions", "openBank('ethics-source','NCLEX')")}${tile("PN · EXAM GUIDE", "NCLEX-PN", "For practical and vocational nursing. Official test plan; no practice exam in this version.", "View official plan", "window.open(SOURCES.nclex,'_blank','noopener')")}</div><div class="notice">These practice exams cover shared nursing concepts and simplified clinical judgment cases. They do not reproduce official NCLEX adaptive scoring or every question format.</div>`,
   );
 }
 function eligible(n) {
@@ -1021,15 +1088,9 @@ function weighted(pool, n) {
 }
 function makeItem(q) {
   let order = q.options.map((_, i) => i);
-  if (
-    q.revision === 2 ||
-    !q.options.some((x) =>
-      /all (?:of )?(?:the )?above|none (?:of )?(?:the )?above|both [A-D]|[A-D] and [A-D]|[A-D] only|all of these|(?:option|choice) [A-D]|(?:[1-5]|[IV]+) (?:and|only) (?:[1-5]|[IV]+)|^[A-D]\s*(?:,|&|and)\s*[A-D]/i.test(
-        x,
-      ),
-    )
-  )
-    order = shuffle(order);
+  // Built-in options were audited for positional references. Imported questions
+  // stay in the reference library until reviewed; explicit fixedOrder is honored.
+  if (!q.fixedOrder) order = shuffle(order);
   return {
     id: q.id,
     ...(q.revision && { revision: q.revision }),
@@ -1040,7 +1101,23 @@ function makeItem(q) {
     unscored: false,
   };
 }
+function sourcePool(source) {
+  return BANK.filter((q) => q.source === source && !q.warning);
+}
 function setup(type, np = "NP1", ids = null) {
+  if (ids) ids = [...new Set(ids)].filter((id) => map.has(id) && !map.get(id).warning);
+  if (ids && !ids.length) {
+    toast("No questions are available for scored practice. Flagged questions can be reviewed in the library.");
+    return;
+  }
+  if (type === "rnsource" && !sourcePool("NCLEX-RN PDF").length) {
+    openBank("ethics-source", "NCLEX");
+    return;
+  }
+  if (type === "exact" && !sourcePool("CHN 2026 mock PDF").length) {
+    toast("This mock is unavailable while its questions are under review.");
+    return;
+  }
   if (state.session) {
     if (
       !confirm(
@@ -1064,18 +1141,19 @@ function setup(type, np = "NP1", ids = null) {
     due: "Review due questions",
   };
   let isRN = type.startsWith("rn");
-  let max = ids ? ids.length : eligible(np).length;
+  let max = ids ? ids.length : type === "exact" ? sourcePool("CHN 2026 mock PDF").length : type === "rnsource" ? sourcePool("NCLEX-RN PDF").length : eligible(np).length;
   let title = titles[type] || "Practice";
   $("#dialogbody").innerHTML =
-    `<div class="eyebrow">Exam setup</div><h2>${esc(title)}</h2><p class="muted">Choose how you want to practice.</p>${type === "custom" ? `<label>Subject <select id="setnp" onchange="updateCustomLimit()">${NPS.map((n) => `<option value="${n}">${n + " · " + TITLES[n]}</option>`).join("")}</select></label>` : ""}${["custom", "drill", "smart", "quick", "due"].includes(type) ? `<p><label>Items <input id="setnum" type="number" min="1" max="${max}" value="${Math.min(type === "quick" ? 10 : state.preferences.goal || 25, max)}"></label></p>` : ""}<fieldset><legend>When should answers be revealed?</legend><label class="choice"><input type="radio" name="feedback" value="end" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>After the exam</label><label class="choice"><input type="radio" name="feedback" value="instant" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>After each question</label></fieldset><fieldset><legend>Timer</legend><label class="choice"><input type="radio" name="timing" value="timed" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>Timed practice</label><label class="choice"><input type="radio" name="timing" value="none" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>No time limit</label></fieldset><p class="source">${isRN ? "NCLEX practice does not produce an official pass/fail decision." : "Full exam results apply the 75% / 60% practice thresholds only."} Practice scores are for study only.</p><div class="flex">${btn("Start attempt", "startConfigured()")} ${btn("Cancel", "dlg.close()", "secondary")}</div>`;
+    `<div class="eyebrow">Exam setup</div><h2>${esc(title)}</h2><p class="muted">Choose how you want to practice.</p>${["custom", "drill", "smart", "quick", "due", "exact", "rnsource"].includes(type) ? `<p id="setup-count" class="helptext">${formatCount(max)} questions available for scored practice.</p>` : ""}${type === "custom" ? `<label>Subject <select id="setnp" onchange="updateCustomLimit()">${NPS.map((n) => `<option value="${n}">${n + " · " + TITLES[n]}</option>`).join("")}</select></label>` : ""}${["custom", "drill", "smart", "quick", "due"].includes(type) ? `<p><label>Items <input id="setnum" type="number" min="1" max="${max}" value="${Math.min(type === "quick" ? 10 : state.preferences.goal || 25, max)}"></label></p>` : ""}<fieldset><legend>When should answers be revealed?</legend><label class="choice"><input type="radio" name="feedback" value="end" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>After the exam</label><label class="choice"><input type="radio" name="feedback" value="instant" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>After each question</label></fieldset><fieldset><legend>Timer</legend><label class="choice"><input type="radio" name="timing" value="timed" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>Timed practice</label><label class="choice"><input type="radio" name="timing" value="none" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>No time limit</label></fieldset><p class="source">${isRN ? "NCLEX practice does not produce an official pass/fail decision." : "Full exam results apply the 75% / 60% practice thresholds only."} Practice scores are for study only.</p><div class="flex">${btn("Start attempt", "startConfigured()")} ${btn("Cancel", "dlg.close()", "secondary")}</div>`;
   setup.config = { type, np, ids, title };
-  dlg.showModal();
+  openDialog();
 }
 function updateCustomLimit() {
   const max = eligible($("#setnp").value).length;
   const input = $("#setnum");
   input.max = max;
   input.value = clampNum(input.value, max);
+  $("#setup-count").textContent = `${formatCount(max)} questions available for scored practice.`;
 }
 function startConfigured() {
   let { type, np, ids, title } = setup.config;
@@ -1085,7 +1163,7 @@ function startConfigured() {
   const add = (n, qs, min) =>
     sections.push({
       name: n,
-      items: qs.map(makeItem),
+      items: qs.filter((q) => q && !q.warning).map(makeItem),
       minutes: min,
       deadline: null,
       finished: false,
@@ -1096,8 +1174,8 @@ function startConfigured() {
   else if (type === "exact")
     add(
       "NP1",
-      shuffle(BANK.filter((q) => q.source === "CHN 2026 mock PDF")),
-      120,
+      shuffle(sourcePool("CHN 2026 mock PDF")),
+      Math.ceil(sourcePool("CHN 2026 mock PDF").length * 1.2),
     );
   else if (type === "custom") {
     np = $("#setnp").value;
@@ -1105,7 +1183,7 @@ function startConfigured() {
     add(np, weighted(eligible(np), n), Math.ceil(n * 1.2));
     title = `${np} custom mock`;
   } else if (["drill", "smart", "quick", "due"].includes(type)) {
-    let pool = ids.map((id) => map.get(id)).filter(Boolean),
+    let pool = (ids || []).map((id) => map.get(id)).filter((q) => q && !q.warning),
       n = clampNum($("#setnum").value, pool.length);
     add(
       "Practice",
@@ -1113,12 +1191,13 @@ function startConfigured() {
       Math.ceil(n * 1.2),
     );
   } else if (type === "rnsource") {
-    add("NCLEX", shuffle(BANK.filter((q) => q.source === "NCLEX-RN PDF")), 20);
+    add("NCLEX", shuffle(sourcePool("NCLEX-RN PDF")), 20);
   } else {
     let n = type === "rn85" ? 85 : 150;
     let caseQs = BANK.filter((q) => q.kind === "NGN case" && !q.warning);
     let pool = BANK.filter(
       (q) =>
+        !q.warning &&
         q.kind !== "concept recall" &&
         q.kind !== "NGN case" &&
         ((["NP2", "NP3", "NP4", "NP5"].includes(q.np) &&
@@ -1127,8 +1206,7 @@ function startConfigured() {
             q.q + " " + q.rationale + " " + q.options.join(" "),
           )) ||
           (q.np === "NCLEX" && /^V1[34]Q/.test(q.id) && !q.warning) ||
-          (q.source === "NCLEX-RN PDF" &&
-            !q.warning.includes("not a required malpractice element"))),
+          q.source === "NCLEX-RN PDF"),
     );
     let stand = shuffle(pool).slice(0, n - 18),
       groups = shuffle([...new Set(caseQs.map((q) => q.topic))])
@@ -1214,6 +1292,9 @@ function refreshQuestion(showFeedback = false) {
   const feedbackEl = showFeedback ? $(".examgrid .rationale") : null;
   scrollAfterRender(y, feedbackEl);
 }
+function paletteLabel(item, index) {
+  return `Question ${index + 1}, ${item.selected.length ? "answered" : "unanswered"}${item.flag ? ", flagged" : ""}`;
+}
 function exam() {
   if (!state.session) {
     go("home");
@@ -1224,6 +1305,7 @@ function exam() {
     showBreak();
     return;
   }
+  excludeFlaggedFromSession(s);
   const { sec, q } = get();
   if (!q) {
     toast("Question unavailable.");
@@ -1232,7 +1314,7 @@ function exam() {
   }
   const strict = isStrict(s);
   paint(
-    `<div class="examhead"><div class="between"><div><div class="eyebrow">${esc(s.title)} · Section ${s.sec + 1}/${s.sections.length}</div><b class="exam-title">${esc(sec.name)}${TITLES[sec.name] ? " · " + esc(TITLES[sec.name]) : ""}</b></div><span id="clock" class="timer" aria-live="off">${s.timed ? "--:--" : "Untimed"}</span></div><div class="between"><small>Question <span id="position"></span> of ${sec.items.length}</small><small id="answered"></small></div><div class="progress"><i id="completion"></i></div></div><div class="examgrid"><section class="card" id="question"></section><aside class="card questionnav"><details ${!strict && window.innerWidth > 900 ? "open" : ""}><summary>Question list</summary><p class="source">${strict ? "Forward-only · answered items are locked." : "Olive = answered · outline = flagged."}</p><div class="palette">${sec.items.map((x, i) => `<button class="${x.selected.length ? "done" : ""} ${x.flag ? "flag" : ""} ${i === s.pos ? "current" : ""}" ${strict ? "disabled" : ""} onclick="jump(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`).join("")}</div></details><div class="flex" style="margin-top:16px">${btn("Submit section", "finishAsk()", "secondary")}${btn("Save & exit", "go('home')", "ghost")}</div><p class="source" style="margin-top:12px">${s.timed ? "Timer continues while you are away or the page is closed." : "No time limit."} Your choices autosave.</p></aside></div>`,
+    `<div class="examhead"><div class="between"><div><div class="eyebrow">${esc(s.title)} · Section ${s.sec + 1}/${s.sections.length}</div><b class="exam-title">${esc(sec.name)}${TITLES[sec.name] ? " · " + esc(TITLES[sec.name]) : ""}</b></div><span id="clock" class="timer" aria-live="off">${s.timed ? "--:--" : "Untimed"}</span></div><div class="between"><small>Question <span id="position"></span> of ${sec.items.length}</small><small id="answered"></small></div><div class="progress"><i id="completion"></i></div></div><div class="examgrid"><section class="card" id="question"></section><aside class="card questionnav"><details ${!strict && window.innerWidth > 900 ? "open" : ""}><summary>Question list</summary><p class="source">${strict ? "Forward-only · answered items are locked." : "Olive = answered · outline = flagged."}</p><div class="palette">${sec.items.map((x, i) => `<button class="${x.selected.length ? "done" : ""} ${x.flag ? "flag" : ""} ${i === s.pos ? "current" : ""}" ${strict ? "disabled" : ""} onclick="jump(${i})" aria-label="${paletteLabel(x, i)}" ${i === s.pos ? 'aria-current="step"' : ""}>${i + 1}</button>`).join("")}</div></details><div class="flex" style="margin-top:16px">${btn("Submit section", "finishAsk()", "secondary")}${btn("Save & exit", "saveAndExit()", "ghost")}</div><p class="source" style="margin-top:12px">${s.timed ? "Timer continues while you are away or the page is closed." : "No time limit."} <span id="save-state" role="status">${window.BRStorage?.pending ? "Saving changes…" : persist ? "Changes saved on this device." : "Progress may not be saved."}</span></p></aside></div>`,
   );
   renderQuestion();
   clearInterval(timer);
@@ -1253,14 +1335,18 @@ function renderQuestion() {
   $("#answered").textContent = `${answered} answered`;
   $("#completion").style.width = pct(answered, sec.items.length) + "%";
   const palette = $(".palette");
-  palette.querySelector(".current")?.classList.remove("current");
+  const previous = palette.querySelector(".current");
+  previous?.classList.remove("current");
+  previous?.removeAttribute("aria-current");
   const button = palette.children[s.pos];
   button.classList.add("current");
   button.classList.toggle("done", it.selected.length > 0);
   button.classList.toggle("flag", !!it.flag);
+  button.setAttribute("aria-label", paletteLabel(it, s.pos));
+  button.setAttribute("aria-current", "step");
   $("#question").innerHTML =
-    `<div class="between"><span class="tag">${esc(q.kind === "concept recall" ? "Concept recall" : q.answers.length > 1 ? "Select all that apply" : q.kind === "NGN case" ? "Clinical judgment" : "Single best answer")}</span><div class="flex">${btn(it.flag ? "Flagged" : "Flag", "flag()", "ghost")}${btn(state.bookmarks[canonical(q.id)] ? "Saved" : "Bookmark", "bookmarkCurrent()", "ghost")}</div></div>${q.context ? `<div class="case"><b>Situation</b><br>${esc(q.context)}</div>` : ""}<div class="stem">${esc(q.q)}</div>
-    ${it.order.map((o, i) => `<button class="option ${it.selected.includes(o) ? "selected" : ""} ${revealed ? (q.answers.includes(o) ? "correct" : it.selected.includes(o) ? "wrong" : "") : ""}" aria-pressed="${it.selected.includes(o)}" ${it.locked ? "disabled" : ""} onclick="choose(${o})"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(q.options[o])}</span></button>`).join("")}
+    `<div class="between"><span class="tag">${esc(q.kind === "concept recall" ? "Concept recall" : q.answers.length > 1 ? "Select all that apply" : q.kind === "NGN case" ? "Clinical judgment" : "Single best answer")}</span><div class="flex">${btn(it.flag ? "Flagged" : "Flag", "flag()", "ghost")}${btn(state.bookmarks[canonical(q.id)] ? "Saved" : "Bookmark", "bookmarkCurrent()", "ghost")}</div></div>${q.context ? `<div class="case"><b>Situation</b><br>${esc(q.context)}</div>` : ""}${q.warning ? `<div class="notice" role="note"><b>Not scored:</b> ${esc(studentWarning(q.warning))}</div>` : ""}<div class="stem" id="question-stem">${esc(q.q)}</div>
+    <div role="group" aria-labelledby="question-stem">${it.order.map((o, i) => `<button class="option ${it.selected.includes(o) ? "selected" : ""} ${revealed ? (q.answers.includes(o) ? "correct" : it.selected.includes(o) ? "wrong" : "") : ""}" aria-pressed="${it.selected.includes(o)}" ${it.locked ? "disabled" : ""} onclick="choose(${o})"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(q.options[o])}</span></button>`).join("")}</div>
     ${s.mode === "instant" && !it.locked && it.selected.length ? confidenceMarkup(it) : ""}${revealed ? feedback(q, it) : ""}
     <div class="footnav">${strict ? '<span class="source">No backtracking in NCLEX exam mode.</span>' : `<button class="btn secondary" onclick="move(-1)" ${s.pos === 0 ? "disabled" : ""}>Previous</button>`}${s.mode === "instant" && !it.locked ? `<button class="btn" onclick="checkAnswer()" ${it.selected.length ? "" : "disabled"}>Check answer</button>` : `<button class="btn" onclick="next()" ${strict && !it.selected.length ? "disabled" : ""}>${s.pos === sec.items.length - 1 ? "Finish section" : "Next question"}</button>`}</div><p class="source" style="margin-top:12px">${revealed ? "Review the explanation above." : "Answer feedback " + (s.mode === "end" ? "hidden until completion." : "available after submission.")}</p>`;
 }
@@ -1282,7 +1368,8 @@ function studentWarning(w) {
     );
 }
 function feedback(q, it) {
-  return `<div class="rationale"><b class="${correct(it) ? "righttext" : "wrongtext"}">${correct(it) ? "Correct" : "Incorrect"}</b><p><b>Answer:</b> ${esc(q.answers.map((i) => q.options[i]).join(" · "))}</p><p>${esc(q.rationale)}</p>${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<span class="source">Study feedback</span>${sourceInfo(q)}</div>`;
+  const referenceOnly = !!q.warning && !!it.unscored;
+  return `<div class="rationale"><b class="${referenceOnly ? "" : correct(it) ? "righttext" : "wrongtext"}">${referenceOnly ? "Reference only · not scored" : correct(it) ? "Correct" : "Incorrect"}</b><p><b>${q.warning ? "Source answer (under review):" : "Answer:"}</b> ${esc(q.answers.map((i) => q.options[i]).join(" · "))}</p><p>${esc(q.rationale)}</p>${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<span class="source">Study feedback</span>${sourceInfo(q)}</div>`;
 }
 function timeExpired() {
   const s = state.session;
@@ -1400,7 +1487,7 @@ function showBreak() {
   clearInterval(timer);
   let s = state.session;
   paint(
-    `<div class="card" style="max-width:720px;margin:30px auto"><div class="eyebrow">Section complete</div><h1>${esc(s.sections[s.sec].name)} submitted</h1><p>Take a break. Your answers are saved, and the next section timer will begin when you start it. Answers are not revealed during full exam mode.</p>${btn("Start next section", "startNext()")} ${btn("Save & exit", "go('home')", "secondary")}</div>`,
+    `<div class="card" style="max-width:720px;margin:30px auto"><div class="eyebrow">Section complete</div><h1>${esc(s.sections[s.sec].name)} submitted</h1><p>Take a break. Your answers save automatically, and the next section timer will begin when you start it. Answers are not revealed during full exam mode.</p>${btn("Start next section", "startNext()")} ${btn("Save & exit", "saveAndExit()", "secondary")}</div>`,
   );
 }
 function startNext() {
@@ -1415,6 +1502,7 @@ function startNext() {
 }
 function complete() {
   let s = state.session;
+  excludeFlaggedFromSession(s);
   let sections = s.sections.map((sec) => {
     let items = sec.items.filter((x) => !x.unscored),
       right = items.filter(correct).length;
@@ -1460,6 +1548,15 @@ function complete() {
   state.history = state.history.slice(0, 25);
   state.session = null;
   save();
+  if (window.BRStorage?.requestPersistence && !window.BRStorage.conflicted) {
+    // Request once per device where the browser supports it. Denial is normal.
+    try {
+      if (!localStorage.getItem(KEY + "-persist-requested")) {
+        localStorage.setItem(KEY + "-persist-requested", "1");
+        window.BRStorage.requestPersistence();
+      }
+    } catch (error) { window.BRStorage.requestPersistence(); }
+  }
   result.id = record.id;
   go("result");
 }
@@ -1467,7 +1564,7 @@ function sectionBreakdown(section) {
   // Earlier versions could store unvalidated section scores in local history.
   const percent = Number.isFinite(section.percent) ? section.percent : 0;
   return `<div class="listrow"><div><strong>${esc(section.name)}</strong>
-    <small>${esc(section.right)}/${esc(section.total)} · ${percent}%</small></div>
+    <small>${esc(section.right)}/${esc(section.total)} · ${section.total === 0 ? "Not scored" : percent + "%"}</small></div>
     <div style="width:45%"><div class="progress"><i style="width:${percent}%"></i></div></div></div>`;
 }
 function result() {
@@ -1481,7 +1578,7 @@ function result() {
       full || r.type === "subject" || r.type === "exact" || r.type === "custom",
     pass = full && r.percent >= 75 && r.sections.every((x) => x.percent >= 60);
   paint(
-    `<div class="eyebrow">Attempt report</div><h1>${esc(r.title)}</h1><div class="grid"><div class="card"><div class="resultnum">${r.percent}%</div><p>${r.right} / ${r.total} scored items</p></div><div class="card"><h3>${full ? (pass ? "Practice thresholds met" : "Practice thresholds not met") : pn ? "Practice score" : "Practice result only"}</h3><p>${full ? "75% average and each subject at least 60%." : pn ? "Single-subject score is not an official pass decision." : "No official NCLEX pass prediction or CAT ability estimate."}</p></div><div class="card"><h3>Review next</h3><p>${r.total - r.right} incorrect or blank scored items.</p>${btn("Retry missed items", `retry('${r.id}')`, "secondary")}</div></div><div class="card section"><h2>Section breakdown</h2>${r.sections.map(sectionBreakdown).join("")}</div><div class="section between"><h2>Answer review</h2><div class="flex"><select id="resultfilter" onchange="result.offset=0;renderResultItems()"><option value="all">All items</option><option value="wrong">Incorrect / unanswered</option><option value="flag">Flagged</option><option value="unscored">Unscored</option></select>${btn("Print current page", "print()", "secondary")}</div></div><div id="resultitems"></div><div class="result-actions"><div class="pagebuttons" id="resultpages"></div>${btn("Back to progress", "go('history')", "secondary")}</div>`,
+    `<div class="eyebrow">Attempt report</div><h1>${esc(r.title)}</h1><div class="grid"><div class="card"><div class="resultnum">${r.total ? r.percent + "%" : "No score"}</div><p>${r.right} / ${r.total} scored items</p></div><div class="card"><h3>${full ? (pass ? "Practice thresholds met" : "Practice thresholds not met") : pn ? "Practice score" : "Practice result only"}</h3><p>${full ? "75% average and each subject at least 60%." : pn ? "Single-subject score is not an official pass decision." : "No official NCLEX pass prediction or CAT ability estimate."}</p></div><div class="card"><h3>Review next</h3><p>${r.total - r.right} incorrect or blank scored items.</p>${btn("Retry missed items", `retry('${r.id}')`, "secondary")}</div></div><div class="card section"><h2>Section breakdown</h2>${r.sections.map(sectionBreakdown).join("")}</div><div class="section between"><h2>Answer review</h2><div class="flex"><select id="resultfilter" onchange="result.offset=0;renderResultItems()"><option value="all">All items</option><option value="wrong">Incorrect / unanswered</option><option value="flag">Flagged</option><option value="unscored">Unscored</option></select>${btn("Print current page", "print()", "secondary")}</div></div><div id="resultitems"></div><div class="result-actions"><div class="pagebuttons" id="resultpages"></div>${btn("Back to progress", "go('history')", "secondary")}</div>`,
   );
   result.record = r;
   result.offset = 0;
@@ -1525,49 +1622,85 @@ function retry(id) {
   if (ids.length) setup("drill", "NP1", ids);
   else toast("No missed items in this attempt.");
 }
+const BANK_FILTERS = {
+  np: [["all", "All subjects"], ...[...NPS, "NCLEX"].map((n) => [n, n === "NCLEX" ? "NCLEX-RN" : n + " · " + TITLES[n]])],
+  kind: [["all", "All items"], ["unanswered", "Not yet answered"], ["new", "Recently added"], ["calculation", "Calculation exercises"], ["NGN case", "Clinical judgment cases"], ["SATA", "Select all that apply"], ["bookmarked", "Bookmarked"], ["missed", "Previously missed"], ["written", "Clinical and written questions"], ["concept recall", "Concept review"], ["ethics-source", "NCLEX ethics source review"]],
+  difficulty: [["all", "All levels"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["unrated", "Unrated"]],
+};
 function bank() {
   paint(
-    `<div class="eyebrow">Practice library</div><h1>Practice questions</h1><p class="muted">${formatCount(BANK.length)} practice questions with answers and explanations. Find a topic or practice the questions you select.</p><div class="toolbar"><input id="banksearch" aria-label="Search practice questions" type="search" placeholder="Search questions, answers or topics" value="${esc(view.q)}" oninput="view.q=this.value;view.p=0;renderBank()"><select id="banknp" aria-label="Nursing subject" onchange="view.np=this.value;view.p=0;renderBank()"><option value="all">All subjects</option>${[...NPS, "NCLEX"].map((n) => `<option value="${n}" ${view.np === n ? "selected" : ""}>${n === "NCLEX" ? "NCLEX-RN" : n + " · " + TITLES[n]}</option>`).join("")}</select><select aria-label="Question filter" onchange="view.kind=this.value;view.p=0;renderBank()"><option value="all">All items</option><option value="unanswered" ${view.kind === "unanswered" ? "selected" : ""}>Not yet answered</option><option value="new" ${view.kind === "new" ? "selected" : ""}>Recently added</option><option value="calculation" ${view.kind === "calculation" ? "selected" : ""}>Calculation exercises</option><option value="NGN case" ${view.kind === "NGN case" ? "selected" : ""}>Clinical judgment cases</option><option value="SATA" ${view.kind === "SATA" ? "selected" : ""}>Select all that apply</option><option value="bookmarked" ${view.kind === "bookmarked" ? "selected" : ""}>Bookmarked</option><option value="missed" ${view.kind === "missed" ? "selected" : ""}>Previously missed</option><option value="written" ${view.kind === "written" ? "selected" : ""}>Clinical and written questions</option><option value="concept recall" ${view.kind === "concept recall" ? "selected" : ""}>Concept review</option></select><select aria-label="Estimated difficulty" onchange="view.difficulty=this.value;view.p=0;renderBank()">${["all", "easy", "medium", "hard", "unrated"].map((d) => `<option value="${d}" ${(view.difficulty || "all") === d ? "selected" : ""}>${d === "all" ? "All difficulty levels" : d[0].toUpperCase() + d.slice(1)}</option>`).join("")}</select></div><p class="source">Select a subject or use the filters to narrow your practice.</p><div class="between"><b id="bankcount"></b><div class="flex">${btn("Start practice", "drillFiltered()")}</div></div><div id="banklist"></div><div class="pagebuttons" id="bankpages"></div>`,
+    `<div class="eyebrow">Practice library</div><h1>Practice questions</h1>
+    <p class="muted">${formatCount(BANK.length)} practice questions with answers and explanations. Find a topic or practice the questions you select.</p>
+    <div class="toolbar"><input id="banksearch" aria-label="Search practice questions" type="search" placeholder="Search questions, answers or topics" value="${esc(view.q)}" oninput="view.q=this.value;view.p=0;renderBank()">
+    <select id="banknp" aria-label="Nursing subject" onchange="view.np=this.value;view.p=0;renderBank()"></select>
+    <select id="bankkind" aria-label="Question filter" onchange="view.kind=this.value;view.p=0;renderBank()"></select>
+    <select id="bankdifficulty" aria-label="Estimated level" onchange="view.difficulty=this.value;view.p=0;renderBank()"></select>
+    ${btn("Clear filters", "clearBankFilters()", "secondary")}</div>
+    <p class="source">Levels are estimates, not validated difficulty ratings. Flagged questions are available for reference only.</p>
+    <div class="between"><div><b id="bankcount" role="status"></b><p id="bankeligible" class="source"></p></div><div class="flex"><button class="btn" id="bankstart" onclick="drillFiltered()">Start practice</button></div></div>
+    <div id="banklist"></div><div class="pagebuttons" id="bankpages"></div>`,
   );
   renderBank();
 }
-function filtered() {
-  const q = searchQuery(view.q);
-  return BANK.filter(
-    (x) =>
-      (view.np === "all" || x.np === view.np) &&
-      (!view.difficulty ||
-        view.difficulty === "all" ||
-        difficultyOf(x) === view.difficulty) &&
-      (view.kind === "all" ||
-        (view.kind === "unanswered" && !state.itemStats[x.id]?.attempts) ||
-        (view.kind === "new" && /^V1[34]Q/.test(x.id)) ||
-        (view.kind === "SATA" && x.answers.length > 1) ||
-        (view.kind === "bookmarked" && state.bookmarks[x.id]) ||
-        (view.kind === "missed" && state.missed[x.id]) ||
-        (view.kind === "written" && x.kind !== "concept recall") ||
-        x.kind === view.kind) &&
-      (!q || searchText(x).includes(q)),
+function matchesKind(x, kind) {
+  return kind === "all" ||
+    (kind === "unanswered" && !state.itemStats[x.id]?.attempts) ||
+    (kind === "new" && /^V1[34]Q/.test(x.id)) ||
+    (kind === "SATA" && x.answers.length > 1) ||
+    (kind === "bookmarked" && state.bookmarks[x.id]) ||
+    (kind === "missed" && state.missed[x.id]) ||
+    (kind === "written" && x.kind !== "concept recall") ||
+    (kind === "ethics-source" && x.source === "NCLEX-RN PDF") ||
+    x.kind === kind;
+}
+function filtered(filters = view) {
+  const q = searchQuery(filters.q);
+  return BANK.filter((x) =>
+    (filters.np === "all" || x.np === filters.np) &&
+    (!filters.difficulty || filters.difficulty === "all" || difficultyOf(x) === filters.difficulty) &&
+    matchesKind(x, filters.kind) && (!q || searchText(x).includes(q)),
   );
+}
+function refreshBankCounts(a = filtered()) {
+  for (const [key, options] of Object.entries(BANK_FILTERS)) {
+    const select = $("#bank" + key);
+    // Count candidates with the other filters held constant, rather than
+    // counting only the currently selected option.
+    const pool = filtered({ ...view, [key]: "all" });
+    select.innerHTML = options.map(([value, label]) => {
+      const count = pool.filter((q) => value === "all" || (key === "np" ? q.np === value : key === "kind" ? matchesKind(q, value) : difficultyOf(q) === value)).length;
+      const selected = (view[key] || "all") === value;
+      return `<option value="${esc(value)}" ${selected ? "selected" : ""} ${!count && !selected ? "disabled" : ""}>${esc(label)} (${formatCount(count)})</option>`;
+    }).join("");
+  }
+  $("#bankcount").textContent = formatCount(a.length) + " matching questions";
+  const eligible = a.filter((q) => !q.warning).length;
+  $("#bankeligible").textContent = `${formatCount(eligible)} available for scored practice`;
+  $("#bankstart").disabled = !eligible;
+}
+function clearBankFilters() {
+  view = { q: "", np: "all", kind: "all", p: 0, difficulty: "all" };
+  $("#banksearch").value = "";
+  renderBank();
 }
 function renderBank() {
   let a = filtered(),
     size = 25;
   view.p = Math.min(view.p, Math.max(0, Math.ceil(a.length / size) - 1));
-  $("#bankcount").textContent = formatCount(a.length) + " matching questions";
+  refreshBankCounts(a);
   $("#banklist").innerHTML =
     a
       .slice(view.p * size, (view.p + 1) * size)
       .map(
         (q) =>
-          `<details><summary>${esc(q.np)} · ${esc(q.q)}</summary><span class="tag">${esc(difficultyOf(q))}</span> ${q.context ? `<div class="case">${esc(q.context)}</div>` : ""}<ol type="A">${q.options.map((o, i) => `<li>${q.answers.includes(i) ? "<b>" : ""}${esc(o)}${q.answers.includes(i) ? " (correct)</b>" : ""}</li>`).join("")}</ol><p><b>Rationale:</b> ${esc(q.rationale)}</p>${sourceInfo(q)}${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<div class="between"><span class="source">${esc(TITLES[q.np] || q.np)}</span><button class="btn secondary" onclick="toggleBookmark('${q.id}');this.textContent=state.bookmarks['${q.id}']?'Bookmarked':'Bookmark'">${state.bookmarks[canonical(q.id)] ? "Bookmarked" : "Bookmark"}</button></div></details>`,
+          `<details><summary>${esc(q.np)} · ${esc(q.q)}</summary><span class="tag">${esc(difficultyOf(q))}</span> ${q.warning ? '<span class="tag">Reference only · not scored</span>' : ""} ${q.context ? `<div class="case">${esc(q.context)}</div>` : ""}<ol type="A">${q.options.map((o, i) => `<li>${q.answers.includes(i) ? "<b>" : ""}${esc(o)}${q.answers.includes(i) ? (q.warning ? " (source key, under review)</b>" : " (correct)</b>") : ""}</li>`).join("")}</ol><p><b>Rationale:</b> ${esc(q.rationale)}</p>${sourceInfo(q)}${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<div class="between"><span class="source">${esc(TITLES[q.np] || q.np)}</span><button class="btn secondary" onclick="toggleBookmark('${q.id}');renderBank()">${state.bookmarks[canonical(q.id)] ? "Bookmarked" : "Bookmark"}</button></div></details>`,
       )
-      .join("") || "<p>No matching questions.</p>";
+      .join("") || '<p>No matching questions. Try a different search or clear the filters.</p>';
   $("#bankpages").innerHTML =
     `<button class="btn secondary" ${view.p === 0 ? "disabled" : ""} onclick="view.p--;renderBank();scrollTo(0,0)">Previous</button><span>Page ${view.p + 1} / ${Math.max(1, Math.ceil(a.length / size))}</span><button class="btn secondary" ${view.p + 1 >= Math.ceil(a.length / size) ? "disabled" : ""} onclick="view.p++;renderBank();scrollTo(0,0)">Next</button>`;
 }
 function drillFiltered() {
-  let ids = filtered().map((q) => q.id);
+  let ids = filtered().filter((q) => !q.warning).map((q) => q.id);
   if (ids.length) setup("drill", "NP1", ids);
   else toast("No matching questions.");
 }
@@ -1576,6 +1709,10 @@ function notes() {
     `<div class="eyebrow">Study notes</div><h1>Full topic reviewer</h1><p class="muted">Explore ${NOTES.length} nursing topics, review key concepts, and mark topics you have mastered. For study, not clinical guidance.</p><div class="toolbar"><input type="search" aria-label="Search study notes" placeholder="Search topic or note text" value="${esc(notesview.q)}" oninput="notesview.q=this.value;notesview.p=0;renderNotes()"><select aria-label="Nursing subject" onchange="notesview.np=this.value;notesview.p=0;renderNotes()"><option value="all">All subjects</option>${NPS.map((n) => `<option value="${n}" ${notesview.np === n ? "selected" : ""}>${n + " · " + TITLES[n]}</option>`).join("")}</select>${btn("Subject question drills", "openBank('all',notesview.np)", "secondary")}</div><div id="notecount"></div><div id="notelist"></div><div class="pagebuttons" id="notepages"></div>`,
   );
   renderNotes();
+}
+function noteDefinition(n) {
+  return String(n.definition || "").trim().split(/\s+/).filter(Boolean).length > 1
+    ? `<p><b>${esc(n.definition)}</b></p>` : "";
 }
 function renderNotes() {
   const query = searchQuery(notesview.q);
@@ -1596,7 +1733,7 @@ function renderNotes() {
       .slice(notesview.p * size, (notesview.p + 1) * size)
       .map(
         (n) =>
-          `<details><summary>${state.mastered[n.id] ? "✓ " : ""}${esc(n.np)} · ${esc(n.topic)} <span class="source">${esc(n.section)}</span></summary><p><b>${esc(n.definition)}</b></p><ul>${n.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><label><input type="checkbox" ${state.mastered[n.id] ? "checked" : ""} onchange="state.mastered[${esc(JSON.stringify(n.id))}]=this.checked;save();document.getElementById('notecount').textContent='Progress saved'">Mark mastered</label></details>`,
+          `<details><summary>${state.mastered[n.id] ? "✓ " : ""}${esc(n.np)} · ${esc(n.topic)} <span class="source">${esc(n.section)}</span></summary>${noteDefinition(n)}<ul>${n.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul><label><input type="checkbox" ${state.mastered[n.id] ? "checked" : ""} onchange="state.mastered[${esc(JSON.stringify(n.id))}]=this.checked;save();document.getElementById('notecount').textContent='Progress saved'">Mark mastered</label></details>`,
       )
       .join("") || "<p>No matching notes.</p>";
   $("#notepages").innerHTML =
@@ -1630,7 +1767,7 @@ function history() {
   const summary = progressSummary();
   const weak = weakest(summary);
   paint(
-    `<div class="eyebrow">Your learning</div><h1>Progress</h1>${dashboardProgress()}<div class="stats"><div class="stat"><b>${state.history.length}</b><span>Saved attempts (last 25)</span></div><div class="stat"><b>${Object.values(state.mastered).filter(Boolean).length}</b><span>Mastered topics</span></div><div class="stat"><b>${Object.keys(state.missed).length}</b><span>Items to revisit</span></div></div><div class="flex">${btn("Retry missed", "openBank('missed')")}${btn("Bookmarks", "openBank('bookmarked')", "secondary")}${btn("Back up progress", "go('settings')", "secondary")}${btn("Practice unanswered", "openBank('unanswered')", "secondary")}</div>${state.session ? `<div class="card section"><h3>In-progress session</h3><p>${esc(state.session.title)}</p>${btn("Resume", "go('exam')")}</div>` : ""}<div class="card section"><h2>Subject performance</h2><p class="muted">Latest scored answer per question in completed attempts. Subjects with at least five answered items qualify for the weakest-subject suggestion. Older history is limited to available saved attempts.</p>${weak ? `<div class="rule"><b>Focus next: ${esc(weak.np)}</b> · ${weak.accuracy}% (${weak.right}/${weak.seen}) ${btn("Practice subject", `openBank('all','${weak.np}')`, "secondary")}</div>` : '<p class="source">Answer at least five questions in a subject to receive a focus suggestion.</p>'}<div class="subjectstats">${summary.map((x) => `<div class="card"><b>${esc(x.np)}</b><p>${x.seen}/${x.total} answered · ${x.seen ? x.accuracy + "% latest correct" : "No scores yet"}</p><div class="progress"><i style="width:${pct(x.seen, x.total)}%"></i></div>${btn("Practice unanswered", `openBank('unanswered','${x.np}')`, "secondary")}</div>`).join("")}</div></div><div class="card section"><h2>Attempt history</h2>${state.history.map((r) => `<div class="listrow"><div><strong>${esc(r.title)} · ${r.percent}%</strong><small>${new Date(r.date).toLocaleString()} · ${r.right}/${r.total}</small></div>${btn("Review", `result.id='${r.id}';go('result')`, "secondary")}</div>`).join("") || '<p class="muted">Complete a practice session to see your results.</p>'}</div>`,
+    `<div class="eyebrow">Your learning</div><h1>Progress</h1>${dashboardProgress()}<div id="backup-status">${backupStatus()}</div><div class="stats"><div class="stat"><b>${state.history.length}</b><span>Saved attempts (last 25)</span></div><div class="stat"><b>${Object.values(state.mastered).filter(Boolean).length}</b><span>Mastered topics</span></div><div class="stat"><b>${Object.keys(state.missed).length}</b><span>Items to revisit</span></div></div><div class="flex">${btn("Retry missed", "openBank('missed')")}${btn("Bookmarks", "openBank('bookmarked')", "secondary")}${btn("Back up progress", "go('settings')", "secondary")}${btn("Practice unanswered", "openBank('unanswered')", "secondary")}</div>${state.session ? `<div class="card section"><h3>In-progress session</h3><p>${esc(state.session.title)}</p>${btn("Resume", "go('exam')")}</div>` : ""}<div class="card section"><h2>Subject performance</h2><p class="muted">Latest scored answer per question in completed attempts. Subjects with at least five answered items qualify for the weakest-subject suggestion. Older history is limited to available saved attempts.</p>${weak ? `<div class="rule"><b>Focus next: ${esc(weak.np)}</b> · ${weak.accuracy}% (${weak.right}/${weak.seen}) ${btn("Practice subject", `openBank('all','${weak.np}')`, "secondary")}</div>` : '<p class="source">Answer at least five questions in a subject to receive a focus suggestion.</p>'}<div class="subjectstats">${summary.map((x) => `<div class="card"><b>${esc(x.np)}</b><p>${x.seen}/${x.total} answered · ${x.seen ? x.accuracy + "% latest correct" : "No scores yet"}</p><div class="progress"><i style="width:${pct(x.seen, x.total)}%"></i></div>${btn("Practice unanswered", `openBank('unanswered','${x.np}')`, "secondary")}</div>`).join("")}</div></div><div class="card section"><h2>Attempt history</h2>${state.history.map((r) => `<div class="listrow"><div><strong>${esc(r.title)} · ${r.total ? r.percent + "%" : "No score"}</strong><small>${new Date(r.date).toLocaleString()} · ${r.right}/${r.total}</small></div>${btn("Review", `result.id='${r.id}';go('result')`, "secondary")}</div>`).join("") || '<p class="muted">Complete a practice session to see your results.</p>'}</div>`,
   );
 }
 
@@ -1647,15 +1784,18 @@ function downloadJSON(name, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportBank() {
-  downloadJSON("BoardReady_V1.4.10_QuestionBank.json", BANK);
+  downloadJSON("BoardReady_V1.4.11_QuestionBank.json", BANK);
 }
 function exportProgress() {
-  downloadJSON("BoardReady_V1.4.10_Progress.json", state);
+  downloadJSON("BoardReady_V1.4.11_Progress.json", state);
+  try { localStorage.setItem(BACKUP_KEY, String(Date.now())); } catch (error) { }
+  const status = $("#backup-status");
+  if (status) status.innerHTML = backupStatus();
 }
 function importDialog() {
   $("#dialogbody").innerHTML =
-    `<div class="eyebrow">Question bank</div><h2>Import practice questions</h2><p>Import an authorized JSON question bank. Exact question duplicates are skipped, even if the choices are in a different order. New items are available in test-bank drills and are flagged for answer-key review.</p><p class="source">Required fields: np, q, options, answers (zero-based indices), rationale. Optional: topic, context.</p><label for="importfile">JSON file</label><input id="importfile" type="file" accept=".json,application/json"><div class="flex" style="margin-top:12px">${btn("Import", "readImport()")}${btn("Cancel", "dlg.close()", "secondary")}</div><p id="importstatus" role="status" class="source" style="margin-top:12px"></p>`;
-  dlg.showModal();
+    `<div class="eyebrow">Question bank</div><h2>Import practice questions</h2><p>Import an authorized JSON question bank. Exact question duplicates are skipped, even if the choices are in a different order. Imported items are available in the question library for reference and are excluded from scored practice until reviewed.</p><p class="source">Required fields: np, q, options, answers (zero-based indices), rationale. Optional: topic, context.</p><label for="importfile">JSON file</label><input id="importfile" type="file" accept=".json,application/json"><div class="flex" style="margin-top:12px">${btn("Import", "readImport()")}${btn("Cancel", "dlg.close()", "secondary")}</div><p id="importstatus" role="status" class="source" style="margin-top:12px"></p>`;
+  openDialog();
 }
 async function readImport() {
   const file = $("#importfile").files[0],
@@ -1673,11 +1813,11 @@ async function readImport() {
       typeof file.text === "function"
         ? await file.text()
         : await new Promise((resolve, reject) => {
-            const r = new FileReader();
-            r.onload = () => resolve(r.result);
-            r.onerror = reject;
-            r.readAsText(file);
-          });
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsText(file);
+        });
     if (
       !dlg.hasAttribute("open") ||
       !status.isConnected ||
@@ -1763,5 +1903,15 @@ if (typeof ResizeObserver !== "undefined")
 else window.addEventListener("resize", syncHeader);
 syncHeader();
 go("home");
+if (window.BRStorage) {
+  window.BRStorage.onConflict = showStorageConflict;
+  if (window.BRStorage.conflicted) showStorageConflict();
+  window.addEventListener("beforeunload", (event) => {
+    if (window.BRStorage.pending) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+}
 
-window.BRAppRelease = "1.4.10";
+window.BRAppRelease = "1.4.11";

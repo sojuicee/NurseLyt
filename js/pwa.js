@@ -55,7 +55,7 @@
         ? "<p><b>Update available:</b> finish your examination or save your progress, close all BoardReady windows, then reopen while online. The app will not force a reload.</p>"
         : "") +
       '<div class="flex"><button class="btn secondary" onclick="BRPWA.retry()">Check offline access</button><button class="btn" onclick="dlg.close()">Done</button></div>';
-    dlg.showModal();
+    openDialog();
   }
   async function install() {
     if (!installEvent) {
@@ -212,13 +212,13 @@
       );
     });
   window.addEventListener("online", function () {
-    if (registration) registration.update().catch(function () {});
+    if (registration) registration.update().catch(function () { });
     check();
   });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") {
       if (registration && navigator.onLine)
-        registration.update().catch(function () {});
+        registration.update().catch(function () { });
       check();
     }
   });

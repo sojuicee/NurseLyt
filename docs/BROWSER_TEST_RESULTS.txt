@@ -1,0 +1,56 @@
+BR-01 real-browser stale window | SKIP | Requires a hosted origin
+BR-01 concurrent-window save | SKIP | Requires a hosted origin
+BR-05 safe exam pools | PASS | 
+BR-16 option shuffle | PASS | 
+BR-13 filters and empty state | PASS | 
+BR-14 exam semantics | PASS | 
+BR-14 responsive settings and tap targets | PASS | 
+BR-12 backup age | PASS | 
+Offline reopening | SKIP | Requires a hosted origin
+[
+  [
+    "BR-01 real-browser stale window",
+    "SKIP",
+    "Requires a hosted origin"
+  ],
+  [
+    "BR-01 concurrent-window save",
+    "SKIP",
+    "Requires a hosted origin"
+  ],
+  [
+    "BR-05 safe exam pools",
+    "PASS",
+    ""
+  ],
+  [
+    "BR-16 option shuffle",
+    "PASS",
+    ""
+  ],
+  [
+    "BR-13 filters and empty state",
+    "PASS",
+    ""
+  ],
+  [
+    "BR-14 exam semantics",
+    "PASS",
+    ""
+  ],
+  [
+    "BR-14 responsive settings and tap targets",
+    "PASS",
+    ""
+  ],
+  [
+    "BR-12 backup age",
+    "PASS",
+    ""
+  ],
+  [
+    "Offline reopening",
+    "SKIP",
+    "Requires a hosted origin"
+  ]
+]

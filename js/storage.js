@@ -4,7 +4,9 @@
   var key = "boardready2027-v1",
     db = null,
     last = 0,
-    localOK = false;
+    localOK = false,
+    queue = Promise.resolve(),
+    initialized = false;
   function parse(raw) {
     try {
       var x = JSON.parse(raw || "null");
@@ -104,7 +106,7 @@
         var store = tx.objectStore("snapshots"),
           r = store.get(key);
         r.onsuccess = function () {
-          if (revision < stamp(parse(r.result))) return;
+          if (revision <= stamp(parse(r.result))) return;
           store.put(raw, key);
           written = true;
         };
@@ -121,27 +123,152 @@
       return false;
     }
   }
+  function localStamp() {
+    try {
+      return stamp(parse(localStorage.getItem(key)));
+    } catch (error) {
+      return 0;
+    }
+  }
+  function conflict() {
+    if (api.conflicted) return;
+    api.conflicted = true;
+    api.available = false;
+    if (api.onConflict) api.onConflict();
+  }
+  function nextStamp() {
+    return Math.max(Date.now(), last + 1);
+  }
+  // Compare and write within one IndexedDB transaction. No stale snapshot may
+  // acquire a fresh timestamp merely because it was saved later.
+  function commitDB(snapshot) {
+    return new Promise(function (resolve) {
+      try {
+        const tx = db.transaction("snapshots", "readwrite");
+        const store = tx.objectStore("snapshots");
+        const request = store.get(key);
+        let raw = null;
+        let rejected = false;
+        request.onsuccess = function () {
+          if (
+            api.conflicted ||
+            Math.max(stamp(parse(request.result)), localStamp()) > last
+          ) {
+            rejected = true;
+            return;
+          }
+          snapshot._savedAt = nextStamp();
+          raw = JSON.stringify(snapshot);
+          store.put(raw, key);
+        };
+        tx.oncomplete = function () {
+          if (rejected) {
+            conflict();
+            resolve(false);
+            return;
+          }
+          if (!raw) {
+            resolve(false);
+            return;
+          }
+          last = snapshot._savedAt;
+          // Never mirror over a newer local snapshot from another context.
+          if (localStamp() > last) {
+            conflict();
+            resolve(false);
+            return;
+          }
+          writeLocal(raw);
+          resolve(true);
+        };
+        tx.onabort = tx.onerror = function () {
+          resolve(false);
+        };
+      } catch (error) {
+        resolve(false);
+      }
+    });
+  }
+  function commitLocal(snapshot) {
+    if (api.conflicted || localStamp() > last) {
+      conflict();
+      return false;
+    }
+    snapshot._savedAt = nextStamp();
+    if (!writeLocal(JSON.stringify(snapshot))) return false;
+    last = snapshot._savedAt;
+    return true;
+  }
+  function locksAPI() {
+    try {
+      return typeof navigator !== "undefined" && navigator.locks?.request
+        ? navigator.locks
+        : null;
+    } catch (error) {
+      return null;
+    }
+  }
   var api = {
     initial: {},
     available: false,
+    conflicted: false,
+    pending: 0,
+    onConflict: null,
+    flush: function () {
+      return queue;
+    },
     save: function (state, callback) {
-      last = Math.max(Date.now(), last + 1, stamp(state) + 1);
-      state._savedAt = last;
-      var raw = JSON.stringify(state),
-        written = writeLocal(raw),
-        revision = last;
-      api.available = written;
-      if (db) {
-        // IndexedDB orders read/write transactions on the same object store.
-        writeDB(raw, revision).then(function (ok) {
-          if (revision !== last) return;
-          api.available = written || ok;
-          if (callback) callback(api.available);
-        });
+      if (api.conflicted || localStamp() > last) {
+        conflict();
+        return false;
       }
-      return written;
+      const snapshot = JSON.parse(JSON.stringify(state));
+      const locks = locksAPI();
+      if (!db && !locks) {
+        api.available = commitLocal(snapshot);
+        if (api.available) state._savedAt = last;
+        return api.available;
+      }
+      const commit = () => {
+        if (api.conflicted) return false;
+        return db ? commitDB(snapshot) : commitLocal(snapshot);
+      };
+      api.pending++;
+      queue = queue
+        .then(() => (locks ? locks.request(key + "-write", commit) : commit()))
+        .then(function (ok) {
+          api.pending--;
+          api.available = ok && !api.conflicted;
+          if (ok) state._savedAt = last;
+          if (callback) callback(api.available);
+          return api.available;
+        }, function () {
+          api.pending--;
+          api.available = false;
+          if (callback) callback(false);
+          return false;
+        });
+      return api.available;
+    },
+    requestPersistence: async function () {
+      try {
+        if (typeof navigator === "undefined" || !navigator.storage?.persist)
+          return false;
+        if (navigator.storage.persisted && (await navigator.storage.persisted()))
+          return true;
+        return await navigator.storage.persist();
+      } catch (error) {
+        return false;
+      }
     },
   };
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("storage", function (event) {
+      if (
+        initialized && event.key === key && stamp(parse(event.newValue)) > last
+      ) conflict();
+    });
+  }
   api.ready = (async function () {
     var localRaw = null;
     try {
@@ -159,6 +286,10 @@
         db = null;
       };
     var mirrorRaw = await readDB();
+    // Re-read after asynchronous startup to avoid loading an older local copy.
+    try {
+      localRaw = localStorage.getItem(key);
+    } catch (error) { }
     var local = parse(localRaw);
     var mirror = mirrorRaw === localRaw ? local : parse(mirrorRaw);
     api.initial = stamp(mirror) > stamp(local) ? mirror : local || mirror || {};
@@ -172,11 +303,11 @@
       }
     } else if (db && local && (!mirror || last > stamp(mirror))) {
       const revision = last;
-      writeDB(localRaw, revision).then(function (ok) {
-        if (last === revision) api.available = localOK || ok;
-      });
+      await writeDB(localRaw, revision);
     }
     api.available = localOK || !!db;
+    initialized = true;
+    if (localStamp() > last) conflict();
   })();
   window.BRStorage = api;
 })();

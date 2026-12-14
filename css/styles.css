@@ -71,7 +71,7 @@ header {
   text-align: left;
   font-weight: 800;
   color: var(--ink);
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale, 1));
   letter-spacing: -0.7px;
 }
 .mark {
@@ -82,11 +82,11 @@ header {
   display: grid;
   place-items: center;
   border-radius: 11px;
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale, 1));
 }
 .brand small {
   display: block;
-  font-size: 9px;
+  font-size: calc(9px * var(--text-scale, 1));
   letter-spacing: 1.6px;
   color: var(--muted);
   font-weight: 700;
@@ -122,16 +122,16 @@ p {
   margin: 0 0 12px;
 }
 h1 {
-  font-size: clamp(30px, 5vw, 53px);
+  font-size: clamp(calc(30px * var(--text-scale, 1)), calc(5vw * var(--text-scale, 1)), calc(53px * var(--text-scale, 1)));
   letter-spacing: -1.9px;
   line-height: 1.08;
 }
 h2 {
-  font-size: 25px;
+  font-size: calc(25px * var(--text-scale, 1));
   letter-spacing: -0.7px;
 }
 h3 {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   letter-spacing: -0.25px;
 }
 small,
@@ -139,7 +139,7 @@ small,
   color: var(--muted);
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -185,13 +185,13 @@ small,
   border-radius: var(--radius);
 }
 .stat b {
-  font-size: 28px;
+  font-size: calc(28px * var(--text-scale, 1));
   display: block;
   line-height: 1.1;
   letter-spacing: -1px;
 }
 .stat span {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   color: var(--muted);
 }
 .grid {
@@ -226,7 +226,7 @@ small,
   color: var(--accent);
   border-radius: 6px;
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
   font-weight: 750;
   letter-spacing: 0.2px;
 }
@@ -414,7 +414,7 @@ details li {
   align-items: start;
 }
 .stem {
-  font-size: 20px;
+  font-size: calc(20px * var(--text-scale, 1));
   line-height: 1.45;
   margin: 15px 0 19px;
   font-weight: 650;
@@ -448,7 +448,7 @@ details li {
   place-items: center;
   border-radius: 7px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
 }
 .option.selected {
   border: 2px solid var(--accent);
@@ -495,7 +495,7 @@ details li {
   min-height: 34px;
   background: white;
   color: var(--ink);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 .palette button.done {
   background: #f0dfd2;
@@ -516,7 +516,7 @@ details li {
   flex-wrap: wrap;
 }
 .resultnum {
-  font-size: 46px;
+  font-size: calc(46px * var(--text-scale, 1));
   font-weight: 800;
   letter-spacing: -2px;
 }
@@ -536,10 +536,10 @@ details li {
   border-top: 1px solid var(--line);
   margin-top: 30px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 .source {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   color: var(--muted);
 }
 .pagebuttons {
@@ -601,7 +601,7 @@ dialog::backdrop {
   }
   nav button {
     white-space: nowrap;
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     padding: 6px 8px;
   }
   .examhead {
@@ -631,7 +631,7 @@ dialog::backdrop {
     padding: 12px;
   }
   .stat b {
-    font-size: 23px;
+    font-size: calc(23px * var(--text-scale, 1));
   }
 }
 @media (max-width: 480px) {
@@ -645,7 +645,7 @@ dialog::backdrop {
     padding: 14px;
   }
   .stem {
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale, 1));
   }
   .option {
     padding: 11px;
@@ -665,10 +665,10 @@ dialog::backdrop {
     grid-template-columns: repeat(3, 1fr);
   }
   .stat span {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
   }
   .stat b {
-    font-size: 19px;
+    font-size: calc(19px * var(--text-scale, 1));
   }
 }
 @media print {
@@ -782,11 +782,11 @@ summary {
 }
 .option.correct .letter::after {
   content: "✓";
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale, 1));
 }
 .option.wrong .letter::after {
   content: "×";
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale, 1));
 }
 .option.correct .letter,
 .option.wrong .letter {
@@ -912,7 +912,7 @@ nav button,
 }
 input,
 select {
-  font-size: 16px;
+  font-size: calc(16px * var(--text-scale, 1));
   min-height: 44px;
 }
 input[type="radio"],
@@ -1036,7 +1036,7 @@ dialog.legacy-dialog[open] {
     min-width: 0;
   }
   .stat span {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
   }
 }
 @media (max-width: 360px) {
@@ -1052,7 +1052,7 @@ dialog.legacy-dialog[open] {
     gap: 10px;
   }
   .stat span {
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
   }
 }
 @media (max-height: 540px) {
@@ -1281,17 +1281,17 @@ nav button:hover {
 .smallbtn {
   min-height: 36px;
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
 }
 .footer .smallbtn {
   margin-left: 6px;
 }
 .hero h1 {
-  font-size: clamp(30px, 4.6vw, 47px);
+  font-size: clamp(calc(30px * var(--text-scale, 1)), calc(4.6vw * var(--text-scale, 1)), calc(47px * var(--text-scale, 1)));
   line-height: 1.12;
 }
 .hero h2 {
-  font-size: 22px;
+  font-size: calc(22px * var(--text-scale, 1));
 }
 .homeactions {
   display: grid;
@@ -1339,7 +1339,7 @@ nav button:hover {
 }
 .daycol small {
   display: block;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
 }
 .confidence {
   background: var(--panel);
@@ -1394,7 +1394,7 @@ nav button:hover {
   min-width: 0;
 }
 .helptext {
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   color: var(--muted);
 }
 .restorearea {
@@ -1460,7 +1460,7 @@ nav button:hover {
     display: none;
   }
   .top nav button {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
     white-space: normal;
     line-height: 1.2;
     min-height: 46px;
@@ -1502,10 +1502,10 @@ nav button:hover {
     display: block;
   }
   .stat b {
-    font-size: 22px;
+    font-size: calc(22px * var(--text-scale, 1));
   }
   .stat span {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
   }
   .stem {
     font-size: calc(18px * var(--text-scale));
@@ -1544,7 +1544,7 @@ nav button:hover {
     flex: 1;
   }
   .hero h1 {
-    font-size: 32px;
+    font-size: calc(32px * var(--text-scale, 1));
   }
   .footer {
     padding-top: 12px;
@@ -1557,19 +1557,19 @@ nav button:hover {
 }
 @media (max-width: 360px) {
   .stats .stat b {
-    font-size: 18px;
+    font-size: calc(18px * var(--text-scale, 1));
   }
   .stats .stat span {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
   }
   .top nav button {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
   }
   .hero {
     padding: 16px;
   }
   .confidence .btn {
-    font-size: 12px;
+    font-size: calc(12px * var(--text-scale, 1));
   }
 }
 @media (max-height: 540px) and (min-width: 601px) {
@@ -2100,7 +2100,7 @@ dialog.legacy-dialog[open] {
   min-width: 0;
 }
 .presetfieldset legend {
-  font-size: 18px;
+  font-size: calc(18px * var(--text-scale, 1));
   padding: 0;
   margin-bottom: 5px;
 }
@@ -2165,7 +2165,7 @@ dialog.legacy-dialog[open] {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale, 1));
   font-weight: 800;
   line-height: 1;
 }
@@ -2177,7 +2177,7 @@ dialog.legacy-dialog[open] {
   color: #fff;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: calc(10px * var(--text-scale, 1));
 }
 .preset-sample-content {
   display: grid;
@@ -2220,12 +2220,12 @@ dialog.legacy-dialog[open] {
   justify-content: space-between;
   font-weight: 750;
   line-height: 1.3;
-  font-size: 14px;
+  font-size: calc(14px * var(--text-scale, 1));
 }
 .preset-selected {
   flex: none;
   display: none;
-  font-size: 11px;
+  font-size: calc(11px * var(--text-scale, 1));
   color: var(--accent);
   font-weight: 700;
 }
@@ -2233,7 +2233,7 @@ dialog.legacy-dialog[open] {
   display: inline;
 }
 .preset-description {
-  font-size: 12px;
+  font-size: calc(12px * var(--text-scale, 1));
   color: var(--muted);
   line-height: 1.4;
 }
@@ -2303,14 +2303,14 @@ dialog.legacy-dialog[open] {
     padding: 8px;
   }
   .preset-label {
-    font-size: 13px;
+    font-size: calc(13px * var(--text-scale, 1));
     flex-wrap: wrap;
   }
   .preset-description {
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
   }
   .preset-selected {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
   }
   .preset-sample {
     padding: 6px;
@@ -2458,7 +2458,7 @@ input {
   input[type="text"],
   select,
   textarea {
-    font-size: 16px;
+    font-size: calc(16px * var(--text-scale, 1));
   }
   .pwa-panel {
     align-items: flex-start;
@@ -2505,7 +2505,7 @@ body > footer {
   margin: 0 auto 28px;
   padding: 0 18px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--text-scale, 1));
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -2571,7 +2571,7 @@ body > footer {
     min-width: 0;
     min-height: 46px;
     padding: 5px 2px;
-    font-size: 11px;
+    font-size: calc(11px * var(--text-scale, 1));
     line-height: 1.2;
     white-space: normal;
     overflow-wrap: normal;
@@ -2646,7 +2646,7 @@ body > footer {
 }
 @media (max-width: 360px) {
   body > .mobile-bottom-nav button {
-    font-size: 10px;
+    font-size: calc(10px * var(--text-scale, 1));
   }
 }
 @media (max-height: 540px) {
@@ -2732,5 +2732,52 @@ body > footer {
   }
   .examhead > .between:first-child {
     align-items: flex-start;
+  }
+}
+
+/* V1.4.11: enlarge study controls and scale secondary reading text. */
+#notelist summary,
+#banklist summary,
+#resultitems summary {
+  min-height: 44px;
+  padding-block: 10px;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+.palette button,
+.choice,
+.footnav .btn,
+#storage-conflict .btn {
+  min-height: 44px;
+}
+.palette button {
+  min-width: 44px;
+}
+.palette {
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+}
+.choice {
+  align-content: center;
+}
+#storage-conflict {
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+}
+#storage-conflict::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+#bankeligible {
+  margin: 4px 0 0;
+}
+@media (max-width: 600px) {
+  input[type="search"],
+  input[type="text"],
+  select,
+  textarea {
+    font-size: max(16px, calc(15px * var(--text-scale, 1)));
+  }
+  body > .mobile-bottom-nav button {
+    overflow-wrap: anywhere;
   }
 }

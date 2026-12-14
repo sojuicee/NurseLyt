@@ -1,3 +1,40 @@
+# V1.4.11 QA report — Safety, Reliability & Quality Assurance
+
+## Baseline and content preservation
+
+Source: user-supplied V1.4.10 archive, Git archive commit `fbcf20be14dc08110f9ce14789729e21ae6406b3`. Original release gate and all 8 application tests passed before editing. `data/content.js` was not changed, including the 1,096 unique question records, 635 notes, 37 online sets, 257 revised items, and previous-question/recall maps. All seven palettes and storage keys remain. No clinical claims or question answer keys were rewritten. The old report and Claude's independent audit are preserved.
+
+## New behavior
+
+- BR-01: IndexedDB compare-and-write in a single transaction, Web Locks when available, queued same-window saves, early LocalStorage event conflict notification, explicit reload/unsaved-copy dialog. Save & exit waits for queued writes. Storage failure remains visible; no automatic progress merge or reset. If IndexedDB is unavailable and Web Locks are unavailable, LocalStorage comparison and events are best effort, not an atomic multi-window lock. Close other BoardReady windows and wait for saves before closing. Abrupt OS termination can still interrupt pending writes.
+- BR-05: No warned item enters a new scored pool. Dedicated CHN mock has 80 items (96 minutes at the existing 1.2 minute rate). NCLEX ethics/management's 10 warned questions stay available as reference, not as a scored quiz. Imported flagged questions likewise remain reference-only. Full PNLE 500-item, NCLEX 85/150-item and custom modes remain. Saved incomplete sessions mark flagged items unscored without changing completed attempts.
+- BR-12: Persistent-storage request where supported after a completed attempt. Last backup request date (not confirmation of successful disk write) stored separately; reminder when a backup is not recorded or is at least seven days old. Browser may deny persistence or evict data.
+- BR-13: Conditional filter counts, scorable count, unavailable choices disabled, clear filters and disabled Start practice on zero scorable matches. No invented difficulty ratings. Hard remains unavailable.
+- BR-14: Answer group labelled by stem, question navigation states announced, dynamically labelled dialogs, 44px note and palette targets, text scale for fixed text and headings. Retained prior focus and layout fixes.
+- BR-16: Shuffle built-in items except explicit fixedOrder. Preserve stored option order and historical scoring.
+- BR-18: Hide empty/one-word note introductions (31 under the stricter structural check); retain topics, definitions and bullets unchanged. Do not invent definitions.
+- BR-15: Integrate structural content lint, storage and app tests; optional repeatable browser smoke suite.
+
+## Executed tests
+
+| Check | Result |
+| --- | --- |
+| Release gate, JS syntax and 12 required assets | Pass |
+| Service-worker simulation (offline shell, integrity rejection, cache repair and updates) | Pass |
+| Content lint and exact baseline content comparison | Pass |
+| Node application tests | 12/12 passed |
+| Node storage tests (including sequential stale writes, competing saves through simulated IDB/locks, rapid saves and persistence denial) | 10/10 passed |
+| Chromium in-memory browser suite: safe pools, shuffling, filter states, accessible exam, scoring, backup date and layout | 6/6 passed |
+| Layout: seven themes, light/dark, five widths, extra-large text, note targets and library overflow | Pass (70 Settings combinations) |
+| Chromium actual hosted navigation, real multi-window saving and offline cold reopening | Not executed: environment rejects localhost navigation (`ERR_BLOCKED_BY_ADMINISTRATOR`) |
+| Physical Safari/iOS/iPadOS/Android and VoiceOver/TalkBack | Pending |
+
+The browser suite in `tests/browser-smoke.py` supports hosted and `--in-memory` modes. In-memory mode injects the source HTML, CSS and JS in Chromium with a stub storage adapter; it does not test actual IndexedDB, service workers or network deployment. The Node storage fixture models transaction ordering and locks rather than real browser timing. Run the hosted suite on the developer Mac and real-device acceptance checks before widening distribution. Node tests, browser tests and content results are reproducible using the commands in README. `npm test` does not require dependencies. Optional Playwright is development-only.
+
+## Remaining risks and deferred work
+
+All 22 Claude findings appear in `AUDIT_TRACKER.md`; high-priority BR-02 permanent score archive, BR-03 safe apply-now updates, BR-04 cue bias and BR-06 permissions remain open. No schema migration or new permanent archive in this release. The existing last-25 detailed-attempt retention limit remains, so export a backup before updating and preserve earlier backups. BR-08/09/10/11 are also deferred to the data-model release. Content lint is structural, not clinical verification. Known flagged items remain in the library for historical/reference compatibility. Educator review and redistribution permission are required before wider distribution. PWA identity, manifest and worker lifecycle are unchanged apart from the version/hash metadata. Existing older app versions cannot enforce the new storage guard; close all old windows before reopening V1.4.11.
+
 # V1.4.10 QA report
 
 Revised all 247 definition-based concept questions and 10 other practice items. The new choices use clinical findings, care decisions or related terms. For example, Q0634 asks about the aldosterone and renin pattern in Conn’s disease. The 247 recall keys occupy positions A through D 62, 62, 62 and 61 times respectively before shuffling.
