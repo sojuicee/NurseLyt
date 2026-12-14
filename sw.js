@@ -3,7 +3,7 @@ const RELEASE = "1.4.11";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
 const ASSETS = {
   "./index.html": "sha256-qorBFPwbaDJ+343T43odGsyAY8SRUy9Dfk2KfOEGRa0=",
-  "./css/styles.css": "sha256-kC6oyJGVTC9vMc5hh86pin0afvFT6B4j9Vz5Ftl4S/U=",
+  "./css/styles.css": "sha256-C6l2IkoZyfuQgY72umXJv02t1GJKmOsIDvfLINYNvIQ=",
   "./data/content.js": "sha256-vgcQ7pC+oDQnzYZEB7WZlqT53J2NouUJj0MUfpgpy8E=",
   "./js/storage.js": "sha256-e+tjPpiF0f+gRcG3CHuqFkOe2vP+HH6/oOW+3FFn3qM=",
   "./js/boot.js": "sha256-VpAP6TSWHxPaJTqgbuVFVmfdVB35XUKHzji2pQpsuTo=",
@@ -15,7 +15,7 @@ const ASSETS = {
   "./assets/icons/apple-touch-icon.png": "sha256-kpG+K31ht295/Qg8M8NXhg5LmarzYx8s2svbMAJRnYg=",
   "./assets/icons/maskable-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8="
 };
-const REVISION = "266cbf0f99ea68a3";
+const REVISION = "2515de46814fc1e3";
 const CACHE = PREFIX + RELEASE + ":" + REVISION;
 const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./index.html", SCOPE);

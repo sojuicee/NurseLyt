@@ -2781,3 +2781,17 @@ body > footer {
     overflow-wrap: anywhere;
   }
 }
+
+/* Exam setup form layout */
+#dialogbody #setnp {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+#dialogbody #setnum {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
