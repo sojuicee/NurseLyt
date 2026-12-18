@@ -1,24 +1,23 @@
 /* NurseLyt offline shell. Every release must have a new RELEASE and refreshed integrity hashes. */
-const RELEASE = "2.0.1";
+const RELEASE = "2.0.2";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
-// prettier-ignore
 const ASSETS = {
-  "./index.html": "sha256-zApoJG5r/EKb+MV4sAGjpE1QOzBEWm9rqIkmTMtmSDI=",
-  "./css/styles.css": "sha256-VnwB/9Hudk6d72XrHxHfgYa2MFviRJLxu1mINj8HIks=",
+  "./index.html": "sha256-xm9R9O2f3WIb5rUtOBfYdbDmz6x5FJgeMtatgedECjI=",
+  "./css/styles.css": "sha256-Oe+kqHN2fgAYeOCm5hKzTcMfNZe9OsNKfOykTBXIs54=",
   "./data/content.js": "sha256-Ep7NGilRY6AJYsqRBkao8ukqGrKXQhaq4fFXBCdSqEk=",
   "./data/topics.js": "sha256-xB3nmqSuoHNMvPKBOPqhpuv0aWEnSzzgwmtEH4wMrYY=",
-  "./js/search.js": "sha256-YODtrSf2xXMSsrZq9k9uenkMClZI7MQawaD2HTHDI4k=",
-  "./js/storage.js": "sha256-DIiOI1+prENXd2lyVDF+YIXOWBDDhMzLT9O3HwfsreY=",
-  "./js/boot.js": "sha256-Owj4LeQXWdF6txMi+02dSlqbWgnfQhRMDts0oNPjA20=",
-  "./js/app.js": "sha256-ZzU9hct4hrL0BPa/7LHO33jEOGf3cKT0gWpOEQrjcBw=",
-  "./js/pwa.js": "sha256-g64tTX8fIqmjBKZDcigmBp+fa0jw4bo3J7c/e6YkqqA=",
+  "./js/search.js": "sha256-hq2duzhatl+t2cZ5BZEagQ2zw8zTe8sJ4PHl7vubIbM=",
+  "./js/storage.js": "sha256-XpcADjCpQe6tt2q/X0qXU3FRxMMO/O4XfBnz9IWGbPk=",
+  "./js/boot.js": "sha256-3JPQY5sknnCmXAC/OhRfdv3/gJGx0mSm/CpCR+re5D8=",
+  "./js/app.js": "sha256-kvFwAKglHXirPW9XEnUhUvjVDb4fEFlFu9pJ+DfXAaI=",
+  "./js/pwa.js": "sha256-8l04FTYm7jUWrtWHnnwVT8Z23LZfHXAFpt+mXv+tdac=",
   "./manifest.webmanifest": "sha256-wb+ZyIopczQMoUMKnxNUloxLUyJSAFoOzGGPDJKE8WM=",
   "./assets/icons/icon-192.png": "sha256-l797cdqevTiSYyoXiyhFPG+79P2qX+GCm/72/MVqcEY=",
   "./assets/icons/icon-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8=",
   "./assets/icons/apple-touch-icon.png": "sha256-kpG+K31ht295/Qg8M8NXhg5LmarzYx8s2svbMAJRnYg=",
   "./assets/icons/maskable-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8="
 };
-const REVISION = "ece946163c0449a0";
+const REVISION = "b028412d5ef8ddbd";
 const CACHE = PREFIX + RELEASE + ":" + REVISION;
 const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./index.html", SCOPE);

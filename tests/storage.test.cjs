@@ -8,7 +8,7 @@ const KEY = "boardready2027-v1";
 
 // Model IndexedDB's serial transactions and cross-window localStorage events.
 // This fixture is not a browser implementation or a real-device test.
-function sharedStorage({ idb = true, local = true, locks = false } = {}) {
+function sharedStorage({ idb = true, local = true, locks = false, failWrite = false } = {}) {
   const values = new Map();
   const mirror = new Map();
   const listeners = [];
@@ -29,6 +29,7 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
               return request;
             },
             put(raw, key) {
+              if (failWrite) throw new Error("Quota exceeded");
               put = [key, raw];
             },
           };
@@ -108,7 +109,7 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
     return window.BRStorage;
   }
   const durable = () => JSON.parse(mirror.get(KEY) || values.get(KEY) || "{}");
-  return { openWindow, durable };
+  return { openWindow, durable, values, mirror };
 }
 
 const completed = () => ({
@@ -142,7 +143,7 @@ for (const settings of [
   { idb: false, local: true, locks: true },
   { idb: true, local: true, locks: true },
 ]) {
-  test(`BR-01 competing writes cannot overwrite the first committed save ${JSON.stringify(settings)}`, async () => {
+  test(`BR-01 competing saves keep the first commit ${JSON.stringify(settings)}`, async () => {
     const shared = sharedStorage(settings);
     const a = await shared.openWindow();
     const b = await shared.openWindow();
@@ -185,4 +186,46 @@ test("BR-12 requests persistence and handles denial or unsupported API", async (
     await context.window.BRStorage.ready;
     assert.equal(await context.window.BRStorage.requestPersistence(), expected);
   }
+});
+
+test("a failed IndexedDB write returns a failure and leaves no false mirror", async () => {
+  const shared = sharedStorage({ failWrite: true });
+  const storage = await shared.openWindow();
+  storage.save(completed());
+  assert.equal(await storage.flush(), false);
+  assert.equal(storage.pending, 0);
+  assert.equal(storage.available, false);
+  assert.deepEqual(shared.durable(), {});
+});
+
+test("a serialization failure does not block subsequent writes", async () => {
+  const shared = sharedStorage();
+  const storage = await shared.openWindow();
+  const circular = completed();
+  circular.invalid = circular;
+  assert.equal(storage.save(circular), false);
+  assert.equal(storage.pending, 0);
+  storage.save(completed());
+  assert.equal(await storage.flush(), true);
+  assert.deepEqual(shared.durable().history, completed().history);
+});
+
+test("mirror repairs wait for validation and preserve legacy timestamps", async () => {
+  const shared = sharedStorage();
+  const old = JSON.stringify(completed());
+  shared.mirror.set(KEY, old);
+  shared.values.set(KEY, JSON.stringify({ _savedAt: 11, session: { sections: null } }));
+  const damaged = await shared.openWindow();
+  damaged.finishLoad(false);
+  await damaged.flush();
+  assert.equal(shared.mirror.get(KEY), old);
+  shared.values.delete(KEY);
+  const recovered = await shared.openWindow();
+  recovered.finishLoad(true);
+  assert.equal(shared.values.get(KEY), old);
+  shared.mirror.delete(KEY);
+  const legacy = await shared.openWindow();
+  legacy.finishLoad(true);
+  await legacy.flush();
+  assert.equal(shared.mirror.get(KEY), old);
 });

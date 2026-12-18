@@ -97,10 +97,25 @@ for (const q of bank) {
       row.uniquelyLongestCorrect++;
   }
 }
+const noteIds = new Set(notes.map((note) => note.id));
+check(noteIds.size === notes.length && !noteIds.has(undefined), "Missing or duplicate note ID");
+check(warnings.length === 41, "Reference-only item count changed");
+const recall = Object.entries(data.previousRecallNotes);
+const previous = Object.keys(data.previousQuestions);
+check(recall.length === 247 && previous.length === 10, "Unexpected revision map size");
+for (const [id, choices] of recall) {
+  check(ids.has(id) && choices.every((key) => noteIds.has(key)), `${id}: broken recall map`);
+}
+check(previous.every((id) => ids.has(id)), "Unknown previous question");
 const incompleteNotes = notes
   .filter((n) => norm(n.definition).split(/\s+/).filter(Boolean).length <= 1)
   .map((n) => n.id);
 if (baseline) {
+  for (const name of ["content.js", "topics.js", "tracker-topics.json"]) {
+    const original = fs.readFileSync(path.join(baseline, "data", name));
+    const current = fs.readFileSync(path.join(root, "data", name));
+    check(original.equals(current), `Study data bytes changed: ${name}`);
+  }
   const before = load(baseline);
   check(
     JSON.stringify(before) === JSON.stringify(data),
@@ -112,7 +127,7 @@ console.log(
     {
       counts: {
         questions: bank.length,
-        topics: notes.length,
+        notes: notes.length,
         catalog: catalog.length,
       },
       contentFingerprint: digest(data),

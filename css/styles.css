@@ -1,15 +1,259 @@
+/* Each preset defines its light colors and the corresponding dark overrides. */
 :root {
-  --ink: #854124;
+  --radius: 17px;
+  --header-height: 65px;
+  --text-scale: 1;
+  --success-bg: #e7ecdc;
+  --success: #40552a;
+  --error-bg: #fae9e5;
+  --red: #9a342c;
+  --notice-bg: #fff3e3;
+  --notice-ink: #77501f;
+  color-scheme: light;
+}
+
+:root,
+:root[data-preset="earthy"] {
+  --russet: #854124;
+  --terracotta: #c57b57;
+  --copper: #9c5d41;
+  --olive: #6a7045;
+  --sand: #c6aa8f;
+  --ink: #332820;
   --muted: #66574c;
   --paper: #fbf7f1;
-  --white: #fff;
+  --white: #fffdf9;
   --line: #e4d7c8;
-  --accent: #854124;
   --soft: #f0dfd2;
-  --orange: #80521d;
-  --red: #a12d37;
-  --radius: 17px;
+  --panel: #f5ece2;
+  --accent: #854124;
+
+  --dark-copper: #c58b70;
+  --dark-olive: #a6ae78;
+  --dark-sand: #8f7560;
+  --dark-ink: #f3e9df;
+  --dark-muted: #c9bbae;
+  --dark-paper: #211c18;
+  --dark-white: #2e2721;
+  --dark-line: #52443a;
+  --dark-soft: #483328;
+  --dark-panel: #392f26;
+  --dark-accent: #e6a37d;
 }
+
+:root[data-preset="linen"] {
+  --russet: #934f35;
+  --terracotta: #a7644a;
+  --copper: #8b957d;
+  --olive: #53654c;
+  --sand: #d0b69f;
+  --ink: #4f3632;
+  --muted: #69574d;
+  --paper: #f8f4ee;
+  --white: #fffdf9;
+  --line: #dfd1c2;
+  --soft: #e9e0d7;
+  --panel: #f1e8dd;
+  --accent: #934f35;
+
+  --dark-copper: #a2ae95;
+  --dark-olive: #a7b69a;
+  --dark-sand: #947a68;
+  --dark-ink: #f3e9df;
+  --dark-muted: #cbbdb0;
+  --dark-paper: #251e1b;
+  --dark-white: #342a26;
+  --dark-line: #58483f;
+  --dark-soft: #49352d;
+  --dark-panel: #3b312b;
+  --dark-accent: #e1a488;
+}
+
+:root[data-preset="navy"] {
+  --russet: #5e0c0e;
+  --terracotta: #d8a7a4;
+  --copper: #193541;
+  --olive: #193541;
+  --sand: #e5bfc0;
+  --ink: #193541;
+  --muted: #53646b;
+  --paper: #f9f7eb;
+  --white: #fffdf9;
+  --line: #e2d8cd;
+  --soft: #f5d6d1;
+  --panel: #f8e8e1;
+  --accent: #5e0c0e;
+
+  --dark-copper: #7da5b4;
+  --dark-olive: #92bbc5;
+  --dark-sand: #80646a;
+  --dark-ink: #f4ebe7;
+  --dark-muted: #c5c5c9;
+  --dark-paper: #1b242a;
+  --dark-white: #26333a;
+  --dark-line: #49525c;
+  --dark-soft: #4a3035;
+  --dark-panel: #303e45;
+  --dark-accent: #f2a4a4;
+}
+
+:root[data-preset="sage"] {
+  --russet: #426f61;
+  --terracotta: #85a99a;
+  --copper: #567a6c;
+  --olive: #426f61;
+  --sand: #b6d1c5;
+  --ink: #243b53;
+  --muted: #53665f;
+  --paper: #f7faf9;
+  --white: #ffffff;
+  --line: #d5e4dd;
+  --soft: #e3efeb;
+  --panel: #eaf3ef;
+  --accent: #426f61;
+
+  --dark-copper: #8bb8a5;
+  --dark-olive: #a0d0bd;
+  --dark-sand: #627d70;
+  --dark-ink: #e7f2ef;
+  --dark-muted: #b4c9c0;
+  --dark-paper: #182520;
+  --dark-white: #22342c;
+  --dark-line: #425b50;
+  --dark-soft: #2f4b3d;
+  --dark-panel: #293f35;
+  --dark-accent: #a0d0bd;
+}
+
+:root[data-preset="blue"] {
+  --russet: #3d6592;
+  --terracotta: #86a9d1;
+  --copper: #4c78a8;
+  --olive: #3d6592;
+  --sand: #b9cee5;
+  --ink: #233b56;
+  --muted: #536679;
+  --paper: #f7f9fc;
+  --white: #ffffff;
+  --line: #d8e3ef;
+  --soft: #dfeaf5;
+  --panel: #eaf1f9;
+  --accent: #3d6592;
+
+  --dark-copper: #8cabd3;
+  --dark-olive: #a9c9f3;
+  --dark-sand: #627b99;
+  --dark-ink: #e8f0fb;
+  --dark-muted: #bccce0;
+  --dark-paper: #182333;
+  --dark-white: #223247;
+  --dark-line: #435770;
+  --dark-soft: #304763;
+  --dark-panel: #293b52;
+  --dark-accent: #a9c9f3;
+}
+
+:root[data-preset="rose"] {
+  --russet: #944d56;
+  --terracotta: #d29ba1;
+  --copper: #a75d66;
+  --olive: #944d56;
+  --sand: #dfc0c2;
+  --ink: #394c59;
+  --muted: #67585d;
+  --paper: #fff9f5;
+  --white: #ffffff;
+  --line: #eadbdd;
+  --soft: #f5dfdf;
+  --panel: #fbeded;
+  --accent: #944d56;
+
+  --dark-copper: #c68b98;
+  --dark-olive: #e6a4b1;
+  --dark-sand: #85646c;
+  --dark-ink: #f6e9ee;
+  --dark-muted: #d7bec7;
+  --dark-paper: #2b2027;
+  --dark-white: #382b32;
+  --dark-line: #5c444e;
+  --dark-soft: #50313e;
+  --dark-panel: #45313b;
+  --dark-accent: #f0aeb9;
+}
+
+:root[data-preset="teal"] {
+  --russet: #176f6d;
+  --terracotta: #70b5b1;
+  --copper: #278c89;
+  --olive: #176f6d;
+  --sand: #b1dbd8;
+  --ink: #253b40;
+  --muted: #52686b;
+  --paper: #f5f9f9;
+  --white: #ffffff;
+  --line: #d4e6e5;
+  --soft: #dcf2f0;
+  --panel: #e8f5f4;
+  --accent: #176f6d;
+
+  --dark-copper: #8ac5c1;
+  --dark-olive: #85d7d0;
+  --dark-sand: #577d7b;
+  --dark-ink: #e7f5f4;
+  --dark-muted: #b6d0cf;
+  --dark-paper: #172827;
+  --dark-white: #223837;
+  --dark-line: #405f5d;
+  --dark-soft: #2b4d4a;
+  --dark-panel: #29433f;
+  --dark-accent: #85d7d0;
+}
+
+:root[data-theme="dark"] {
+  --copper: var(--dark-copper);
+  --olive: var(--dark-olive);
+  --sand: var(--dark-sand);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --paper: var(--dark-paper);
+  --white: var(--dark-white);
+  --line: var(--dark-line);
+  --soft: var(--dark-soft);
+  --panel: var(--dark-panel);
+  --accent: var(--dark-accent);
+  --success-bg: #35432c;
+  --success: #c0d69e;
+  --error-bg: #492925;
+  --red: #f2a79c;
+  --notice-bg: #422f20;
+  --notice-ink: #f0c995;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --copper: var(--dark-copper);
+    --olive: var(--dark-olive);
+    --sand: var(--dark-sand);
+    --ink: var(--dark-ink);
+    --muted: var(--dark-muted);
+    --paper: var(--dark-paper);
+    --white: var(--dark-white);
+    --line: var(--dark-line);
+    --soft: var(--dark-soft);
+    --panel: var(--dark-panel);
+    --accent: var(--dark-accent);
+    --success-bg: #35432c;
+    --success: #c0d69e;
+    --error-bg: #492925;
+    --red: #f2a79c;
+    --notice-bg: #422f20;
+    --notice-ink: #f0c995;
+    color-scheme: dark;
+  }
+}
+
+/* Base layout and controls */
 * {
   box-sizing: border-box;
 }
@@ -96,8 +340,7 @@ nav {
   flex-wrap: wrap;
   gap: 5px;
 }
-nav button,
-.linkbtn {
+nav button {
   border: 0;
   background: none;
   color: var(--muted);
@@ -134,7 +377,9 @@ h2 {
   font-size: calc(25px * var(--text-scale, 1));
   letter-spacing: -0.7px;
 }
-h3 {
+h3,
+.compact-heading,
+.tile h2 {
   font-size: calc(18px * var(--text-scale, 1));
   letter-spacing: -0.25px;
 }
@@ -153,28 +398,16 @@ small,
 .hero {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
-  gap: 30px;
   align-items: center;
-  background: #854124;
-  color: #fff;
-  padding: 38px;
   border-radius: 24px;
   margin-bottom: 23px;
 }
-.hero .eyebrow {
-  color: #f0dfd2;
-}
 .hero p {
-  color: #fbf7f1;
   max-width: 600px;
 }
 .hero aside {
-  background: #f0dfd2;
   padding: 21px;
   border-radius: 17px;
-}
-.hero aside small {
-  color: #fbf7f1;
 }
 .stats {
   display: grid;
@@ -221,6 +454,7 @@ small,
   color: var(--muted);
   flex: 1;
 }
+.tile h2,
 .tile h3 {
   margin: 0;
 }
@@ -479,33 +713,23 @@ details li {
   background: #fbf7f1;
   margin: 15px 0;
 }
-.wrongtext {
-  color: var(--red);
-}
-.righttext {
-  color: #227044;
-}
 .palette {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
   gap: 6px;
   max-height: 370px;
   overflow: auto;
   padding: 3px;
 }
 .palette button {
-  border: 1px solid #e4d7c8;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  min-height: 34px;
-  background: white;
-  color: var(--ink);
+  min-height: 44px;
+  min-width: 44px;
   font-size: calc(12px * var(--text-scale, 1));
 }
-.palette button.done {
-  background: #f0dfd2;
-}
 .palette button.flag {
-  border: 2px solid #d49850;
+  border: 2px solid var(--notice-ink);
 }
 .palette button.current {
   outline: 2px solid var(--accent);
@@ -530,11 +754,6 @@ details li {
 .reviewitem p {
   white-space: pre-wrap;
 }
-.scrolltop {
-  position: fixed;
-  bottom: 15px;
-  right: 15px;
-}
 .footer {
   padding-top: 22px;
   border-top: 1px solid var(--line);
@@ -551,9 +770,6 @@ details li {
   gap: 8px;
   justify-content: center;
   margin-top: 15px;
-}
-.flagtext {
-  color: #985813;
 }
 .hidden {
   display: none !important;
@@ -583,36 +799,17 @@ dialog::backdrop {
   background: #854124b0;
 }
 @media (max-width: 800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 25px;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .examgrid {
-    grid-template-columns: 1fr;
-  }
   .top {
     padding: 10px 14px;
     align-items: flex-start;
     flex-wrap: wrap;
-  }
-  nav {
-    width: 100%;
-    overflow: auto;
-    flex-wrap: nowrap;
   }
   nav button {
     white-space: nowrap;
     font-size: calc(13px * var(--text-scale, 1));
     padding: 6px 8px;
   }
-  .examhead {
-    top: 100px;
-  }
   .palette {
-    grid-template-columns: repeat(10, 1fr);
     max-height: 210px;
   }
   main {
@@ -639,17 +836,8 @@ dialog::backdrop {
   }
 }
 @media (max-width: 480px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .hero {
-    padding: 23px;
-  }
   .hero aside {
     padding: 14px;
-  }
-  .stem {
-    font-size: calc(18px * var(--text-scale, 1));
   }
   .option {
     padding: 11px;
@@ -658,9 +846,6 @@ dialog::backdrop {
   .option.correct,
   .option.wrong {
     padding: 10px;
-  }
-  .palette {
-    grid-template-columns: repeat(8, 1fr);
   }
   .listrow {
     flex-direction: column;
@@ -727,39 +912,9 @@ dialog::backdrop {
   }
 }
 
-/* V1.2: brand palette and interface polish */
-:root {
-  --navy: #854124;
-  --burgundy: #854124;
-  --blush: #f0dfd2;
-  --cream: #fbf7f1;
-  --header-height: 65px;
-}
+/* Interaction states and keyboard focus */
 body {
   line-height: 1.6;
-}
-.hero {
-  background: var(--navy);
-  box-shadow: 0 10px 26px #85412414;
-}
-.hero .btn:not(.secondary) {
-  background: var(--blush);
-  color: var(--burgundy);
-}
-.hero aside {
-  border: 1px solid #ffffff24;
-}
-.mark {
-  background: var(--burgundy);
-  color: var(--cream);
-}
-.stat,
-.tile,
-.card {
-  box-shadow: 0 3px 12px #85412408;
-}
-.stat {
-  border-top: 3px solid var(--burgundy);
 }
 .tile {
   gap: 10px;
@@ -774,9 +929,6 @@ summary {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease;
-}
-.option:not(:disabled):hover {
-  border-color: var(--burgundy);
 }
 .option span:last-child,
 .listrow > div:first-child,
@@ -798,11 +950,8 @@ summary {
   min-height: 29px;
 }
 :focus-visible {
-  outline: 3px solid var(--burgundy);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
-}
-.hero :focus-visible {
-  outline-color: var(--blush);
 }
 .skiplink {
   position: fixed;
@@ -836,49 +985,16 @@ dialog {
 #notecount {
   font-variant-numeric: tabular-nums;
 }
-.toolbar input:focus,
-.toolbar select:focus {
-  border-color: var(--burgundy);
-}
-@media (max-width: 800px) {
-  nav button {
-    min-height: 40px;
-  }
-  .palette button {
-    min-height: 40px;
-  }
-}
 @media (max-width: 480px) {
-  .hero {
-    gap: 18px;
-  }
   .stats {
     gap: 6px;
   }
   .stat {
     padding: 12px 8px;
   }
-  .btn {
-    min-height: 42px;
-  }
-  .footnav .btn {
-    flex-grow: 1;
-  }
-}
-@media (max-width: 360px) {
-  .palette {
-    grid-template-columns: repeat(6, 1fr);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
 }
 
-/* V1.3: responsive, touch-first layout; no external dependencies. */
+/* Responsive controls and safe areas */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -904,14 +1020,8 @@ main {
 .stats > * {
   min-width: 0;
 }
-nav {
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
-}
 nav button,
-.btn,
-.linkbtn,
-.palette button {
+.btn {
   min-height: 44px;
 }
 input,
@@ -949,9 +1059,6 @@ details,
 .source a {
   overflow-wrap: anywhere;
 }
-.palette {
-  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
-}
 dialog {
   max-height: 86vh;
   max-height: calc(100dvh - 32px);
@@ -979,9 +1086,6 @@ dialog.legacy-dialog[open] {
 .subjectstats .card {
   padding: 15px;
 }
-.studybar {
-  margin-top: 12px;
-}
 .refline {
   display: block;
   margin-top: 8px;
@@ -991,9 +1095,7 @@ dialog.legacy-dialog[open] {
     flex-wrap: wrap;
   }
   nav {
-    flex-wrap: nowrap;
     width: 100%;
-    overflow-x: auto;
   }
   nav button {
     white-space: nowrap;
@@ -1007,9 +1109,6 @@ dialog.legacy-dialog[open] {
   .examgrid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .palette {
-    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
-  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1017,12 +1116,6 @@ dialog.legacy-dialog[open] {
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-  .examhead {
-    position: static;
-  }
-  .hero {
-    padding: 20px;
   }
   .footnav {
     gap: 10px;
@@ -1039,93 +1132,9 @@ dialog.legacy-dialog[open] {
   .stats .stat {
     min-width: 0;
   }
-  .stat span {
-    font-size: calc(11px * var(--text-scale, 1));
-  }
-}
-@media (max-width: 360px) {
-  .hero {
-    padding: 16px;
-  }
-  .stats {
-    grid-template-columns: 1fr;
-  }
-  .stat {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .stat span {
-    font-size: calc(13px * var(--text-scale, 1));
-  }
-}
-@media (max-height: 540px) {
-  header,
-  .examhead {
-    position: static;
-  }
 }
 
-/* V1.4: earthy palette, simplified mobile navigation, appearance settings. */
-:root {
-  --russet: #854124;
-  --terracotta: #c57b57;
-  --copper: #9c5d41;
-  --olive: #6a7045;
-  --sand: #c6aa8f;
-  --ink: #332820;
-  --muted: #66574c;
-  --paper: #fbf7f1;
-  --white: #fffdf9;
-  --line: #e4d7c8;
-  --accent: #854124;
-  --soft: #f0dfd2;
-  --panel: #f5ece2;
-  --success-bg: #e7ecdc;
-  --success: #40552a;
-  --error-bg: #fae9e5;
-  --red: #9a342c;
-  --notice-bg: #fff3e3;
-  --notice-ink: #77501f;
-  --text-scale: 1;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --ink: #f3e9df;
-  --muted: #c9bbae;
-  --paper: #211c18;
-  --white: #2e2721;
-  --line: #52443a;
-  --accent: #e6a37d;
-  --soft: #483328;
-  --panel: #392f26;
-  --success-bg: #35432c;
-  --success: #c0d69e;
-  --error-bg: #492925;
-  --red: #f2a79c;
-  --notice-bg: #422f20;
-  --notice-ink: #f0c995;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] {
-    --ink: #f3e9df;
-    --muted: #c9bbae;
-    --paper: #211c18;
-    --white: #2e2721;
-    --line: #52443a;
-    --accent: #e6a37d;
-    --soft: #483328;
-    --panel: #392f26;
-    --success-bg: #35432c;
-    --success: #c0d69e;
-    --error-bg: #492925;
-    --red: #f2a79c;
-    --notice-bg: #422f20;
-    --notice-ink: #f0c995;
-    color-scheme: dark;
-  }
-}
+/* Surfaces and answer states */
 body {
   font-size: calc(15px * var(--text-scale));
   background: var(--paper);
@@ -1252,9 +1261,6 @@ nav button:hover {
   background: var(--success-bg);
   color: var(--success);
 }
-.palette button.current {
-  outline-color: var(--accent);
-}
 .option .letter {
   border-color: var(--line);
 }
@@ -1264,17 +1270,8 @@ nav button:hover {
 .examhead {
   background: var(--paper);
 }
-.flagtext {
-  color: var(--notice-ink);
-}
 .btn:hover {
   filter: brightness(0.96);
-}
-:focus-visible {
-  outline-color: var(--accent);
-}
-.hero :focus-visible {
-  outline-color: var(--accent);
 }
 .stem {
   font-size: calc(20px * var(--text-scale));
@@ -1378,14 +1375,6 @@ nav button:hover {
   display: list-item;
   align-content: center;
 }
-.mobilenav {
-  display: none;
-}
-.settingsgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
 .settingrow {
   display: flex;
   align-items: center;
@@ -1431,66 +1420,8 @@ nav button:hover {
   .examgrid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .settingsgrid {
-    grid-template-columns: 1fr;
-  }
 }
 @media (max-width: 600px) {
-  header {
-    position: sticky;
-    top: 0;
-  }
-  .top {
-    padding: 10px 14px;
-  }
-  .top nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    padding: 4px 5px calc(4px + env(safe-area-inset-bottom, 0px));
-    background: var(--white);
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px;
-    overflow: visible;
-    z-index: 30;
-  }
-  .top nav .desktopnav {
-    display: none;
-  }
-  .top nav .mobilenav {
-    display: block;
-  }
-  .top nav button[data-page="bank"] {
-    display: none;
-  }
-  .top nav button {
-    font-size: calc(11px * var(--text-scale, 1));
-    white-space: normal;
-    line-height: 1.2;
-    min-height: 46px;
-    padding: 5px 3px;
-    overflow-wrap: normal;
-  }
-  .top nav button[data-page="practice"] {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .top nav button[data-page="history"] {
-    grid-column: 4;
-    grid-row: 1;
-  }
-  .top nav button[data-page="settings"] {
-    grid-column: 5;
-    grid-row: 1;
-  }
-  .top nav button[data-page="review"] {
-    grid-column: 2;
-    grid-row: 1;
-  }
   .hero {
     grid-template-columns: 1fr;
     padding: 20px;
@@ -1524,23 +1455,8 @@ nav button:hover {
   .footnav {
     margin-top: 16px;
   }
-  main {
-    padding-bottom: 30px;
-  }
-  body > footer {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
-  }
   #toast {
     bottom: calc(66px + env(safe-area-inset-bottom, 0px));
-  }
-  body[data-page="exam"] .top nav {
-    display: none;
-  }
-  body[data-page="exam"] > footer {
-    padding-bottom: 15px !important;
-  }
-  body[data-page="exam"] #toast {
-    bottom: 20px;
   }
   .settingrow select {
     width: 100%;
@@ -1570,19 +1486,11 @@ nav button:hover {
   .stats .stat span {
     font-size: calc(10px * var(--text-scale, 1));
   }
-  .top nav button {
-    font-size: calc(10px * var(--text-scale, 1));
-  }
   .hero {
     padding: 16px;
   }
   .confidence .btn {
     font-size: calc(12px * var(--text-scale, 1));
-  }
-}
-@media (max-height: 540px) and (min-width: 601px) {
-  header {
-    position: static;
   }
 }
 @media print {
@@ -1594,7 +1502,6 @@ nav button:hover {
     padding: 0;
   }
 }
-/* Accent colors from the reference palette are secondary, not text backgrounds. */
 .hero {
   border-top: 4px solid var(--terracotta);
 }
@@ -1606,421 +1513,6 @@ nav button:hover {
 }
 .stat:nth-child(3) {
   border-top-color: var(--olive);
-}
-
-/* V1.4.1: independent palette presets and appearance modes */
-:root[data-preset="earthy"] {
-  --russet: #854124;
-  --terracotta: #c57b57;
-  --copper: #9c5d41;
-  --olive: #6a7045;
-  --sand: #c6aa8f;
-  --ink: #332820;
-  --muted: #66574c;
-  --paper: #fbf7f1;
-  --white: #fffdf9;
-  --line: #e4d7c8;
-  --soft: #f0dfd2;
-  --panel: #f5ece2;
-  --accent: #854124;
-  --navy: #854124;
-  --burgundy: #854124;
-  --blush: #f0dfd2;
-  --cream: #fbf7f1;
-}
-:root[data-preset="earthy"][data-theme="dark"] {
-  --russet: #854124;
-  --terracotta: #c57b57;
-  --copper: #c58b70;
-  --olive: #a6ae78;
-  --sand: #8f7560;
-  --ink: #f3e9df;
-  --muted: #c9bbae;
-  --paper: #211c18;
-  --white: #2e2721;
-  --line: #52443a;
-  --soft: #483328;
-  --panel: #392f26;
-  --accent: #e6a37d;
-  --navy: #e6a37d;
-  --burgundy: #e6a37d;
-  --blush: #483328;
-  --cream: #211c18;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="earthy"][data-theme="system"] {
-    --russet: #854124;
-    --terracotta: #c57b57;
-    --copper: #c58b70;
-    --olive: #a6ae78;
-    --sand: #8f7560;
-    --ink: #f3e9df;
-    --muted: #c9bbae;
-    --paper: #211c18;
-    --white: #2e2721;
-    --line: #52443a;
-    --soft: #483328;
-    --panel: #392f26;
-    --accent: #e6a37d;
-    --navy: #e6a37d;
-    --burgundy: #e6a37d;
-    --blush: #483328;
-    --cream: #211c18;
-  }
-}
-:root[data-preset="linen"] {
-  --russet: #934f35;
-  --terracotta: #a7644a;
-  --copper: #8b957d;
-  --olive: #53654c;
-  --sand: #d0b69f;
-  --ink: #4f3632;
-  --muted: #69574d;
-  --paper: #f8f4ee;
-  --white: #fffdf9;
-  --line: #dfd1c2;
-  --soft: #e9e0d7;
-  --panel: #f1e8dd;
-  --accent: #934f35;
-  --navy: #934f35;
-  --burgundy: #934f35;
-  --blush: #e9e0d7;
-  --cream: #f8f4ee;
-}
-:root[data-preset="linen"][data-theme="dark"] {
-  --russet: #934f35;
-  --terracotta: #a7644a;
-  --copper: #a2ae95;
-  --olive: #a7b69a;
-  --sand: #947a68;
-  --ink: #f3e9df;
-  --muted: #cbbdb0;
-  --paper: #251e1b;
-  --white: #342a26;
-  --line: #58483f;
-  --soft: #49352d;
-  --panel: #3b312b;
-  --accent: #e1a488;
-  --navy: #e1a488;
-  --burgundy: #e1a488;
-  --blush: #49352d;
-  --cream: #251e1b;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="linen"][data-theme="system"] {
-    --russet: #934f35;
-    --terracotta: #a7644a;
-    --copper: #a2ae95;
-    --olive: #a7b69a;
-    --sand: #947a68;
-    --ink: #f3e9df;
-    --muted: #cbbdb0;
-    --paper: #251e1b;
-    --white: #342a26;
-    --line: #58483f;
-    --soft: #49352d;
-    --panel: #3b312b;
-    --accent: #e1a488;
-    --navy: #e1a488;
-    --burgundy: #e1a488;
-    --blush: #49352d;
-    --cream: #251e1b;
-  }
-}
-:root[data-preset="navy"] {
-  --russet: #5e0c0e;
-  --terracotta: #d8a7a4;
-  --copper: #193541;
-  --olive: #193541;
-  --sand: #e5bfc0;
-  --ink: #193541;
-  --muted: #53646b;
-  --paper: #f9f7eb;
-  --white: #fffdf9;
-  --line: #e2d8cd;
-  --soft: #f5d6d1;
-  --panel: #f8e8e1;
-  --accent: #5e0c0e;
-  --navy: #5e0c0e;
-  --burgundy: #5e0c0e;
-  --blush: #f5d6d1;
-  --cream: #f9f7eb;
-}
-:root[data-preset="navy"][data-theme="dark"] {
-  --russet: #5e0c0e;
-  --terracotta: #d8a7a4;
-  --copper: #7da5b4;
-  --olive: #92bbc5;
-  --sand: #80646a;
-  --ink: #f4ebe7;
-  --muted: #c5c5c9;
-  --paper: #1b242a;
-  --white: #26333a;
-  --line: #49525c;
-  --soft: #4a3035;
-  --panel: #303e45;
-  --accent: #f2a4a4;
-  --navy: #f2a4a4;
-  --burgundy: #f2a4a4;
-  --blush: #4a3035;
-  --cream: #1b242a;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="navy"][data-theme="system"] {
-    --russet: #5e0c0e;
-    --terracotta: #d8a7a4;
-    --copper: #7da5b4;
-    --olive: #92bbc5;
-    --sand: #80646a;
-    --ink: #f4ebe7;
-    --muted: #c5c5c9;
-    --paper: #1b242a;
-    --white: #26333a;
-    --line: #49525c;
-    --soft: #4a3035;
-    --panel: #303e45;
-    --accent: #f2a4a4;
-    --navy: #f2a4a4;
-    --burgundy: #f2a4a4;
-    --blush: #4a3035;
-    --cream: #1b242a;
-  }
-}
-:root[data-preset="sage"] {
-  --russet: #426f61;
-  --terracotta: #85a99a;
-  --copper: #567a6c;
-  --olive: #426f61;
-  --sand: #b6d1c5;
-  --ink: #243b53;
-  --muted: #53665f;
-  --paper: #f7faf9;
-  --white: #ffffff;
-  --line: #d5e4dd;
-  --soft: #e3efeb;
-  --panel: #eaf3ef;
-  --accent: #426f61;
-  --navy: #426f61;
-  --burgundy: #426f61;
-  --blush: #e3efeb;
-  --cream: #f7faf9;
-}
-:root[data-preset="sage"][data-theme="dark"] {
-  --russet: #426f61;
-  --terracotta: #85a99a;
-  --copper: #8bb8a5;
-  --olive: #a0d0bd;
-  --sand: #627d70;
-  --ink: #e7f2ef;
-  --muted: #b4c9c0;
-  --paper: #182520;
-  --white: #22342c;
-  --line: #425b50;
-  --soft: #2f4b3d;
-  --panel: #293f35;
-  --accent: #a0d0bd;
-  --navy: #a0d0bd;
-  --burgundy: #a0d0bd;
-  --blush: #2f4b3d;
-  --cream: #182520;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="sage"][data-theme="system"] {
-    --russet: #426f61;
-    --terracotta: #85a99a;
-    --copper: #8bb8a5;
-    --olive: #a0d0bd;
-    --sand: #627d70;
-    --ink: #e7f2ef;
-    --muted: #b4c9c0;
-    --paper: #182520;
-    --white: #22342c;
-    --line: #425b50;
-    --soft: #2f4b3d;
-    --panel: #293f35;
-    --accent: #a0d0bd;
-    --navy: #a0d0bd;
-    --burgundy: #a0d0bd;
-    --blush: #2f4b3d;
-    --cream: #182520;
-  }
-}
-:root[data-preset="blue"] {
-  --russet: #3d6592;
-  --terracotta: #86a9d1;
-  --copper: #4c78a8;
-  --olive: #3d6592;
-  --sand: #b9cee5;
-  --ink: #233b56;
-  --muted: #536679;
-  --paper: #f7f9fc;
-  --white: #ffffff;
-  --line: #d8e3ef;
-  --soft: #dfeaf5;
-  --panel: #eaf1f9;
-  --accent: #3d6592;
-  --navy: #3d6592;
-  --burgundy: #3d6592;
-  --blush: #dfeaf5;
-  --cream: #f7f9fc;
-}
-:root[data-preset="blue"][data-theme="dark"] {
-  --russet: #3d6592;
-  --terracotta: #86a9d1;
-  --copper: #8cabd3;
-  --olive: #a9c9f3;
-  --sand: #627b99;
-  --ink: #e8f0fb;
-  --muted: #bccce0;
-  --paper: #182333;
-  --white: #223247;
-  --line: #435770;
-  --soft: #304763;
-  --panel: #293b52;
-  --accent: #a9c9f3;
-  --navy: #a9c9f3;
-  --burgundy: #a9c9f3;
-  --blush: #304763;
-  --cream: #182333;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="blue"][data-theme="system"] {
-    --russet: #3d6592;
-    --terracotta: #86a9d1;
-    --copper: #8cabd3;
-    --olive: #a9c9f3;
-    --sand: #627b99;
-    --ink: #e8f0fb;
-    --muted: #bccce0;
-    --paper: #182333;
-    --white: #223247;
-    --line: #435770;
-    --soft: #304763;
-    --panel: #293b52;
-    --accent: #a9c9f3;
-    --navy: #a9c9f3;
-    --burgundy: #a9c9f3;
-    --blush: #304763;
-    --cream: #182333;
-  }
-}
-:root[data-preset="rose"] {
-  --russet: #944d56;
-  --terracotta: #d29ba1;
-  --copper: #a75d66;
-  --olive: #944d56;
-  --sand: #dfc0c2;
-  --ink: #394c59;
-  --muted: #67585d;
-  --paper: #fff9f5;
-  --white: #ffffff;
-  --line: #eadbdd;
-  --soft: #f5dfdf;
-  --panel: #fbeded;
-  --accent: #944d56;
-  --navy: #944d56;
-  --burgundy: #944d56;
-  --blush: #f5dfdf;
-  --cream: #fff9f5;
-}
-:root[data-preset="rose"][data-theme="dark"] {
-  --russet: #944d56;
-  --terracotta: #d29ba1;
-  --copper: #c68b98;
-  --olive: #e6a4b1;
-  --sand: #85646c;
-  --ink: #f6e9ee;
-  --muted: #d7bec7;
-  --paper: #2b2027;
-  --white: #382b32;
-  --line: #5c444e;
-  --soft: #50313e;
-  --panel: #45313b;
-  --accent: #f0aeb9;
-  --navy: #f0aeb9;
-  --burgundy: #f0aeb9;
-  --blush: #50313e;
-  --cream: #2b2027;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="rose"][data-theme="system"] {
-    --russet: #944d56;
-    --terracotta: #d29ba1;
-    --copper: #c68b98;
-    --olive: #e6a4b1;
-    --sand: #85646c;
-    --ink: #f6e9ee;
-    --muted: #d7bec7;
-    --paper: #2b2027;
-    --white: #382b32;
-    --line: #5c444e;
-    --soft: #50313e;
-    --panel: #45313b;
-    --accent: #f0aeb9;
-    --navy: #f0aeb9;
-    --burgundy: #f0aeb9;
-    --blush: #50313e;
-    --cream: #2b2027;
-  }
-}
-:root[data-preset="teal"] {
-  --russet: #176f6d;
-  --terracotta: #70b5b1;
-  --copper: #278c89;
-  --olive: #176f6d;
-  --sand: #b1dbd8;
-  --ink: #253b40;
-  --muted: #52686b;
-  --paper: #f5f9f9;
-  --white: #ffffff;
-  --line: #d4e6e5;
-  --soft: #dcf2f0;
-  --panel: #e8f5f4;
-  --accent: #176f6d;
-  --navy: #176f6d;
-  --burgundy: #176f6d;
-  --blush: #dcf2f0;
-  --cream: #f5f9f9;
-}
-:root[data-preset="teal"][data-theme="dark"] {
-  --russet: #176f6d;
-  --terracotta: #70b5b1;
-  --copper: #8ac5c1;
-  --olive: #85d7d0;
-  --sand: #577d7b;
-  --ink: #e7f5f4;
-  --muted: #b6d0cf;
-  --paper: #172827;
-  --white: #223837;
-  --line: #405f5d;
-  --soft: #2b4d4a;
-  --panel: #29433f;
-  --accent: #85d7d0;
-  --navy: #85d7d0;
-  --burgundy: #85d7d0;
-  --blush: #2b4d4a;
-  --cream: #172827;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-preset="teal"][data-theme="system"] {
-    --russet: #176f6d;
-    --terracotta: #70b5b1;
-    --copper: #8ac5c1;
-    --olive: #85d7d0;
-    --sand: #577d7b;
-    --ink: #e7f5f4;
-    --muted: #b6d0cf;
-    --paper: #172827;
-    --white: #223837;
-    --line: #405f5d;
-    --soft: #2b4d4a;
-    --panel: #29433f;
-    --accent: #85d7d0;
-    --navy: #85d7d0;
-    --burgundy: #85d7d0;
-    --blush: #2b4d4a;
-    --cream: #172827;
-  }
 }
 
 /* Native select controls with a consistent inset chevron. Keep native picker behavior. */
@@ -2061,16 +1553,12 @@ select:focus-visible {
     padding-right: 13px;
   }
 }
-/* Remove remaining old theme-specific decoration; semantic answer colors stay independent. */
 .rule {
   border-left-color: var(--accent);
 }
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--accent);
-}
-.palette button.flag {
-  border-color: var(--notice-ink);
 }
 .option:not(:disabled):hover {
   border-color: var(--accent);
@@ -2331,11 +1819,6 @@ dialog.legacy-dialog[open] {
     width: 100%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .preset-inner {
-    transition: none;
-  }
-}
 
 .reset-confirm {
   display: flex;
@@ -2354,9 +1837,6 @@ dialog.legacy-dialog[open] {
 .reset-card .btn {
   min-height: 44px;
 }
-.preset-choice input {
-  min-height: 0;
-}
 .preset-label {
   overflow-wrap: anywhere;
 }
@@ -2370,7 +1850,7 @@ dialog.legacy-dialog[open] {
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-/* V1.4.5: independent settings columns, theme-aware reset, PWA controls */
+/* Settings, progress backup and offline access */
 .settingsgrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2484,16 +1964,11 @@ input {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
-/* V1.4.6 mobile layout and navigation hotfix. */
-/* Main is a programmatic focus target, not a full-width interactive control. */
-#app:focus {
-  outline: none;
-}
-/* Programmatic page focus must not draw a border around its first child. */
+/* Page focus and mobile navigation */
 #app:focus,
 #app:focus-visible {
   outline: none;
@@ -2540,10 +2015,6 @@ body > footer {
   text-align: left;
   align-items: flex-start;
 }
-.option > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 600px) {
   :root {
     --mobile-nav-space: calc(64px + env(safe-area-inset-bottom, 0px));
@@ -2554,7 +2025,7 @@ body > footer {
     z-index: 20;
   }
   header .top nav {
-    display: none !important;
+    display: none;
   }
   body > .mobile-bottom-nav {
     position: fixed;
@@ -2582,23 +2053,23 @@ body > footer {
     font-size: calc(11px * var(--text-scale, 1));
     line-height: 1.2;
     white-space: normal;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
+    flex: initial;
+    max-width: 100%;
   }
   body {
     padding-bottom: var(--mobile-nav-space);
   }
   body > footer {
     margin-bottom: 0;
-    padding: 0 14px 18px !important;
+    padding: 0 14px 18px;
+    overflow-wrap: break-word;
   }
   body[data-page="exam"] {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   body[data-page="exam"] > .mobile-bottom-nav {
     display: none;
-  }
-  body[data-page="exam"] > footer {
-    padding-bottom: 18px !important;
   }
   body[data-page="exam"] #toast {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -2648,6 +2119,10 @@ body > footer {
   .result-actions > .btn {
     width: 100%;
   }
+  .result-actions .pagebuttons > button {
+    white-space: normal;
+    overflow-wrap: normal;
+  }
   .reviewitem summary {
     overflow-wrap: anywhere;
   }
@@ -2677,23 +2152,7 @@ body > footer {
   }
 }
 
-/* V1.4.7: mobile polish; reserve the full navigation height with larger text. */
-@media (max-width: 600px) {
-  body > .mobile-bottom-nav button {
-    flex: initial;
-    min-width: 0;
-    max-width: 100%;
-  }
-  .result-actions .pagebuttons > button {
-    white-space: normal;
-    overflow-wrap: normal;
-  }
-  body > footer {
-    overflow-wrap: break-word;
-  }
-}
-
-/* V1.4.7: consistent heading and exam status spacing. */
+/* Page headings and exam status */
 .eyebrow {
   line-height: 1.5;
   overflow-wrap: break-word;
@@ -2719,6 +2178,9 @@ body > footer {
 }
 .examhead .exam-title {
   display: block;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
   line-height: 1.4;
   overflow-wrap: break-word;
 }
@@ -2743,7 +2205,7 @@ body > footer {
   }
 }
 
-/* V1.4.11: enlarge study controls and scale secondary reading text. */
+/* Text scaling and touch targets */
 #notelist summary,
 #banklist summary,
 #resultitems summary {
@@ -2752,17 +2214,9 @@ body > footer {
   align-content: center;
   overflow-wrap: anywhere;
 }
-.palette button,
-.choice,
 .footnav .btn,
 #storage-conflict .btn {
   min-height: 44px;
-}
-.palette button {
-  min-width: 44px;
-}
-.palette {
-  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
 }
 .choice {
   align-content: center;
@@ -2784,9 +2238,6 @@ body > footer {
   select,
   textarea {
     font-size: max(16px, calc(15px * var(--text-scale, 1)));
-  }
-  body > .mobile-bottom-nav button {
-    overflow-wrap: anywhere;
   }
 }
 

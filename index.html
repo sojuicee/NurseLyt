@@ -26,7 +26,7 @@
     <header>
       <div class="top">
         <button class="brand" onclick="go('home')">
-          <span class="mark">✚</span>
+          <span class="mark" aria-hidden="true">✚</span>
           <span>
             NurseLyt
             <small>REVIEWER · 2026 - 2027</small>
@@ -35,30 +35,16 @@
         <nav aria-label="Main navigation">
           <button data-page="home" onclick="go('home')">Home</button>
           <button data-page="review" onclick="go('review')">Study notes</button>
-          <button class="desktopnav" data-page="pnle" onclick="go('pnle')">
-            PNLE
-          </button>
-          <button class="desktopnav" data-page="nclex" onclick="go('nclex')">
-            NCLEX
-          </button>
-          <button class="desktopnav" data-page="mock" onclick="go('mock')">
-            Mock board
-          </button>
+          <button data-page="pnle" onclick="go('pnle')">PNLE</button>
+          <button data-page="nclex" onclick="go('nclex')">NCLEX</button>
+          <button data-page="mock" onclick="go('mock')">Mock board</button>
           <button data-page="bank" onclick="go('bank')">Questions</button>
           <button data-page="history" onclick="go('history')">Progress</button>
-          <button
-            class="mobilenav"
-            data-page="practice"
-            onclick="go('practice')"
-          >
-            Practice
-          </button>
-          <button data-page="settings" onclick="go('settings')">
-            Settings
-          </button>
+          <button data-page="settings" onclick="go('settings')">Settings</button>
         </nav>
       </div>
     </header>
+
     <main id="app" tabindex="-1">
       <noscript>
         <div class="notice">
@@ -68,9 +54,11 @@
       </noscript>
       <p class="muted" id="loading">Opening NurseLyt…</p>
     </main>
+
     <footer>
-      Created by @joshoucreates_ · NurseLyt Reviewer · 2026–2027 · V2.0.1
+      Created by @joshoucreates_ · NurseLyt Reviewer · 2026 - 2027 · V2.0.2
     </footer>
+
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
       <button data-page="home" onclick="go('home')">Home</button>
       <button data-page="review" onclick="go('review')">Study notes</button>
@@ -78,6 +66,7 @@
       <button data-page="history" onclick="go('history')">Progress</button>
       <button data-page="settings" onclick="go('settings')">Settings</button>
     </nav>
+
     <div id="toast" class="hidden" role="status"></div>
     <dialog id="dlg" aria-label="NurseLyt setup">
       <div id="dialogbody"></div>
@@ -88,7 +77,8 @@
         var el = document.getElementById("loading");
         if (!el) return;
         el.textContent =
-          "NurseLyt could not open. Connect to the internet and try again. Your saved progress has not been cleared.";
+          "NurseLyt could not open. Connect to the internet and try again. " +
+          "Your saved progress has not been cleared.";
         if (!document.getElementById("retry-start")) {
           var b = document.createElement("button");
           b.id = "retry-start";

@@ -2,7 +2,7 @@
 (function (global) {
   "use strict";
 
-  // Curated medical concept groups. Related terms broaden search without defining clinical equivalence.
+  // Related terms broaden search without defining clinical equivalence.
   var GROUPS = [
     ["tuberculosis", "tb", "pulmonary tuberculosis"],
     ["diabetic ketoacidosis", "dka", "ketoacidosis"],
@@ -172,11 +172,13 @@
       .replace(/[^a-z0-9]+/g, " ")
       .trim();
   }
+
   function stem(w) {
     if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
     if (w.length > 4 && /[^su]s$/.test(w)) return w.slice(0, -1);
     return w;
   }
+
   function stemText(s) {
     return norm(s)
       .split(" ")
@@ -191,28 +193,40 @@
     return g.map(stemText).filter(Boolean);
   });
 
-  function levenshtein(a, b, max) {
-    if (Math.abs(a.length - b.length) > max) return max + 1;
-    var prev = [],
-      cur,
-      i,
-      j;
-    for (j = 0; j <= b.length; j++) prev[j] = j;
-    for (i = 1; i <= a.length; i++) {
-      cur = [i];
-      var best = i;
-      for (j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(
-          prev[j] + 1,
-          cur[j - 1] + 1,
-          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-        );
-        if (cur[j] < best) best = cur[j];
+  function nearestWord(token, vocabulary) {
+    const max = token.length >= 7 ? 2 : 1;
+    let distance = max + 1;
+    let nearest = null;
+    // Reuse two rows across all candidates. Keep the first hit on distance ties.
+    let previous = new Array(token.length + 1);
+    let current = new Array(token.length + 1);
+    for (const word of vocabulary) {
+      if (Math.abs(word.length - token.length) >= distance) continue;
+      for (let j = 0; j <= token.length; j++) previous[j] = j;
+      let minimum = 0;
+      for (let i = 1; i <= word.length; i++) {
+        current[0] = i;
+        minimum = i;
+        for (let j = 1; j <= token.length; j++) {
+          current[j] = Math.min(
+            previous[j] + 1,
+            current[j - 1] + 1,
+            previous[j - 1] + (word[i - 1] === token[j - 1] ? 0 : 1),
+          );
+          if (current[j] < minimum) minimum = current[j];
+        }
+        const spare = previous;
+        previous = current;
+        current = spare;
+        if (minimum >= distance) break;
       }
-      if (best > max) return max + 1;
-      prev = cur;
+      if (minimum < distance && previous[token.length] < distance) {
+        nearest = word;
+        distance = previous[token.length];
+        if (distance === 1) break;
+      }
     }
-    return prev[b.length];
+    return nearest;
   }
 
   let cache = null;
@@ -221,6 +235,7 @@
       cache = { source: notes, docs: [], vocab: new Set(), ranks: new Map() };
     return cache;
   }
+
   function addNotes(index, count) {
     const limit = Math.min(index.source.length, index.docs.length + count);
     while (index.docs.length < limit) {
@@ -245,33 +260,36 @@
     if (index.pending || index.docs.length === notes.length) return;
     index.pending = true;
     const step = () => {
-      if (index !== cache || index.docs.length === notes.length) return;
+      if (index !== cache || !index.pending) return;
       addNotes(index, 32);
       if (index.docs.length < notes.length) setTimeout(step, 8);
       else index.pending = false;
     };
     setTimeout(step, 0);
   }
+
   function buildIndex(notes) {
     const index = indexFor(notes);
     addNotes(index, notes.length);
+    index.pending = false;
     return index;
   }
 
-  // Turns a query into concepts. Each concept is a list of alternatives that can satisfy it.
+  function alternative(text, weight = 1) {
+    const exact = " " + text + " ";
+    const prefix = !text.includes(" ") && text.length >= 4;
+    return { exact, needle: prefix ? " " + text : exact, weight };
+  }
+
   function plan(query, index) {
-    var rest = " " + stemText(query) + " ";
-    var concepts = [];
-    COMPILED.forEach(function (group, gi) {
+    let rest = " " + query + " ";
+    const concepts = [];
+    COMPILED.forEach(function (group) {
       var hit = group.some(function (p) {
         return rest.indexOf(" " + p + " ") >= 0;
       });
       if (!hit) return;
-      concepts.push(
-        group.map(function (p) {
-          return { text: p, w: 1 };
-        }),
-      );
+      concepts.push(group.map((phrase) => alternative(phrase)));
       group.forEach(function (p) {
         rest = rest.split(" " + p + " ").join(" ");
       });
@@ -281,19 +299,10 @@
       .split(" ")
       .filter(Boolean)
       .forEach(function (tok) {
-        var alts = [{ text: tok, w: 1 }];
+        const alts = [alternative(tok)];
         if (tok.length >= 4 && tok.length <= 32 && !index.vocab.has(tok)) {
-          var max = tok.length >= 7 ? 2 : 1,
-            best = null,
-            bestD = max + 1;
-          for (const v of index.vocab) {
-            var d = levenshtein(tok, v, max);
-            if (d < bestD) {
-              bestD = d;
-              best = v;
-            }
-          }
-          if (best) alts.push({ text: best, w: 0.9 });
+          const best = nearestWord(tok, index.vocab);
+          if (best) alts.push(alternative(best, 0.9));
         }
         concepts.push(alts);
       });
@@ -304,41 +313,38 @@
   function rank(query, notes) {
     const key = norm(query).slice(0, 100);
     if (!key) return [];
-    var index = buildIndex(notes);
+    const index = indexFor(notes);
     if (index.ranks.has(key)) return index.ranks.get(key).slice();
-    var concepts = plan(key, index);
-    var full = " " + stemText(key) + " ";
-    var out = [];
-    index.docs.forEach(function (doc, i) {
-      var total = 0,
-        covered = 0;
-      concepts.forEach(function (alts) {
-        var best = 0;
-        alts.forEach(function (a) {
-          // Single words also match word beginnings, so "hypertens" finds "hypertension".
-          var needle =
-            a.text.indexOf(" ") < 0 && a.text.length >= 4
-              ? " " + a.text
-              : " " + a.text + " ";
-          var s = doc.title === " " + a.text + " " ? 8 : 0;
-          for (var f in WEIGHTS)
-            if (doc[f].indexOf(needle) >= 0) s += WEIGHTS[f];
-          if (s * a.w > best) best = s * a.w;
-        });
+    buildIndex(notes);
+    const stemmed = stemText(key);
+    const concepts = plan(stemmed, index);
+    const full = " " + stemmed + " ";
+    const out = [];
+    index.docs.forEach((doc, i) => {
+      let total = 0;
+      let covered = 0;
+      for (const alternatives of concepts) {
+        let best = 0;
+        for (const { exact, needle, weight } of alternatives) {
+          let score = doc.title === exact ? 8 : 0;
+          if (doc.title.includes(needle)) score += WEIGHTS.title;
+          if (doc.section.includes(needle)) score += WEIGHTS.section;
+          if (doc.definition.includes(needle)) score += WEIGHTS.definition;
+          if (doc.bullets.includes(needle)) score += WEIGHTS.bullets;
+          if (score * weight > best) best = score * weight;
+        }
         if (best > 0) {
           total += best;
           covered++;
         }
-      });
+      }
       if (!covered) return;
       total += covered * 2;
       if (doc.title === full) total += 20;
-      else if (doc.title.indexOf(full) >= 0) total += 6;
-      out.push({ i: i, score: total });
+      else if (doc.title.includes(full)) total += 6;
+      out.push({ i, score: total });
     });
-    out.sort(function (a, b) {
-      return b.score - a.score || a.i - b.i;
-    });
+    out.sort((a, b) => b.score - a.score || a.i - b.i);
     const ranked = out.map((r) => r.i);
     if (index.ranks.size >= 24)
       index.ranks.delete(index.ranks.keys().next().value);

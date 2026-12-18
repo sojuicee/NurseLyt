@@ -10,6 +10,7 @@
       document.head.appendChild(s);
     });
   }
+
   function fail() {
     if (window.BRStartFailure) window.BRStartFailure();
   }
@@ -28,7 +29,7 @@
       return loadScript("./js/app.js");
     })
     .then(function () {
-      if (window.BRAppRelease !== "2.0.1")
+      if (window.BRAppRelease !== "2.0.2")
         throw Error("Incomplete application startup");
       return loadScript("./js/pwa.js")
         .then(function () {
@@ -39,7 +40,8 @@
           el.className = "notice";
           el.setAttribute("role", "status");
           el.textContent =
-            "Offline access could not be prepared. You can study online. Reopen NurseLyt when connected to retry.";
+            "Offline access could not be prepared. You can study online. " +
+            "Reopen NurseLyt when connected to retry.";
           document.body.insertBefore(el, document.getElementById("app"));
         });
     })

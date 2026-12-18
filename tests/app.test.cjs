@@ -17,6 +17,7 @@ function reviewer(initial = {}) {
     style: { setProperty() {} },
     focus() {},
     showModal() {},
+    insertAdjacentHTML() {},
   };
   const context = vm.createContext({
     window: {
@@ -137,6 +138,10 @@ test("restore validates section scores and break position before replacing progr
       percent: 0, sections: [section] };`);
   assert.equal(run("validProgress({history:[record]}).history[0].id"), "123");
   assert.throws(
+    () => run("validProgress({ history: [record, record] })"),
+    /unsupported attempt/,
+  );
+  assert.throws(
     () => run('section.percent = "bad"; validProgress({history:[record]})'),
     /unsupported attempt/,
   );
@@ -228,7 +233,14 @@ test("new exam pools exclude warnings and retain expected exam lengths", () => {
     due: 25,
   })) {
     run(
-      `state.session = null; setup.config = {type:${JSON.stringify(type)}, np:'NP1', title:'Test', ids:BANK.slice(0,100).map(q=>q.id)}; startConfigured()`,
+      `state.session = null;
+      setup.config = {
+        type: ${JSON.stringify(type)},
+        np: "NP1",
+        title: "Test",
+        ids: BANK.slice(0, 100).map(q => q.id),
+      };
+      startConfigured();`,
     );
     assert.equal(
       run("state.session?.sections.flatMap(s=>s.items).length || 0"),
@@ -237,7 +249,9 @@ test("new exam pools exclude warnings and retain expected exam lengths", () => {
     );
     assert.ok(
       run(
-        "!state.session || state.session.sections.every(s=>s.items.every(i=>!map.get(i.id).warning))",
+        `!state.session || state.session.sections.every(section =>
+          section.items.every(item => !map.get(item.id).warning)
+        )`,
       ),
       type,
     );
@@ -304,4 +318,70 @@ test("filter counts, reference-only ethics items and incomplete notes", () => {
     run("paletteLabel({selected:[0],flag:true},0)"),
     "Question 1, answered, flagged",
   );
+});
+
+test("bank counts match independent filter results, including overlapping kinds", () => {
+  const run = reviewer({ bookmarks: { Q0001: true }, missed: { Q0001: 2 } });
+  for (const selection of [
+    {},
+    { kind: "missed", np: "NP1" },
+    { kind: "ethics-source", np: "NCLEX" },
+    { q: "blood", difficulty: "medium" },
+    { difficulty: "hard" },
+  ]) {
+    run(`view = { ...view, np: "all", kind: "all", difficulty: "all", q: "",
+      ...${JSON.stringify(selection)} };`);
+    const { matches, counts, eligible } = run("bankResults(view)");
+    const expected = run("filtered()");
+    assert.deepEqual(matches, expected);
+    assert.equal(eligible, expected.filter((question) => !question.warning).length);
+    for (const [key, choices] of Object.entries(counts)) {
+      for (const [value, count] of Object.entries(choices)) {
+        const filter = JSON.stringify({ [key]: value });
+        assert.equal(count, run(`filtered({ ...view, ...${filter} }).length`), key + " " + value);
+      }
+    }
+  }
+});
+
+test("restored imports must stay reference-only and have distinct choices", () => {
+  const run = reviewer();
+  run(`const question = {
+    id: "IMP12_0", np: "NP2", q: "New?", options: ["Yes", "No"],
+    answers: [1], rationale: "Reason", warning: "Unreviewed"
+  };
+  const restore = changes => validProgress({
+    history: [], imports: [{ ...question, ...changes }]
+  });`);
+  assert.equal(run("restore({}).imports.length"), 1);
+  assert.throws(() => run('restore({ warning: "  " })'), /Invalid imported/);
+  assert.throws(() => run('restore({ options: ["Yes", " yes "] })'), /Invalid imported/);
+});
+
+test("invalid local progress pauses saves until a valid restore", () => {
+  const run = reviewer({ session: { sections: null } });
+  run("let writes = 0; window.BRStorage.save = () => ++writes; save()");
+  assert.equal(run("damagedSave"), true);
+  assert.equal(run("writes"), 0);
+  run("applyBackup(validProgress({ history: [] }))");
+  assert.equal(run("damagedSave"), false);
+  assert.equal(run("writes"), 1);
+});
+
+test("scoring handles wrong, blank and unscored items independently", () => {
+  const run = reviewer();
+  run(`const choices = BANK.filter(q => !q.warning && q.answers.length === 1).slice(0, 4);
+    const items = choices.map(makeItem);
+    items[0].selected = choices[0].answers;
+    items[1].selected = [(choices[1].answers[0] + 1) % choices[1].options.length];
+    items[3].selected = choices[3].answers;
+    items[3].unscored = true;
+    const daily = { answered: 0, right: 0 };
+    const resultRow = scoreSection({ items, name: "Practice" }, daily);`);
+  assert.equal(run("resultRow.total"), 3);
+  assert.equal(run("resultRow.right"), 1);
+  assert.equal(run("daily.answered"), 2);
+  assert.equal(run("daily.right"), 1);
+  assert.equal(run("state.missed[items[1].id]"), 1);
+  assert.equal(run("Object.keys(state.itemStats).length"), 2);
 });

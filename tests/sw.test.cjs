@@ -140,7 +140,7 @@ async function ready(e) {
   assert.equal(stores.size, 1);
   assert([...stores.keys()][0].includes("next-test"));
   console.log(
-    "PASS simulated missing and mismatched asset rejection, old cache retention, version activation",
+    "PASS simulated asset rejection (missing or mismatched), cache retention and activation",
   );
   const store = [...stores.values()][0];
   store.delete(scope + "data/content.js");

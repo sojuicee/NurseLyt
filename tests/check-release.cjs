@@ -40,7 +40,8 @@ try {
     assert.equal(
       assets["./" + file],
       hash,
-      `Release hash mismatch: ${file}. File bytes changed; rebuild release hashes after review or restore the original package.`,
+      `Release hash mismatch: ${file}. Review the changed file and rebuild ` +
+        "or restore the original package.",
     );
   }
   assert.equal(
@@ -59,6 +60,7 @@ try {
   );
   const html = read("index.html").toString();
   const app = read("js/app.js").toString();
+  assert(read("README.md").toString().startsWith("# NurseLyt v" + release), "README version");
   assert(html.includes("V" + release), "Footer version mismatch");
   const appRelease = app.match(
     /window\s*\.\s*BRAppRelease\s*=\s*(["'])([^"']+)\1/,
@@ -132,7 +134,8 @@ try {
   assert.equal(data.catalogdata.length, 37);
   assert.equal(new Set(data.bankdata.map((q) => q.id)).size, 1096);
   console.log(
-    `PASS NurseLyt V${release}: ${required.length} required assets, integrity, script syntax, manifest, 1,096 questions, 626 topics, 635 notes and 37 online sets.`,
+    `PASS NurseLyt V${release}: ${required.length} required assets, integrity, script syntax, ` +
+      "manifest, 1,096 questions, 626 topics, 635 notes and 37 online sets.",
   );
 } catch (error) {
   console.error(
