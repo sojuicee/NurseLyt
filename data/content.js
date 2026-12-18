@@ -3494,7 +3494,8 @@ window.BOARDREADY_DATA = {
         "A previous change of residence",
       ],
       answers: [0],
-      rationale: "A prior attempt is an important risk factor. Assess current thoughts, intent, access to means, supports and immediate safety directly.",
+      rationale:
+        "A prior attempt is an important risk factor. Assess current thoughts, intent, access to means, supports and immediate safety directly.",
       source: "Uploaded HTML",
       topic: "NP5",
       context: "",
@@ -6395,13 +6396,16 @@ window.BOARDREADY_DATA = {
         "An infant attending routine immunization",
       ],
       answers: [1],
-      rationale: "In this local color convention pink identifies the maternal record. Check the charting policy in the facility where care is provided.",
+      rationale:
+        "In this local color convention pink identifies the maternal record. Check the charting policy in the facility where care is provided.",
       source: "CHN 2026 mock PDF",
       topic: "Community health",
-      context: "Situation 12 - Using Maglaya's Family Health Nursing framework, the nurse categorizes family assessment data into clear health profiles before prioritizing care.",
+      context:
+        "Situation 12 - Using Maglaya's Family Health Nursing framework, the nurse categorizes family assessment data into clear health profiles before prioritizing care.",
       kind: "source mock",
       number: 65,
-      warning: "Source item may use historical, local, or incomplete guidance. Verify current DOH/WHO guidance before clinical use.",
+      warning:
+        "Source item may use historical, local, or incomplete guidance. Verify current DOH/WHO guidance before clinical use.",
       revision: 2,
     },
     {
@@ -7962,7 +7966,8 @@ window.BOARDREADY_DATA = {
         "Household social support ecomap",
       ],
       answers: [1],
-      rationale: "The Bailon–Maglaya approach weights these four criteria when prioritizing family nursing problems. The other tools describe function, relationships or resources.",
+      rationale:
+        "The Bailon–Maglaya approach weights these four criteria when prioritizing family nursing problems. The other tools describe function, relationships or resources.",
       source: "CHN rationale PDF",
       topic: "Community health",
       context: "",
@@ -8164,7 +8169,8 @@ window.BOARDREADY_DATA = {
         "Hospitalized cases versus cases managed at home",
       ],
       answers: [1],
-      rationale: "An outbreak involves more cases than expected in a defined population, place and period.",
+      rationale:
+        "An outbreak involves more cases than expected in a defined population, place and period.",
       source: "CHN rationale PDF",
       topic: "Community health",
       context: "",
@@ -8623,7 +8629,8 @@ window.BOARDREADY_DATA = {
         "Rapid shallow sucking with frequent clicking",
       ],
       answers: [0],
-      rationale: "Swallowing during deep rhythmic sucking suggests milk transfer. Time at the breast alone does not establish effective feeding.",
+      rationale:
+        "Swallowing during deep rhythmic sucking suggests milk transfer. Time at the breast alone does not establish effective feeding.",
       source: "Original practice",
       topic: "Maternal",
       context: "",
@@ -9492,7 +9499,8 @@ window.BOARDREADY_DATA = {
         "The barangay health workers",
       ],
       answers: [0],
-      rationale: "Population-level practice examines patterns across the entire community, including residents who miss clinic visits.",
+      rationale:
+        "Population-level practice examines patterns across the entire community, including residents who miss clinic visits.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · CHN, PHN",
       context: "",
@@ -9512,7 +9520,8 @@ window.BOARDREADY_DATA = {
         "Clinic staff send monthly reports on time",
       ],
       answers: [0],
-      rationale: "Community ownership is evident when residents can identify problems, make decisions and act independently.",
+      rationale:
+        "Community ownership is evident when residents can identify problems, make decisions and act independently.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Basic Principles of COPAR",
       context: "",
@@ -9532,7 +9541,8 @@ window.BOARDREADY_DATA = {
         "Assigning shifts at a municipal clinic",
       ],
       answers: [2],
-      rationale: "The department provides national policy direction and standards. Local teams organize daily service delivery.",
+      rationale:
+        "The department provides national policy direction and standards. Local teams organize daily service delivery.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · DOH Concepts",
       context: "",
@@ -9545,14 +9555,10 @@ window.BOARDREADY_DATA = {
       id: "Q0501",
       np: "NP1",
       q: "A family has agreed to a home asthma plan. The nurse compares actual night symptoms with the goals set last month. Which step is this?",
-      options: [
-        "Evaluation",
-        "Assessment",
-        "Planning",
-        "Implementation",
-      ],
+      options: ["Evaluation", "Assessment", "Planning", "Implementation"],
       answers: [0],
-      rationale: "Comparing outcomes with previously agreed targets measures the effectiveness of the plan.",
+      rationale:
+        "Comparing outcomes with previously agreed targets measures the effectiveness of the plan.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Family ADPIE",
       context: "",
@@ -9572,7 +9578,8 @@ window.BOARDREADY_DATA = {
         "Adding mobile visits for underserved sitios",
       ],
       answers: [3],
-      rationale: "Equity directs resources toward barriers and unmet needs, even when recorded demand is low.",
+      rationale:
+        "Equity directs resources toward barriers and unmet needs, even when recorded demand is low.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Primary Health Care",
       context: "",
@@ -9592,7 +9599,8 @@ window.BOARDREADY_DATA = {
         "Protecting a communal well from runoff",
       ],
       answers: [3],
-      rationale: "A protected water source reduces exposure to contaminants before illness occurs.",
+      rationale:
+        "A protected water source reduces exposure to contaminants before illness occurs.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Elements of Primary Health Care",
       context: "",
@@ -9605,14 +9613,10 @@ window.BOARDREADY_DATA = {
       id: "Q0504",
       np: "NP1",
       q: "A parent demonstrates how to use a spacer correctly after teaching. Which learning domain is being evaluated?",
-      options: [
-        "Psychomotor",
-        "Cognitive",
-        "Affective",
-        "Metacognitive",
-      ],
+      options: ["Psychomotor", "Cognitive", "Affective", "Metacognitive"],
       answers: [0],
-      rationale: "A return demonstration tests performance of a physical skill. Explaining the steps would mainly test knowledge.",
+      rationale:
+        "A return demonstration tests performance of a physical skill. Explaining the steps would mainly test knowledge.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Education",
       context: "",
@@ -9632,7 +9636,8 @@ window.BOARDREADY_DATA = {
         "An epidemic increase",
       ],
       answers: [2],
-      rationale: "An endemic disease has an expected local baseline that can include seasonal peaks.",
+      rationale:
+        "An endemic disease has an expected local baseline that can include seasonal peaks.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Locally Endemic Diseases",
       context: "",
@@ -9652,7 +9657,8 @@ window.BOARDREADY_DATA = {
         "Live births during the year",
       ],
       answers: [3],
-      rationale: "Deaths before age one are expressed per 1,000 live births in the same period.",
+      rationale:
+        "Deaths before age one are expressed per 1,000 live births in the same period.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Vital Statistics",
       context: "",
@@ -9672,7 +9678,8 @@ window.BOARDREADY_DATA = {
         "Children who received dose one",
       ],
       answers: [3],
-      rationale: "Dropout is the number who started but did not complete the series divided by the number who started.",
+      rationale:
+        "Dropout is the number who started but did not complete the series divided by the number who started.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Expanded Program on Immunization",
       context: "",
@@ -9692,7 +9699,8 @@ window.BOARDREADY_DATA = {
         "Proportion of pregnant clients registered in the first trimester",
       ],
       answers: [1],
-      rationale: "Following the same clients across pregnancy and the postpartum period measures continuity between services.",
+      rationale:
+        "Following the same clients across pregnancy and the postpartum period measures continuity between services.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Maternal and Child Health",
       context: "",
@@ -9712,7 +9720,8 @@ window.BOARDREADY_DATA = {
         "Priority disease burden and evidence of benefit and safety",
       ],
       answers: [3],
-      rationale: "Selection considers population needs, effectiveness, safety and comparative cost-effectiveness.",
+      rationale:
+        "Selection considers population needs, effectiveness, safety and comparative cost-effectiveness.",
       source: "Uploaded HTML notes",
       topic: "COMMUNITY HEALTH NURSING · Essential Drugs",
       context: "",
@@ -9732,9 +9741,11 @@ window.BOARDREADY_DATA = {
         "First positive urine pregnancy test",
       ],
       answers: [1],
-      rationale: "Conventional gestational age begins about two weeks before conception in a typical 28-day cycle.",
+      rationale:
+        "Conventional gestational age begins about two weeks before conception in a typical 28-day cycle.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Normal Pregnancy: signs, length, trimesters",
+      topic:
+        "MATERNAL & CHILD HEALTH · Normal Pregnancy: signs, length, trimesters",
       context: "",
       kind: "concept recall",
       number: null,
@@ -9752,7 +9763,8 @@ window.BOARDREADY_DATA = {
         "Brush gently with a soft brush and arrange dental assessment",
       ],
       answers: [3],
-      rationale: "Pregnancy can increase gingival inflammation. Gentle plaque removal and appropriate dental care remain important.",
+      rationale:
+        "Pregnancy can increase gingival inflammation. Gentle plaque removal and appropriate dental care remain important.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Pregnancy Hygiene",
       context: "",
@@ -9772,7 +9784,8 @@ window.BOARDREADY_DATA = {
         "Plasma volume decreases more rapidly",
       ],
       answers: [2],
-      rationale: "Plasma expands faster than red cell mass, producing physiologic hemodilution.",
+      rationale:
+        "Plasma expands faster than red cell mass, producing physiologic hemodilution.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Physiologic Adaptations of Pregnancy",
       context: "",
@@ -9792,9 +9805,11 @@ window.BOARDREADY_DATA = {
         "“Which of the two feelings is the real one?”",
       ],
       answers: [0],
-      rationale: "Mixed feelings can occur in a wanted pregnancy. An open question allows the client to describe both.",
+      rationale:
+        "Mixed feelings can occur in a wanted pregnancy. An open question allows the client to describe both.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Emotional/Psychosocial Adaptations of Pregnancy",
+      topic:
+        "MATERNAL & CHILD HEALTH · Emotional/Psychosocial Adaptations of Pregnancy",
       context: "",
       kind: "concept recall",
       number: null,
@@ -9812,7 +9827,8 @@ window.BOARDREADY_DATA = {
         "Establishing lactation after delivery",
       ],
       answers: [1],
-      rationale: "Reflecting on the kind of parent one wants to become is part of adapting to a new role.",
+      rationale:
+        "Reflecting on the kind of parent one wants to become is part of adapting to a new role.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Dimensions of Maternal Development",
       context: "",
@@ -9832,9 +9848,11 @@ window.BOARDREADY_DATA = {
         "Drink most of the day’s fluids with dinner",
       ],
       answers: [1],
-      rationale: "Smaller meals reduce gastric distention. Staying upright helps limit reflux.",
+      rationale:
+        "Smaller meals reduce gastric distention. Staying upright helps limit reflux.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Discomforts of Pregnancy and Relief Measures",
+      topic:
+        "MATERNAL & CHILD HEALTH · Discomforts of Pregnancy and Relief Measures",
       context: "",
       kind: "concept recall",
       number: null,
@@ -9852,9 +9870,11 @@ window.BOARDREADY_DATA = {
         "Passage of the mucus plug",
       ],
       answers: [2],
-      rationale: "Effective uterine contractions produce progressive cervical change. The other findings can occur before labor.",
+      rationale:
+        "Effective uterine contractions produce progressive cervical change. The other findings can occur before labor.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Signs of Labor: premonitory, true, false",
+      topic:
+        "MATERNAL & CHILD HEALTH · Signs of Labor: premonitory, true, false",
       context: "",
       kind: "concept recall",
       number: null,
@@ -9872,7 +9892,8 @@ window.BOARDREADY_DATA = {
         "Venous return from the uterus falls",
       ],
       answers: [2],
-      rationale: "Contraction of uterine muscle shifts blood centrally and temporarily increases venous return.",
+      rationale:
+        "Contraction of uterine muscle shifts blood centrally and temporarily increases venous return.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Physiologic Alterations in Labor",
       context: "",
@@ -9885,14 +9906,10 @@ window.BOARDREADY_DATA = {
       id: "Q0518",
       np: "NP2",
       q: "The cervix is fully dilated and the baby has yet to be born. Which stage of labor is underway?",
-      options: [
-        "Third",
-        "Second",
-        "First",
-        "Fourth",
-      ],
+      options: ["Third", "Second", "First", "Fourth"],
       answers: [1],
-      rationale: "The second stage extends from complete dilation to birth. The third ends with placental delivery.",
+      rationale:
+        "The second stage extends from complete dilation to birth. The third ends with placental delivery.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Stages of Labor",
       context: "",
@@ -9912,7 +9929,8 @@ window.BOARDREADY_DATA = {
         "Cervical dilation and descent of the presenting part",
       ],
       answers: [3],
-      rationale: "Serial measurements of cervical opening and fetal descent show progression. The other measures help assess well-being.",
+      rationale:
+        "Serial measurements of cervical opening and fetal descent show progression. The other measures help assess well-being.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Labor Concerns: Partograph",
       context: "",
@@ -9925,14 +9943,10 @@ window.BOARDREADY_DATA = {
       id: "Q0520",
       np: "NP2",
       q: "During Leopold maneuvers, the nurse feels a smooth, firm surface along the left side of the uterus and small irregular parts on the right. What lies on the left?",
-      options: [
-        "Fetal head",
-        "Fetal limbs",
-        "Fetal breech",
-        "Fetal back",
-      ],
+      options: ["Fetal head", "Fetal limbs", "Fetal breech", "Fetal back"],
       answers: [3],
-      rationale: "The back presents a continuous surface. The extremities feel irregular and mobile.",
+      rationale:
+        "The back presents a continuous surface. The extremities feel irregular and mobile.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Labor Concerns: Leopold's Maneuver",
       context: "",
@@ -9945,16 +9959,13 @@ window.BOARDREADY_DATA = {
       id: "Q0521",
       np: "NP2",
       q: "As the head descends, the fetal chin moves toward the chest. Which cardinal movement is occurring?",
-      options: [
-        "Internal rotation",
-        "Flexion",
-        "Extension",
-        "Restitution",
-      ],
+      options: ["Internal rotation", "Flexion", "Extension", "Restitution"],
       answers: [1],
-      rationale: "Bringing the chin toward the chest allows a smaller head diameter to present.",
+      rationale:
+        "Bringing the chin toward the chest allows a smaller head diameter to present.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Cardinal Movements of the Fetus During Labor",
+      topic:
+        "MATERNAL & CHILD HEALTH · Cardinal Movements of the Fetus During Labor",
       context: "",
       kind: "concept recall",
       number: null,
@@ -9972,7 +9983,8 @@ window.BOARDREADY_DATA = {
         "Comparing available regional anesthetic techniques",
       ],
       answers: [1],
-      rationale: "Repeated practice helps the client use learned relaxation responses during contractions.",
+      rationale:
+        "Repeated practice helps the client use learned relaxation responses during contractions.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Psychoprophylaxis",
       context: "",
@@ -9985,14 +9997,10 @@ window.BOARDREADY_DATA = {
       id: "Q0523",
       np: "NP2",
       q: "Which mechanism accounts for most heat loss when a newborn remains wet with amniotic fluid?",
-      options: [
-        "Conduction",
-        "Evaporation",
-        "Radiation",
-        "Convection",
-      ],
+      options: ["Conduction", "Evaporation", "Radiation", "Convection"],
       answers: [1],
-      rationale: "Moisture absorbs heat as it changes to vapor. Immediate drying limits this route of heat loss.",
+      rationale:
+        "Moisture absorbs heat as it changes to vapor. Immediate drying limits this route of heat loss.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Essential Newborn Care",
       context: "",
@@ -10012,9 +10020,11 @@ window.BOARDREADY_DATA = {
         "Lying still with closed eyes and relaxed limbs",
       ],
       answers: [1],
-      rationale: "Rooting helps the newborn locate the breast. Crying is generally a later hunger cue.",
+      rationale:
+        "Rooting helps the newborn locate the breast. Crying is generally a later hunger cue.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Other Concepts Following Labor and Birth",
+      topic:
+        "MATERNAL & CHILD HEALTH · Other Concepts Following Labor and Birth",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10032,7 +10042,8 @@ window.BOARDREADY_DATA = {
         "Extent of breast fullness",
       ],
       answers: [2],
-      rationale: "A distended bladder can elevate and displace the uterus to one side.",
+      rationale:
+        "A distended bladder can elevate and displace the uterus to one side.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Care of Mother Following Birth",
       context: "",
@@ -10052,7 +10063,8 @@ window.BOARDREADY_DATA = {
         "The fundus descends roughly 1 cm each day",
       ],
       answers: [3],
-      rationale: "The uterus progressively decreases in size and usually returns to the pelvis by about two weeks.",
+      rationale:
+        "The uterus progressively decreases in size and usually returns to the pelvis by about two weeks.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Physiological Changes in Puerperium",
       context: "",
@@ -10072,7 +10084,8 @@ window.BOARDREADY_DATA = {
         "“Has the baby regained the birth weight yet?”",
       ],
       answers: [0],
-      rationale: "An open invitation to describe difficulties helps identify the support the mother needs.",
+      rationale:
+        "An open invitation to describe difficulties helps identify the support the mother needs.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Psychological Support",
       context: "",
@@ -10092,7 +10105,8 @@ window.BOARDREADY_DATA = {
         "Bowel sounds and abdominal girth",
       ],
       answers: [0],
-      rationale: "A poorly contracted uterus can bleed heavily. Assessing tone and blood loss together helps identify this complication early.",
+      rationale:
+        "A poorly contracted uterus can bleed heavily. Assessing tone and blood loss together helps identify this complication early.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Nursing Care in Early Puerperal Period",
       context: "",
@@ -10112,7 +10126,8 @@ window.BOARDREADY_DATA = {
         "Red, then yellow-white, then pink-brown",
       ],
       answers: [0],
-      rationale: "The usual sequence is rubra, serosa and alba as blood content gradually decreases.",
+      rationale:
+        "The usual sequence is rubra, serosa and alba as blood content gradually decreases.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Care in the Puerperium",
       context: "",
@@ -10132,9 +10147,11 @@ window.BOARDREADY_DATA = {
         "Levonorgestrel intrauterine system",
       ],
       answers: [2],
-      rationale: "A copper device acts locally without releasing hormones and can be removed when pregnancy is desired.",
+      rationale:
+        "A copper device acts locally without releasing hormones and can be removed when pregnancy is desired.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Family Planning Methods: natural, temporary, permanent",
+      topic:
+        "MATERNAL & CHILD HEALTH · Family Planning Methods: natural, temporary, permanent",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10152,7 +10169,8 @@ window.BOARDREADY_DATA = {
         "Cramping during breastfeeding",
       ],
       answers: [2],
-      rationale: "Severe headache with visual symptoms can signal postpartum preeclampsia, even after a previously normal pregnancy.",
+      rationale:
+        "Severe headache with visual symptoms can signal postpartum preeclampsia, even after a previously normal pregnancy.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Other Concepts Following Births",
       context: "",
@@ -10172,9 +10190,11 @@ window.BOARDREADY_DATA = {
         "Place the client flat on her back",
       ],
       answers: [1],
-      rationale: "Lateral positioning promotes drainage and reduces aspiration risk while the emergency team provides care.",
+      rationale:
+        "Lateral positioning promotes drainage and reduces aspiration risk while the emergency team provides care.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Care of Mother with Complications of Childbearing",
+      topic:
+        "MATERNAL & CHILD HEALTH · Care of Mother with Complications of Childbearing",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10192,7 +10212,8 @@ window.BOARDREADY_DATA = {
         "Induced delivery at 41 weeks",
       ],
       answers: [2],
-      rationale: "A previous spontaneous preterm delivery is an important predictor of recurrence.",
+      rationale:
+        "A previous spontaneous preterm delivery is an important predictor of recurrence.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Risk Factors During Pregnancy",
       context: "",
@@ -10212,7 +10233,8 @@ window.BOARDREADY_DATA = {
         "Platelet count of 82,000/µL",
       ],
       answers: [3],
-      rationale: "A platelet count below 100,000/µL can indicate end-organ involvement in a hypertensive pregnancy.",
+      rationale:
+        "A platelet count below 100,000/µL can indicate end-organ involvement in a hypertensive pregnancy.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Pregnancy-Induced Hypertension",
       context: "",
@@ -10232,7 +10254,8 @@ window.BOARDREADY_DATA = {
         "Maternal pancreatic insulin production normally stops",
       ],
       answers: [0],
-      rationale: "Placental hormones reduce maternal insulin sensitivity. Glucose rises if insulin secretion cannot compensate.",
+      rationale:
+        "Placental hormones reduce maternal insulin sensitivity. Glucose rises if insulin secretion cannot compensate.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Gestational Diabetes",
       context: "",
@@ -10252,7 +10275,8 @@ window.BOARDREADY_DATA = {
         "Sensitivity to strong cooking odors",
       ],
       answers: [2],
-      rationale: "Severe vomiting that impairs intake can cause dehydration, weight loss and electrolyte disturbances.",
+      rationale:
+        "Severe vomiting that impairs intake can cause dehydration, weight loss and electrolyte disturbances.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Hyperemesis Gravidarum",
       context: "",
@@ -10272,7 +10296,8 @@ window.BOARDREADY_DATA = {
         "Placental abruption",
       ],
       answers: [1],
-      rationale: "Placental tissue over the cervical opening can bleed as the lower uterine segment changes. Location is confirmed by ultrasound.",
+      rationale:
+        "Placental tissue over the cervical opening can bleed as the lower uterine segment changes. Location is confirmed by ultrasound.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Placenta Previa",
       context: "",
@@ -10292,7 +10317,8 @@ window.BOARDREADY_DATA = {
         "Threatened miscarriage",
       ],
       answers: [3],
-      rationale: "A closed cervix with an ongoing viable pregnancy and bleeding fits threatened miscarriage.",
+      rationale:
+        "A closed cervix with an ongoing viable pregnancy and bleeding fits threatened miscarriage.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Abortion",
       context: "",
@@ -10312,7 +10338,8 @@ window.BOARDREADY_DATA = {
         "Placental abruption",
       ],
       answers: [3],
-      rationale: "Separation of the placenta can cause painful uterine irritability and concealed bleeding behind the placenta.",
+      rationale:
+        "Separation of the placenta can cause painful uterine irritability and concealed bleeding behind the placenta.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Abruptio Placenta",
       context: "",
@@ -10332,7 +10359,8 @@ window.BOARDREADY_DATA = {
         "High ferritin and high mean cell volume",
       ],
       answers: [2],
-      rationale: "Depleted iron stores reduce ferritin. Established deficiency commonly produces small red cells.",
+      rationale:
+        "Depleted iron stores reduce ferritin. Established deficiency commonly produces small red cells.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Iron Deficiency Anemia",
       context: "",
@@ -10352,9 +10380,11 @@ window.BOARDREADY_DATA = {
         "Repeated elevated pressures documented before conception",
       ],
       answers: [3],
-      rationale: "Hypertension present before pregnancy or first identified before 20 weeks generally suggests chronic disease.",
+      rationale:
+        "Hypertension present before pregnancy or first identified before 20 weeks generally suggests chronic disease.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Pre-existing and Co-existing Diseases of Pregnancy",
+      topic:
+        "MATERNAL & CHILD HEALTH · Pre-existing and Co-existing Diseases of Pregnancy",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10372,7 +10402,8 @@ window.BOARDREADY_DATA = {
         "Arrange prompt assessment of fetal well-being",
       ],
       answers: [3],
-      rationale: "A significant change from the usual pattern warrants timely fetal assessment.",
+      rationale:
+        "A significant change from the usual pattern warrants timely fetal assessment.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Management of High-Risk Conditions",
       context: "",
@@ -10392,7 +10423,8 @@ window.BOARDREADY_DATA = {
         "Calcium and vitamin D",
       ],
       answers: [1],
-      rationale: "Folate and B12 are needed for DNA synthesis. Deficiency can impair maturation of blood cells.",
+      rationale:
+        "Folate and B12 are needed for DNA synthesis. Deficiency can impair maturation of blood cells.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Megaloblastic Anemia",
       context: "",
@@ -10405,14 +10437,10 @@ window.BOARDREADY_DATA = {
       id: "Q0544",
       np: "NP2",
       q: "Which Philippine law specifically established a national system to screen newborns for heritable conditions?",
-      options: [
-        "RA 10354",
-        "RA 7600",
-        "RA 9288",
-        "RA 10028",
-      ],
+      options: ["RA 10354", "RA 7600", "RA 9288", "RA 10028"],
       answers: [2],
-      rationale: "Republic Act 9288 is the Newborn Screening Act of 2004. It supports early detection of conditions that benefit from prompt treatment.",
+      rationale:
+        "Republic Act 9288 is the Newborn Screening Act of 2004. It supports early detection of conditions that benefit from prompt treatment.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Government Programs",
       context: "",
@@ -10432,7 +10460,8 @@ window.BOARDREADY_DATA = {
         "Parenteral uterotonics and anticonvulsants",
       ],
       answers: [2],
-      rationale: "Comprehensive facilities add operative delivery and transfusion capacity to the basic emergency functions.",
+      rationale:
+        "Comprehensive facilities add operative delivery and transfusion capacity to the basic emergency functions.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · BEmONC and CEmONC",
       context: "",
@@ -10452,7 +10481,8 @@ window.BOARDREADY_DATA = {
         "First urge to push to delivery of the head",
       ],
       answers: [0],
-      rationale: "Precipitous labor is birth within three hours of the onset of regular contractions.",
+      rationale:
+        "Precipitous labor is birth within three hours of the onset of regular contractions.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Precipitate Labor",
       context: "",
@@ -10465,14 +10495,10 @@ window.BOARDREADY_DATA = {
       id: "Q0547",
       np: "NP2",
       q: "Progress stalls despite adequate contractions. The fetus remains in a persistent occiput posterior position. Which labor factor does this describe?",
-      options: [
-        "Passenger",
-        "Passage",
-        "Psyche",
-        "Powers",
-      ],
+      options: ["Passenger", "Passage", "Psyche", "Powers"],
       answers: [0],
-      rationale: "Fetal size, lie, presentation and position are passenger factors. Powers refer to contractions and pushing.",
+      rationale:
+        "Fetal size, lie, presentation and position are passenger factors. Powers refer to contractions and pushing.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Dystocia",
       context: "",
@@ -10492,7 +10518,8 @@ window.BOARDREADY_DATA = {
         "Term prelabor rupture of membranes",
       ],
       answers: [2],
-      rationale: "The event occurred both before 37 weeks and before the onset of labor.",
+      rationale:
+        "The event occurred both before 37 weeks and before the onset of labor.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Preterm PROM",
       context: "",
@@ -10512,7 +10539,8 @@ window.BOARDREADY_DATA = {
         "Fundal height below the expected measurement",
       ],
       answers: [2],
-      rationale: "Real-time ultrasound directly assesses cardiac activity. The other observations require further evaluation.",
+      rationale:
+        "Real-time ultrasound directly assesses cardiac activity. The other observations require further evaluation.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · IUFD",
       context: "",
@@ -10532,7 +10560,8 @@ window.BOARDREADY_DATA = {
         "Vasa previa with vessel rupture",
       ],
       answers: [3],
-      rationale: "Unprotected fetal vessels can tear when membranes rupture. The fetus can rapidly lose blood while maternal vital signs remain stable.",
+      rationale:
+        "Unprotected fetal vessels can tear when membranes rupture. The fetus can rapidly lose blood while maternal vital signs remain stable.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Hemorrhage During Labor",
       context: "",
@@ -10552,7 +10581,8 @@ window.BOARDREADY_DATA = {
         "Fetal anemia from red cell destruction",
       ],
       answers: [2],
-      rationale: "With cord prolapse the presenting part can compress umbilical vessels, interrupting placental gas exchange.",
+      rationale:
+        "With cord prolapse the presenting part can compress umbilical vessels, interrupting placental gas exchange.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Cord Prolapse",
       context: "",
@@ -10572,7 +10602,8 @@ window.BOARDREADY_DATA = {
         "Insufficient pulmonary surfactant",
       ],
       answers: [3],
-      rationale: "Surfactant lowers surface tension. A deficiency makes it difficult for immature alveoli to stay open during expiration.",
+      rationale:
+        "Surfactant lowers surface tension. A deficiency makes it difficult for immature alveoli to stay open during expiration.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Premature Delivery",
       context: "",
@@ -10592,7 +10623,8 @@ window.BOARDREADY_DATA = {
         "Relief of compression of the inferior vena cava",
       ],
       answers: [3],
-      rationale: "The gravid uterus can reduce venous return from the lower body in the supine position. Lateral positioning improves preload.",
+      rationale:
+        "The gravid uterus can reduce venous return from the lower body in the supine position. Lateral positioning improves preload.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Vena Cava Syndrome",
       context: "",
@@ -10612,7 +10644,8 @@ window.BOARDREADY_DATA = {
         "Supine hypotensive syndrome",
       ],
       answers: [1],
-      rationale: "Acute cardiorespiratory collapse with early coagulopathy around delivery raises suspicion for amniotic fluid embolism.",
+      rationale:
+        "Acute cardiorespiratory collapse with early coagulopathy around delivery raises suspicion for amniotic fluid embolism.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Amniotic Fluid Embolism",
       context: "",
@@ -10632,9 +10665,11 @@ window.BOARDREADY_DATA = {
         "A rise in body temperature",
       ],
       answers: [0],
-      rationale: "Loss of sympathetic vascular tone causes vasodilation and can reduce venous return and arterial pressure.",
+      rationale:
+        "Loss of sympathetic vascular tone causes vasodilation and can reduce venous return and arterial pressure.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Operative Obstetric Analgesia/Anesthesia in Labor",
+      topic:
+        "MATERNAL & CHILD HEALTH · Operative Obstetric Analgesia/Anesthesia in Labor",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10652,7 +10687,8 @@ window.BOARDREADY_DATA = {
         "Delayed uterine involution",
       ],
       answers: [2],
-      rationale: "Ongoing bleeding with a firm uterus immediately after delivery calls for assessment of birth canal trauma.",
+      rationale:
+        "Ongoing bleeding with a firm uterus immediately after delivery calls for assessment of birth canal trauma.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Postpartum Hemorrhage",
       context: "",
@@ -10665,14 +10701,10 @@ window.BOARDREADY_DATA = {
       id: "Q0557",
       np: "NP2",
       q: "Three days after birth a client has fever, uterine tenderness and foul-smelling lochia. Which infection best fits?",
-      options: [
-        "Cystitis",
-        "Endometritis",
-        "Pyelonephritis",
-        "Mastitis",
-      ],
+      options: ["Cystitis", "Endometritis", "Pyelonephritis", "Mastitis"],
       answers: [1],
-      rationale: "Fever with uterine pain and abnormal lochia suggests infection of the uterine lining.",
+      rationale:
+        "Fever with uterine pain and abnormal lochia suggests infection of the uterine lining.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Puerperal Sepsis",
       context: "",
@@ -10692,7 +10724,8 @@ window.BOARDREADY_DATA = {
         "Symmetric swelling relieved by a feed",
       ],
       answers: [1],
-      rationale: "A localized inflamed area with systemic symptoms is characteristic of mastitis. Engorgement is usually more diffuse.",
+      rationale:
+        "A localized inflamed area with systemic symptoms is characteristic of mastitis. Engorgement is usually more diffuse.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Mastitis",
       context: "",
@@ -10712,7 +10745,8 @@ window.BOARDREADY_DATA = {
         "Mild symmetric ankle edema after standing",
       ],
       answers: [1],
-      rationale: "A new one-sided painful swollen leg requires prompt evaluation for venous obstruction.",
+      rationale:
+        "A new one-sided painful swollen leg requires prompt evaluation for venous obstruction.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Thrombophlebitis",
       context: "",
@@ -10732,7 +10766,8 @@ window.BOARDREADY_DATA = {
         "Painless frequency with a normal urinalysis",
       ],
       answers: [1],
-      rationale: "Painful voiding and suprapubic discomfort localize symptoms to the bladder. Fever and flank tenderness suggest upper tract involvement.",
+      rationale:
+        "Painful voiding and suprapubic discomfort localize symptoms to the bladder. Fever and flank tenderness suggest upper tract involvement.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Cystitis",
       context: "",
@@ -10752,7 +10787,8 @@ window.BOARDREADY_DATA = {
         "Anterior rectal wall",
       ],
       answers: [0],
-      rationale: "Loss of apical support allows the uterus and cervix to descend. Bladder and rectal bulges involve other pelvic compartments.",
+      rationale:
+        "Loss of apical support allows the uterus and cervix to descend. Bladder and rectal bulges involve other pelvic compartments.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Uterine Prolapse",
       context: "",
@@ -10772,7 +10808,8 @@ window.BOARDREADY_DATA = {
         "Loss of interest and persistent low mood for three weeks",
       ],
       answers: [3],
-      rationale: "Persistent loss of pleasure and low mood deserve assessment in any new parent, especially when functioning declines.",
+      rationale:
+        "Persistent loss of pleasure and low mood deserve assessment in any new parent, especially when functioning declines.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Paternal Postpartal Depression",
       context: "",
@@ -10792,7 +10829,8 @@ window.BOARDREADY_DATA = {
         "“Would a photograph be easier for you than a visit?”",
       ],
       answers: [2],
-      rationale: "Bereaved parents benefit from a choice about contact and memory making without pressure to grieve in a particular way.",
+      rationale:
+        "Bereaved parents benefit from a choice about contact and memory making without pressure to grieve in a particular way.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Reproductive Loss and Grieving",
       context: "",
@@ -10812,7 +10850,8 @@ window.BOARDREADY_DATA = {
         "A sharp rise in luteinizing hormone",
       ],
       answers: [3],
-      rationale: "The midcycle LH surge triggers release of the oocyte. Progesterone rises mainly afterward.",
+      rationale:
+        "The midcycle LH surge triggers release of the oocyte. Progesterone rises mainly afterward.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Menstrual Cycle",
       context: "",
@@ -10832,7 +10871,8 @@ window.BOARDREADY_DATA = {
         "Isthmus of the uterine tube",
       ],
       answers: [1],
-      rationale: "Fertilization usually occurs in the wider ampullary segment. The developing embryo then travels toward the uterus.",
+      rationale:
+        "Fertilization usually occurs in the wider ampullary segment. The developing embryo then travels toward the uterus.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Fertilization",
       context: "",
@@ -10852,7 +10892,8 @@ window.BOARDREADY_DATA = {
         "Semen analysis",
       ],
       answers: [3],
-      rationale: "Semen analysis assesses sperm concentration, movement and morphology as part of a couple’s evaluation.",
+      rationale:
+        "Semen analysis assesses sperm concentration, movement and morphology as part of a couple’s evaluation.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Fertility Assessment",
       context: "",
@@ -10872,7 +10913,8 @@ window.BOARDREADY_DATA = {
         "Low transverse",
       ],
       answers: [3],
-      rationale: "A low transverse incision involves the less contractile lower uterine segment. The skin scar does not establish the uterine incision type.",
+      rationale:
+        "A low transverse incision involves the less contractile lower uterine segment. The skin scar does not establish the uterine incision type.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Alternative to Childbirth",
       context: "",
@@ -10892,9 +10934,11 @@ window.BOARDREADY_DATA = {
         "24 consecutive months",
       ],
       answers: [0],
-      rationale: "Natural menopause is identified after twelve months without menstruation when another cause has been excluded.",
+      rationale:
+        "Natural menopause is identified after twelve months without menstruation when another cause has been excluded.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Other Concepts Related to Reproductive Health",
+      topic:
+        "MATERNAL & CHILD HEALTH · Other Concepts Related to Reproductive Health",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10912,9 +10956,11 @@ window.BOARDREADY_DATA = {
         "Sigmund Freud",
       ],
       answers: [0],
-      rationale: "Kohlberg described stages of moral reasoning and studied how people justify moral decisions.",
+      rationale:
+        "Kohlberg described stages of moral reasoning and studied how people justify moral decisions.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Theories of Growth and Development: Freud, Piaget, Erikson, Kohlberg",
+      topic:
+        "MATERNAL & CHILD HEALTH · Theories of Growth and Development: Freud, Piaget, Erikson, Kohlberg",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10932,9 +10978,11 @@ window.BOARDREADY_DATA = {
         "Offer a choice between two suitable cups",
       ],
       answers: [3],
-      rationale: "Small, safe choices give a toddler appropriate control while the adult maintains limits.",
+      rationale:
+        "Small, safe choices give a toddler appropriate control while the adult maintains limits.",
       source: "Uploaded HTML notes",
-      topic: "MATERNAL & CHILD HEALTH · Care of Neonate, Infant, Toddler, Preschool, School-age Child, Adolescent",
+      topic:
+        "MATERNAL & CHILD HEALTH · Care of Neonate, Infant, Toddler, Preschool, School-age Child, Adolescent",
       context: "",
       kind: "concept recall",
       number: null,
@@ -10952,7 +11000,8 @@ window.BOARDREADY_DATA = {
         "Firm ear cartilage with brisk recoil",
       ],
       answers: [2],
-      rationale: "Pinna cartilage becomes firmer as gestation advances. An immature ear may stay folded briefly.",
+      rationale:
+        "Pinna cartilage becomes firmer as gestation advances. An immature ear may stay folded briefly.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Neonatal Conditions: prematurity",
       context: "",
@@ -10972,7 +11021,8 @@ window.BOARDREADY_DATA = {
         "Marked head lag with abundant lanugo",
       ],
       answers: [0],
-      rationale: "Prolonged gestation may leave little vernix, dry desquamating skin and long nails.",
+      rationale:
+        "Prolonged gestation may leave little vernix, dry desquamating skin and long nails.",
       source: "Uploaded HTML notes",
       topic: "MATERNAL & CHILD HEALTH · Neonatal Conditions: postmaturity",
       context: "",
@@ -10992,7 +11042,8 @@ window.BOARDREADY_DATA = {
         "A distant deposit of the same tumor cells",
       ],
       answers: [3],
-      rationale: "Metastasis demonstrates the ability to spread and grow at a distant site. Benign tumors can also enlarge or compress structures.",
+      rationale:
+        "Metastasis demonstrates the ability to spread and grow at a distant site. Benign tumors can also enlarge or compress structures.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Basic Concepts in Cancer",
       context: "",
@@ -11012,7 +11063,8 @@ window.BOARDREADY_DATA = {
         "A painless ulcer that persists for four weeks",
       ],
       answers: [3],
-      rationale: "A persistent nonhealing oral lesion needs assessment even when painless.",
+      rationale:
+        "A persistent nonhealing oral lesion needs assessment even when painless.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Warning Signs of Cancer",
       context: "",
@@ -11032,7 +11084,8 @@ window.BOARDREADY_DATA = {
         "Immune checkpoint therapy",
       ],
       answers: [2],
-      rationale: "External-beam radiation delivers energy to a planned anatomic target and primarily affects tissues within that field.",
+      rationale:
+        "External-beam radiation delivers energy to a planned anatomic target and primarily affects tissues within that field.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Treatment Modalities",
       context: "",
@@ -11052,7 +11105,8 @@ window.BOARDREADY_DATA = {
         "They suppress secretion of digestive enzymes",
       ],
       answers: [1],
-      rationale: "Bone marrow precursors and oral mucosal cells turn over quickly, making both vulnerable to cytotoxic injury.",
+      rationale:
+        "Bone marrow precursors and oral mucosal cells turn over quickly, making both vulnerable to cytotoxic injury.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Antineoplastics",
       context: "",
@@ -11072,9 +11126,11 @@ window.BOARDREADY_DATA = {
         "Hematocrit of 29%",
       ],
       answers: [2],
-      rationale: "An absolute neutrophil count below 500/µL indicates severe neutropenia and a high risk of infection.",
+      rationale:
+        "An absolute neutrophil count below 500/µL indicates severe neutropenia and a high risk of infection.",
       source: "Uploaded HTML notes",
-      topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Chemotherapy Side Effects & Nursing Care",
+      topic:
+        "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Chemotherapy Side Effects & Nursing Care",
       context: "",
       kind: "concept recall",
       number: null,
@@ -11092,7 +11148,8 @@ window.BOARDREADY_DATA = {
         "Temporary sealed-source brachytherapy",
       ],
       answers: [3],
-      rationale: "An internal source emits radiation while present. External-beam treatment does not leave a source in the body.",
+      rationale:
+        "An internal source emits radiation while present. External-beam treatment does not leave a source in the body.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Radiation Therapy Precautions",
       context: "",
@@ -11112,7 +11169,8 @@ window.BOARDREADY_DATA = {
         "High potassium, low phosphate and high calcium",
       ],
       answers: [2],
-      rationale: "Lysed cells release potassium and phosphate. Excess phosphate binds calcium, lowering its circulating level.",
+      rationale:
+        "Lysed cells release potassium and phosphate. Excess phosphate binds calcium, lowering its circulating level.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Tumor Lysis Syndrome",
       context: "",
@@ -11132,7 +11190,8 @@ window.BOARDREADY_DATA = {
         "Femoral vein",
       ],
       answers: [0],
-      rationale: "Venous return from the head, neck and upper extremities passes through the superior vena cava.",
+      rationale:
+        "Venous return from the head, neck and upper extremities passes through the superior vena cava.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Superior Vena Cava Syndrome",
       context: "",
@@ -11152,9 +11211,11 @@ window.BOARDREADY_DATA = {
         "Falling platelets, prolonged PT and elevated D-dimer",
       ],
       answers: [3],
-      rationale: "Systemic clot formation consumes platelets and clotting factors. Fibrin breakdown increases D-dimer.",
+      rationale:
+        "Systemic clot formation consumes platelets and clotting factors. Fibrin breakdown increases D-dimer.",
       source: "Uploaded HTML notes",
-      topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Sepsis & Disseminated Intravascular Coagulation",
+      topic:
+        "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Sepsis & Disseminated Intravascular Coagulation",
       context: "",
       kind: "concept recall",
       number: null,
@@ -11172,7 +11233,8 @@ window.BOARDREADY_DATA = {
         "Shoulder stiffness after activity",
       ],
       answers: [2],
-      rationale: "Progressive motor changes and bladder dysfunction suggest neurologic compromise and require emergency evaluation.",
+      rationale:
+        "Progressive motor changes and bladder dysfunction suggest neurologic compromise and require emergency evaluation.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Spinal Cord Compression",
       context: "",
@@ -11192,7 +11254,8 @@ window.BOARDREADY_DATA = {
         "High preload and low systemic vascular resistance",
       ],
       answers: [2],
-      rationale: "Volume loss reduces venous return. Compensatory vasoconstriction increases systemic resistance.",
+      rationale:
+        "Volume loss reduces venous return. Compensatory vasoconstriction increases systemic resistance.",
       source: "Uploaded HTML notes",
       topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Shock: Types and Management",
       context: "",
@@ -11212,9 +11275,11 @@ window.BOARDREADY_DATA = {
         "Worsening oxygenation and increased work of breathing",
       ],
       answers: [2],
-      rationale: "Renal impairment together with respiratory deterioration indicates involvement of two organ systems.",
+      rationale:
+        "Renal impairment together with respiratory deterioration indicates involvement of two organ systems.",
       source: "Uploaded HTML notes",
-      topic: "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Multiple Organ Dysfunction Syndrome",
+      topic:
+        "ONCOLOGY & ACUTE BIOLOGIC CRISIS · Multiple Organ Dysfunction Syndrome",
       context: "",
       kind: "concept recall",
       number: null,
@@ -11232,7 +11297,8 @@ window.BOARDREADY_DATA = {
         "Left circumflex artery",
       ],
       answers: [1],
-      rationale: "The left anterior descending branch runs along the anterior interventricular groove and supplies the anterior wall and septum.",
+      rationale:
+        "The left anterior descending branch runs along the anterior interventricular groove and supplies the anterior wall and septum.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Coronary Arteries",
       context: "",
@@ -11252,7 +11318,8 @@ window.BOARDREADY_DATA = {
         "Closure of the aortic and pulmonary valves",
       ],
       answers: [2],
-      rationale: "Rising ventricular pressure closes both atrioventricular valves, producing S1.",
+      rationale:
+        "Rising ventricular pressure closes both atrioventricular valves, producing S1.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Heart Sounds",
       context: "",
@@ -11272,7 +11339,8 @@ window.BOARDREADY_DATA = {
         "Transient symptoms at a predictable workload",
       ],
       answers: [2],
-      rationale: "A dynamic troponin elevation with evidence of ischemia supports acute infarction. Stable angina does not cause acute myocardial injury.",
+      rationale:
+        "A dynamic troponin elevation with evidence of ischemia supports acute infarction. Stable angina does not cause acute myocardial injury.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · MI vs Angina",
       context: "",
@@ -11292,7 +11360,8 @@ window.BOARDREADY_DATA = {
         "Reduced resistance to left ventricular ejection",
       ],
       answers: [2],
-      rationale: "Rising pressure around the heart limits diastolic filling and reduces stroke volume in tamponade.",
+      rationale:
+        "Rising pressure around the heart limits diastolic filling and reduces stroke volume in tamponade.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Pericardial Fluid",
       context: "",
@@ -11312,7 +11381,8 @@ window.BOARDREADY_DATA = {
         "A shallow draining ulcer near the medial ankle",
       ],
       answers: [2],
-      rationale: "Reduced arterial inflow produces cool skin and diminished pulses. Venous disease more often causes edema and skin staining.",
+      rationale:
+        "Reduced arterial inflow produces cool skin and diminished pulses. Venous disease more often causes edema and skin staining.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Peripheral Vascular Diseases",
       context: "",
@@ -11332,7 +11402,8 @@ window.BOARDREADY_DATA = {
         "Normal blood pressure",
       ],
       answers: [1],
-      rationale: "Under this classification, systolic pressure of 130–139 or diastolic pressure of 80–89 falls in stage 1.",
+      rationale:
+        "Under this classification, systolic pressure of 130–139 or diastolic pressure of 80–89 falls in stage 1.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · WHO Blood Pressure Categories",
       context: "",
@@ -11352,7 +11423,8 @@ window.BOARDREADY_DATA = {
         "Both pressures may read too high",
       ],
       answers: [3],
-      rationale: "An undersized cuff can require extra pressure to compress the artery and overestimate blood pressure.",
+      rationale:
+        "An undersized cuff can require extra pressure to compress the artery and overestimate blood pressure.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Hypertension",
       context: "",
@@ -11372,7 +11444,8 @@ window.BOARDREADY_DATA = {
         "Breathlessness when lying flat",
       ],
       answers: [3],
-      rationale: "Lying flat increases central blood volume and can aggravate elevated pulmonary venous pressure, producing orthopnea.",
+      rationale:
+        "Lying flat increases central blood volume and can aggravate elevated pulmonary venous pressure, producing orthopnea.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Heart Failure",
       context: "",
@@ -11392,7 +11465,8 @@ window.BOARDREADY_DATA = {
         "Atrial flutter with fixed 2-to-1 conduction",
       ],
       answers: [0],
-      rationale: "Disorganized atrial activity produces no distinct P waves and variable conduction to the ventricles.",
+      rationale:
+        "Disorganized atrial activity produces no distinct P waves and variable conduction to the ventricles.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Cardiac Arrhythmias",
       context: "",
@@ -11412,7 +11486,8 @@ window.BOARDREADY_DATA = {
         "Serum myoglobin",
       ],
       answers: [2],
-      rationale: "High-sensitivity cardiac troponin is the preferred marker of myocardial injury. Serial results are interpreted alongside symptoms and ECG findings.",
+      rationale:
+        "High-sensitivity cardiac troponin is the preferred marker of myocardial injury. Serial results are interpreted alongside symptoms and ECG findings.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Cardiac Enzymes & Diagnostics",
       context: "",
@@ -11432,7 +11507,8 @@ window.BOARDREADY_DATA = {
         "Aortic regurgitation",
       ],
       answers: [0],
-      rationale: "Turbulent systolic flow through a narrowed aortic valve typically radiates to the carotid arteries.",
+      rationale:
+        "Turbulent systolic flow through a narrowed aortic valve typically radiates to the carotid arteries.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Valvular Heart Disease",
       context: "",
@@ -11452,7 +11528,8 @@ window.BOARDREADY_DATA = {
         "Isolated leaflet prolapse with preserved ventricular contraction",
       ],
       answers: [1],
-      rationale: "The dilated form primarily impairs systolic contraction and enlarges the affected ventricle.",
+      rationale:
+        "The dilated form primarily impairs systolic contraction and enlarges the affected ventricle.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Cardiomyopathy",
       context: "",
@@ -11472,7 +11549,8 @@ window.BOARDREADY_DATA = {
         "Acute pericarditis",
       ],
       answers: [3],
-      rationale: "Inflammation of the pericardial layers can cause position-dependent pain and an audible rub.",
+      rationale:
+        "Inflammation of the pericardial layers can cause position-dependent pain and an audible rub.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Endocarditis, Myocarditis & Pericarditis",
       context: "",
@@ -11492,7 +11570,8 @@ window.BOARDREADY_DATA = {
         "Narrowing of the lumen from an intimal plaque",
       ],
       answers: [0],
-      rationale: "A true aneurysm includes the vessel wall layers. A contained leak forms a pseudoaneurysm.",
+      rationale:
+        "A true aneurysm includes the vessel wall layers. A contained leak forms a pseudoaneurysm.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Aneurysm",
       context: "",
@@ -11512,7 +11591,8 @@ window.BOARDREADY_DATA = {
         "Expand the narrowed segment with a balloon",
       ],
       answers: [0],
-      rationale: "A graft delivers blood to myocardium downstream from an obstruction.",
+      rationale:
+        "A graft delivers blood to myocardium downstream from an obstruction.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Cardiac Surgery & CABG",
       context: "",
@@ -11532,7 +11612,8 @@ window.BOARDREADY_DATA = {
         "Failure to capture",
       ],
       answers: [3],
-      rationale: "A stimulus is visible, but ventricular depolarization does not follow it.",
+      rationale:
+        "A stimulus is visible, but ventricular depolarization does not follow it.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Pacemakers & Defibrillation",
       context: "",
@@ -11552,7 +11633,8 @@ window.BOARDREADY_DATA = {
         "ACE inhibitors",
       ],
       answers: [3],
-      rationale: "Inhibition of angiotensin-converting enzyme reduces the breakdown of bradykinin.",
+      rationale:
+        "Inhibition of angiotensin-converting enzyme reduces the breakdown of bradykinin.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Cardiovascular Drugs",
       context: "",
@@ -11572,7 +11654,8 @@ window.BOARDREADY_DATA = {
         "Left atrial pressure",
       ],
       answers: [2],
-      rationale: "A central venous catheter near the right atrium reflects the pressure in that chamber.",
+      rationale:
+        "A central venous catheter near the right atrium reflects the pressure in that chamber.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Hemodynamic Monitoring",
       context: "",
@@ -11592,7 +11675,8 @@ window.BOARDREADY_DATA = {
         "Aortic dissection",
       ],
       answers: [3],
-      rationale: "A tear within the aorta can compromise flow to branch arteries and produce unequal pulses or pressures.",
+      rationale:
+        "A tear within the aorta can compromise flow to branch arteries and produce unequal pulses or pressures.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Aortic Dissection",
       context: "",
@@ -11612,7 +11696,8 @@ window.BOARDREADY_DATA = {
         "VLDL triglycerides",
       ],
       answers: [2],
-      rationale: "Retention of LDL particles in the arterial wall promotes inflammation and atherosclerotic plaque formation.",
+      rationale:
+        "Retention of LDL particles in the arterial wall promotes inflammation and atherosclerotic plaque formation.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Dyslipidemia & Atherosclerosis",
       context: "",
@@ -11632,7 +11717,8 @@ window.BOARDREADY_DATA = {
         "Episodic finger pallor and cyanosis with cold exposure",
       ],
       answers: [3],
-      rationale: "Transient digital vasospasm can cause pallor, cyanosis and redness as circulation returns.",
+      rationale:
+        "Transient digital vasospasm can cause pallor, cyanosis and redness as circulation returns.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Raynaud's Phenomenon & Buerger's Disease",
       context: "",
@@ -11652,7 +11738,8 @@ window.BOARDREADY_DATA = {
         "It increases renal sodium retention",
       ],
       answers: [1],
-      rationale: "Elevation reduces venous pooling and outward filtration of fluid into the tissues.",
+      rationale:
+        "Elevation reduces venous pooling and outward filtration of fluid into the tissues.",
       source: "Uploaded HTML notes",
       topic: "CARDIOVASCULAR · Varicose Veins & Chronic Venous Insufficiency",
       context: "",
@@ -11672,7 +11759,8 @@ window.BOARDREADY_DATA = {
         "Reclined with the head tilted back",
       ],
       answers: [0],
-      rationale: "Leaning forward allows drainage through the nostrils while continuous pressure is applied to the soft part of the nose.",
+      rationale:
+        "Leaning forward allows drainage through the nostrils while continuous pressure is applied to the soft part of the nose.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Epistaxis",
       context: "",
@@ -11685,14 +11773,10 @@ window.BOARDREADY_DATA = {
       id: "Q0608",
       np: "NP3",
       q: "A client with sinus congestion reports pressure in the cheek and pain in the upper molars. Which sinus is most likely involved?",
-      options: [
-        "Maxillary",
-        "Ethmoid",
-        "Frontal",
-        "Sphenoid",
-      ],
+      options: ["Maxillary", "Ethmoid", "Frontal", "Sphenoid"],
       answers: [0],
-      rationale: "The floor of the maxillary sinus lies close to the roots of the upper teeth.",
+      rationale:
+        "The floor of the maxillary sinus lies close to the roots of the upper teeth.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Sinusitis",
       context: "",
@@ -11712,7 +11796,8 @@ window.BOARDREADY_DATA = {
         "Mild throat discomfort on waking",
       ],
       answers: [0],
-      rationale: "Blood can trickle down the throat and be swallowed before external bleeding is visible.",
+      rationale:
+        "Blood can trickle down the throat and be swallowed before external bleeding is visible.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Tonsillitis & Adenoiditis",
       context: "",
@@ -11732,7 +11817,8 @@ window.BOARDREADY_DATA = {
         "A clear rise in FEV1 after a bronchodilator",
       ],
       answers: [3],
-      rationale: "Variable expiratory airflow limitation, including bronchodilator responsiveness, supports the diagnosis.",
+      rationale:
+        "Variable expiratory airflow limitation, including bronchodilator responsiveness, supports the diagnosis.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Bronchial Asthma",
       context: "",
@@ -11752,7 +11838,8 @@ window.BOARDREADY_DATA = {
         "It delays small airway collapse during expiration",
       ],
       answers: [3],
-      rationale: "Gentle expiratory back pressure helps keep small airways open so more air can escape.",
+      rationale:
+        "Gentle expiratory back pressure helps keep small airways open so more air can escape.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · COPD",
       context: "",
@@ -11772,7 +11859,8 @@ window.BOARDREADY_DATA = {
         "Increased permeability of the alveolar-capillary barrier",
       ],
       answers: [3],
-      rationale: "Inflammatory lung injury lets protein-rich fluid enter alveoli, impairing gas exchange.",
+      rationale:
+        "Inflammatory lung injury lets protein-rich fluid enter alveoli, impairing gas exchange.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · ARDS",
       context: "",
@@ -11792,7 +11880,8 @@ window.BOARDREADY_DATA = {
         "Diminished tactile fremitus",
       ],
       answers: [2],
-      rationale: "Air produces a hyperresonant percussion note. Pleural blood tends to produce dullness, while either condition can reduce movement and fremitus.",
+      rationale:
+        "Air produces a hyperresonant percussion note. Pleural blood tends to produce dullness, while either condition can reduce movement and fremitus.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Pneumothorax & Hemothorax",
       context: "",
@@ -11812,7 +11901,8 @@ window.BOARDREADY_DATA = {
         "Resonant percussion and loud expiratory wheezing",
       ],
       answers: [2],
-      rationale: "Pleural fluid dampens percussion and reduces transmission of breath sounds to the chest wall.",
+      rationale:
+        "Pleural fluid dampens percussion and reduces transmission of breath sounds to the chest wall.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Pleural Effusion",
       context: "",
@@ -11832,7 +11922,8 @@ window.BOARDREADY_DATA = {
         "Diffuse reduction of vocal transmission",
       ],
       answers: [0],
-      rationale: "Consolidated lung transmits vocal vibrations more readily than normally aerated lung.",
+      rationale:
+        "Consolidated lung transmits vocal vibrations more readily than normally aerated lung.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Pneumonia",
       context: "",
@@ -11852,7 +11943,8 @@ window.BOARDREADY_DATA = {
         "A protective gown over ordinary clothing",
       ],
       answers: [1],
-      rationale: "A surgical mask helps contain respiratory secretions during necessary transport. Staff follow airborne precautions and use appropriate respiratory protection.",
+      rationale:
+        "A surgical mask helps contain respiratory secretions during necessary transport. Staff follow airborne precautions and use appropriate respiratory protection.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Pulmonary Tuberculosis",
       context: "",
@@ -11872,7 +11964,8 @@ window.BOARDREADY_DATA = {
         "Chronic bronchitis",
       ],
       answers: [1],
-      rationale: "Venous stasis increases thromboembolic risk. Abrupt respiratory symptoms with pleuritic pain warrant emergency assessment.",
+      rationale:
+        "Venous stasis increases thromboembolic risk. Abrupt respiratory symptoms with pleuritic pain warrant emergency assessment.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Pulmonary Embolism",
       context: "",
@@ -11892,7 +11985,8 @@ window.BOARDREADY_DATA = {
         "Phrenic nerve",
       ],
       answers: [1],
-      rationale: "An apical tumor can invade the lower brachial plexus, causing shoulder pain and weakness in the hand.",
+      rationale:
+        "An apical tumor can invade the lower brachial plexus, causing shoulder pain and weakness in the hand.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Lung Cancer",
       context: "",
@@ -11912,7 +12006,8 @@ window.BOARDREADY_DATA = {
         "pH 7.28 and PaCO₂ 29 mmHg",
       ],
       answers: [1],
-      rationale: "Inadequate ventilation raises carbon dioxide and lowers pH, producing respiratory acidosis.",
+      rationale:
+        "Inadequate ventilation raises carbon dioxide and lowers pH, producing respiratory acidosis.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Respiratory Failure",
       context: "",
@@ -11932,7 +12027,8 @@ window.BOARDREADY_DATA = {
         "Venturi mask",
       ],
       answers: [3],
-      rationale: "The air-entrainment system mixes oxygen with room air in a defined ratio.",
+      rationale:
+        "The air-entrainment system mixes oxygen with room air in a defined ratio.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Oxygen Therapy & Airway Management",
       context: "",
@@ -11952,7 +12048,8 @@ window.BOARDREADY_DATA = {
         "Gentle bubbling in the suction-control chamber",
       ],
       answers: [2],
-      rationale: "Persistent bubbling in the water seal suggests air entering from the patient or the drainage circuit. The chamber location matters.",
+      rationale:
+        "Persistent bubbling in the water seal suggests air entering from the patient or the drainage circuit. The chamber location matters.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Chest Tube Drainage",
       context: "",
@@ -11972,7 +12069,8 @@ window.BOARDREADY_DATA = {
         "Reduce airway pressure to zero after each breath",
       ],
       answers: [2],
-      rationale: "Maintaining pressure at the end of expiration limits alveolar collapse and can improve oxygenation.",
+      rationale:
+        "Maintaining pressure at the end of expiration limits alveolar collapse and can improve oxygenation.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Mechanical Ventilation",
       context: "",
@@ -11992,7 +12090,8 @@ window.BOARDREADY_DATA = {
         "Air within the pleural space",
       ],
       answers: [1],
-      rationale: "Chronically dilated damaged airways clear mucus poorly, leading to retained secretions and recurrent infection.",
+      rationale:
+        "Chronically dilated damaged airways clear mucus poorly, leading to retained secretions and recurrent infection.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Atelectasis & Bronchiectasis",
       context: "",
@@ -12012,7 +12111,8 @@ window.BOARDREADY_DATA = {
         "Tonsillar exudate without cough",
       ],
       answers: [1],
-      rationale: "Cough, voice changes and nasal discharge are typical viral features. The other patterns increase suspicion for streptococcal infection.",
+      rationale:
+        "Cough, voice changes and nasal discharge are typical viral features. The other patterns increase suspicion for streptococcal infection.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Upper Respiratory Infections & Pharyngitis",
       context: "",
@@ -12032,7 +12132,8 @@ window.BOARDREADY_DATA = {
         "Oxygen saturation falls during sleep",
       ],
       answers: [0],
-      rationale: "An obstructed upper airway prevents airflow despite ongoing effort. Central events lack respiratory effort.",
+      rationale:
+        "An obstructed upper airway prevents airflow despite ongoing effort. Central events lack respiratory effort.",
       source: "Uploaded HTML notes",
       topic: "RESPIRATORY · Obstructive Sleep Apnea",
       context: "",
@@ -12045,14 +12146,10 @@ window.BOARDREADY_DATA = {
       id: "Q0626",
       np: "NP3",
       q: "Which electrolyte imbalance is most consistent with muscle weakness, flattened T waves and prominent U waves?",
-      options: [
-        "Hypokalemia",
-        "Hyperkalemia",
-        "Hypercalcemia",
-        "Hypocalcemia",
-      ],
+      options: ["Hypokalemia", "Hyperkalemia", "Hypercalcemia", "Hypocalcemia"],
       answers: [0],
-      rationale: "Low serum potassium alters ventricular repolarization and may produce prominent U waves.",
+      rationale:
+        "Low serum potassium alters ventricular repolarization and may produce prominent U waves.",
       source: "Uploaded HTML notes",
       topic: "FLUIDS, ELECTROLYTES & ACID-BASE · Fluids & Electrolytes",
       context: "",
@@ -12072,7 +12169,8 @@ window.BOARDREADY_DATA = {
         "Respiratory alkalosis",
       ],
       answers: [0],
-      rationale: "Intestinal bicarbonate loss lowers serum bicarbonate and pH. A fall in carbon dioxide reflects respiratory compensation.",
+      rationale:
+        "Intestinal bicarbonate loss lowers serum bicarbonate and pH. A fall in carbon dioxide reflects respiratory compensation.",
       source: "Uploaded HTML notes",
       topic: "FLUIDS, ELECTROLYTES & ACID-BASE · Acid-Base Imbalances",
       context: "",
@@ -12085,14 +12183,10 @@ window.BOARDREADY_DATA = {
       id: "Q0628",
       np: "NP3",
       q: "A peripheral IV infusing normal saline slows. The surrounding tissue is cool, pale and swollen. Which complication is most likely?",
-      options: [
-        "Venous spasm",
-        "Infiltration",
-        "Local infection",
-        "Phlebitis",
-      ],
+      options: ["Venous spasm", "Infiltration", "Local infection", "Phlebitis"],
       answers: [1],
-      rationale: "Nonvesicant fluid leaking into tissue causes cool edema. Phlebitis tends to produce warmth and tenderness along the vein.",
+      rationale:
+        "Nonvesicant fluid leaking into tissue causes cool edema. Phlebitis tends to produce warmth and tenderness along the vein.",
       source: "Uploaded HTML notes",
       topic: "FLUIDS, ELECTROLYTES & ACID-BASE · IV Therapy",
       context: "",
@@ -12112,7 +12206,8 @@ window.BOARDREADY_DATA = {
         "Marked hypocellularity with fatty replacement",
       ],
       answers: [3],
-      rationale: "Failure of marrow production reduces all three blood cell lines and leaves a sparsely cellular marrow.",
+      rationale:
+        "Failure of marrow production reduces all three blood cell lines and leaves a sparsely cellular marrow.",
       source: "Uploaded HTML notes",
       topic: "HEMATOLOGIC · Aplastic Anemia",
       context: "",
@@ -12132,7 +12227,8 @@ window.BOARDREADY_DATA = {
         "Mild fatigue relieved by sleep",
       ],
       answers: [2],
-      rationale: "Fever with profound neutropenia can be the first sign of a serious infection and needs urgent assessment.",
+      rationale:
+        "Fever with profound neutropenia can be the first sign of a serious infection and needs urgent assessment.",
       source: "Uploaded HTML notes",
       topic: "HEMATOLOGIC · Infection Precautions",
       context: "",
@@ -12152,7 +12248,8 @@ window.BOARDREADY_DATA = {
         "Thyroid-stimulating hormone",
       ],
       answers: [0],
-      rationale: "ACTH stimulates cortisol production in the adrenal cortex through the hypothalamic-pituitary-adrenal axis.",
+      rationale:
+        "ACTH stimulates cortisol production in the adrenal cortex through the hypothalamic-pituitary-adrenal axis.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Pituitary Gland Hormones",
       context: "",
@@ -12165,14 +12262,10 @@ window.BOARDREADY_DATA = {
       id: "Q0632",
       np: "NP4",
       q: "After pituitary surgery a client produces large volumes of dilute urine and develops rising serum sodium. Which hormone is most likely deficient?",
-      options: [
-        "Vasopressin",
-        "Aldosterone",
-        "Prolactin",
-        "Cortisol",
-      ],
+      options: ["Vasopressin", "Aldosterone", "Prolactin", "Cortisol"],
       answers: [0],
-      rationale: "Loss of antidiuretic hormone reduces renal water reabsorption, causing water loss and central diabetes insipidus.",
+      rationale:
+        "Loss of antidiuretic hormone reduces renal water reabsorption, causing water loss and central diabetes insipidus.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Diabetes Insipidus",
       context: "",
@@ -12192,7 +12285,8 @@ window.BOARDREADY_DATA = {
         "High serum osmolality with very dilute urine",
       ],
       answers: [2],
-      rationale: "Persistent antidiuretic activity retains water and dilutes plasma while the kidneys continue to concentrate urine.",
+      rationale:
+        "Persistent antidiuretic activity retains water and dilutes plasma while the kidneys continue to concentrate urine.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · SIADH",
       context: "",
@@ -12212,7 +12306,8 @@ window.BOARDREADY_DATA = {
         "Low aldosterone and low renin",
       ],
       answers: [2],
-      rationale: "In primary aldosteronism, the adrenal glands produce excess aldosterone independently of renin. Sodium retention suppresses renin, and increased urinary potassium loss can cause hypokalemia.",
+      rationale:
+        "In primary aldosteronism, the adrenal glands produce excess aldosterone independently of renin. Sodium retention suppresses renin, and increased urinary potassium loss can cause hypokalemia.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Conn's Disease",
       context: "",
@@ -12232,7 +12327,8 @@ window.BOARDREADY_DATA = {
         "A cortisol-secreting adrenal adenoma",
       ],
       answers: [1],
-      rationale: "Cushing disease refers specifically to pituitary ACTH excess. Other causes of glucocorticoid excess fall under the broader term Cushing syndrome.",
+      rationale:
+        "Cushing disease refers specifically to pituitary ACTH excess. Other causes of glucocorticoid excess fall under the broader term Cushing syndrome.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Cushing's Disease",
       context: "",
@@ -12252,7 +12348,8 @@ window.BOARDREADY_DATA = {
         "High sodium and high potassium",
       ],
       answers: [1],
-      rationale: "Loss of mineralocorticoid activity in primary adrenal insufficiency promotes sodium loss and potassium retention.",
+      rationale:
+        "Loss of mineralocorticoid activity in primary adrenal insufficiency promotes sodium loss and potassium retention.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Addison's Disease",
       context: "",
@@ -12272,7 +12369,8 @@ window.BOARDREADY_DATA = {
         "Parathyroid hormone",
       ],
       answers: [0],
-      rationale: "A pheochromocytoma can release bursts of catecholamines that cause episodic adrenergic symptoms.",
+      rationale:
+        "A pheochromocytoma can release bursts of catecholamines that cause episodic adrenergic symptoms.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Pheochromocytoma",
       context: "",
@@ -12292,7 +12390,8 @@ window.BOARDREADY_DATA = {
         "Serum fructosamine",
       ],
       answers: [1],
-      rationale: "Glycated hemoglobin reflects glucose exposure over the life of circulating red cells. Fructosamine reflects a shorter interval.",
+      rationale:
+        "Glycated hemoglobin reflects glucose exposure over the life of circulating red cells. Fructosamine reflects a shorter interval.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Diabetes Mellitus",
       context: "",
@@ -12312,7 +12411,8 @@ window.BOARDREADY_DATA = {
         "High serum osmolality with minimal acidosis",
       ],
       answers: [2],
-      rationale: "Substantial ketone accumulation and metabolic acidosis distinguish DKA, although mixed presentations can occur.",
+      rationale:
+        "Substantial ketone accumulation and metabolic acidosis distinguish DKA, although mixed presentations can occur.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Diabetic Ketoacidosis & HHNS",
       context: "",
@@ -12332,7 +12432,8 @@ window.BOARDREADY_DATA = {
         "Polyuria and thirst",
       ],
       answers: [1],
-      rationale: "Counterregulatory catecholamine release can cause shaking and a racing heartbeat as glucose falls.",
+      rationale:
+        "Counterregulatory catecholamine release can cause shaking and a racing heartbeat as glucose falls.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Hypoglycemia",
       context: "",
@@ -12352,7 +12453,8 @@ window.BOARDREADY_DATA = {
         "Reduced calcium and reduced phosphate",
       ],
       answers: [2],
-      rationale: "Excess parathyroid hormone raises serum calcium and promotes renal phosphate loss.",
+      rationale:
+        "Excess parathyroid hormone raises serum calcium and promotes renal phosphate loss.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Hyperparathyroidism",
       context: "",
@@ -12372,7 +12474,8 @@ window.BOARDREADY_DATA = {
         "Low serum phosphate",
       ],
       answers: [0],
-      rationale: "Reduced parathyroid function can cause hypocalcemia and increased neuromuscular excitability.",
+      rationale:
+        "Reduced parathyroid function can cause hypocalcemia and increased neuromuscular excitability.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Hypoparathyroidism",
       context: "",
@@ -12392,7 +12495,8 @@ window.BOARDREADY_DATA = {
         "High TSH and high free T4",
       ],
       answers: [1],
-      rationale: "Excess thyroid hormone suppresses pituitary TSH secretion through negative feedback.",
+      rationale:
+        "Excess thyroid hormone suppresses pituitary TSH secretion through negative feedback.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Hyperthyroidism",
       context: "",
@@ -12412,7 +12516,8 @@ window.BOARDREADY_DATA = {
         "A small simple cyst on ultrasound",
       ],
       answers: [2],
-      rationale: "A fixed mass with voice change may indicate involvement of the recurrent laryngeal nerve and warrants prompt evaluation.",
+      rationale:
+        "A fixed mass with voice change may indicate involvement of the recurrent laryngeal nerve and warrants prompt evaluation.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Goiter & Thyroid Cancer",
       context: "",
@@ -12432,7 +12537,8 @@ window.BOARDREADY_DATA = {
         "The pituitary stops secreting hormones after puberty",
       ],
       answers: [0],
-      rationale: "After growth plate closure, excess growth hormone promotes soft tissue and appositional bone growth instead of lengthening long bones.",
+      rationale:
+        "After growth plate closure, excess growth hormone promotes soft tissue and appositional bone growth instead of lengthening long bones.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Acromegaly & Growth Hormone Disorders",
       context: "",
@@ -12452,7 +12558,8 @@ window.BOARDREADY_DATA = {
         "Low triglycerides and low HDL",
       ],
       answers: [0],
-      rationale: "Insulin resistance commonly accompanies raised triglycerides and reduced HDL cholesterol.",
+      rationale:
+        "Insulin resistance commonly accompanies raised triglycerides and reduced HDL cholesterol.",
       source: "Uploaded HTML notes",
       topic: "ENDOCRINE & METABOLIC · Obesity & Metabolic Syndrome",
       context: "",
@@ -12472,7 +12579,8 @@ window.BOARDREADY_DATA = {
         "Inappropriate relaxation of the lower esophageal sphincter",
       ],
       answers: [3],
-      rationale: "Transient relaxation or low tone of the lower sphincter allows stomach contents to move upward.",
+      rationale:
+        "Transient relaxation or low tone of the lower sphincter allows stomach contents to move upward.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · GERD",
       context: "",
@@ -12492,7 +12600,8 @@ window.BOARDREADY_DATA = {
         "Reduced activity of gastric acid pumps",
       ],
       answers: [2],
-      rationale: "Cyclooxygenase inhibition lowers protective prostaglandins, reducing mucus, bicarbonate and mucosal blood flow.",
+      rationale:
+        "Cyclooxygenase inhibition lowers protective prostaglandins, reducing mucus, bicarbonate and mucosal blood flow.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Peptic Ulcer Disease",
       context: "",
@@ -12512,7 +12621,8 @@ window.BOARDREADY_DATA = {
         "Sigmoid diverticulitis",
       ],
       answers: [0],
-      rationale: "Inspiratory arrest during right subcostal palpation is Murphy’s sign. Persistent pain and fever support gallbladder inflammation.",
+      rationale:
+        "Inspiratory arrest during right subcostal palpation is Murphy’s sign. Persistent pain and fever support gallbladder inflammation.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Cholecystitis",
       context: "",
@@ -12532,9 +12642,11 @@ window.BOARDREADY_DATA = {
         "A change in stool frequency",
       ],
       answers: [0],
-      rationale: "Pain spreading beyond the original site with rigidity suggests a complication that requires urgent evaluation.",
+      rationale:
+        "Pain spreading beyond the original site with rigidity suggests a complication that requires urgent evaluation.",
       source: "Uploaded HTML notes",
-      topic: "GASTROINTESTINAL & HEPATOBILIARY · Diverticulitis: Acute Phase Management",
+      topic:
+        "GASTROINTESTINAL & HEPATOBILIARY · Diverticulitis: Acute Phase Management",
       context: "",
       kind: "concept recall",
       number: null,
@@ -12552,7 +12664,8 @@ window.BOARDREADY_DATA = {
         "Periumbilical pain shifting to the right lower quadrant",
       ],
       answers: [3],
-      rationale: "Early visceral pain is poorly localized. Irritation of the adjacent parietal peritoneum localizes pain to the right lower quadrant.",
+      rationale:
+        "Early visceral pain is poorly localized. Irritation of the adjacent parietal peritoneum localizes pain to the right lower quadrant.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Appendicitis",
       context: "",
@@ -12572,7 +12685,8 @@ window.BOARDREADY_DATA = {
         "Reduced synthesis of clotting factors",
       ],
       answers: [0],
-      rationale: "Elevated portal pressure diverts blood through collateral veins, including those in the lower esophagus.",
+      rationale:
+        "Elevated portal pressure diverts blood through collateral veins, including those in the lower esophagus.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Liver Cirrhosis",
       context: "",
@@ -12592,7 +12706,8 @@ window.BOARDREADY_DATA = {
         "Lipase four times the upper reference limit",
       ],
       answers: [3],
-      rationale: "Characteristic pain with a lipase level at least three times the upper limit supports the diagnosis.",
+      rationale:
+        "Characteristic pain with a lipase level at least three times the upper limit supports the diagnosis.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Pancreatitis",
       context: "",
@@ -12612,7 +12727,8 @@ window.BOARDREADY_DATA = {
         "Generalized loss of intestinal motility",
       ],
       answers: [1],
-      rationale: "Early in mechanical obstruction, contractions against a blockage can produce colic and high-pitched sounds.",
+      rationale:
+        "Early in mechanical obstruction, contractions against a blockage can produce colic and high-pitched sounds.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Intestinal Obstruction",
       context: "",
@@ -12632,7 +12748,8 @@ window.BOARDREADY_DATA = {
         "A soft mass that reduces with gentle pressure",
       ],
       answers: [2],
-      rationale: "Strangulation compromises tissue perfusion. Worsening pain and discoloration require emergency evaluation.",
+      rationale:
+        "Strangulation compromises tissue perfusion. Worsening pain and discoloration require emergency evaluation.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Hernia (incl. Hiatal)",
       context: "",
@@ -12652,7 +12769,8 @@ window.BOARDREADY_DATA = {
         "Pacing continuously to find a comfortable position",
       ],
       answers: [0],
-      rationale: "Movement stretches an inflamed peritoneum, so clients often minimize movement and guard the abdomen.",
+      rationale:
+        "Movement stretches an inflamed peritoneum, so clients often minimize movement and guard the abdomen.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Peritonitis",
       context: "",
@@ -12672,7 +12790,8 @@ window.BOARDREADY_DATA = {
         "Moist red with mild swelling",
       ],
       answers: [0],
-      rationale: "Progressive darkening can indicate compromised circulation. Healthy bowel mucosa is generally moist and pink to red.",
+      rationale:
+        "Progressive darkening can indicate compromised circulation. Healthy bowel mucosa is generally moist and pink to red.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Ostomy Care",
       context: "",
@@ -12692,7 +12811,8 @@ window.BOARDREADY_DATA = {
         "Constant throbbing anal pain with fever",
       ],
       answers: [0],
-      rationale: "Internal hemorrhoids arise above the dentate line and often bleed without significant pain. New bleeding still needs assessment.",
+      rationale:
+        "Internal hemorrhoids arise above the dentate line and often bleed without significant pain. New bleeding still needs assessment.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Hemorrhoids",
       context: "",
@@ -12705,14 +12825,10 @@ window.BOARDREADY_DATA = {
       id: "Q0659",
       np: "NP4",
       q: "Autoimmune gastritis destroys gastric parietal cells. Which nutrient becomes difficult to absorb because of loss of intrinsic factor?",
-      options: [
-        "Vitamin C",
-        "Vitamin K",
-        "Vitamin B12",
-        "Vitamin B6",
-      ],
+      options: ["Vitamin C", "Vitamin K", "Vitamin B12", "Vitamin B6"],
       answers: [2],
-      rationale: "Intrinsic factor is required for efficient absorption of cobalamin in the terminal ileum.",
+      rationale:
+        "Intrinsic factor is required for efficient absorption of cobalamin in the terminal ileum.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Gastritis",
       context: "",
@@ -12732,9 +12848,11 @@ window.BOARDREADY_DATA = {
         "Low resting sphincter pressure with preserved peristalsis",
       ],
       answers: [1],
-      rationale: "Failure of the lower sphincter to relax and loss of effective peristalsis impede passage of both solids and liquids.",
+      rationale:
+        "Failure of the lower sphincter to relax and loss of effective peristalsis impede passage of both solids and liquids.",
       source: "Uploaded HTML notes",
-      topic: "GASTROINTESTINAL & HEPATOBILIARY · Irritable Bowel Syndrome & Achalasia",
+      topic:
+        "GASTROINTESTINAL & HEPATOBILIARY · Irritable Bowel Syndrome & Achalasia",
       context: "",
       kind: "concept recall",
       number: null,
@@ -12752,7 +12870,8 @@ window.BOARDREADY_DATA = {
         "Ability to walk without assistance",
       ],
       answers: [1],
-      rationale: "Pharyngeal anesthesia can temporarily impair airway protection and increase aspiration risk.",
+      rationale:
+        "Pharyngeal anesthesia can temporarily impair airway protection and increase aspiration risk.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · GI Diagnostic Procedures",
       context: "",
@@ -12772,7 +12891,8 @@ window.BOARDREADY_DATA = {
         "A firm, persistent ulcer on the lateral tongue",
       ],
       answers: [3],
-      rationale: "An indurated lesion on the lateral tongue that fails to heal warrants evaluation and possible biopsy.",
+      rationale:
+        "An indurated lesion on the lateral tongue that fails to heal warrants evaluation and possible biopsy.",
       source: "Uploaded HTML notes",
       topic: "GASTROINTESTINAL & HEPATOBILIARY · Stomatitis & Oral Cancer",
       context: "",
@@ -12792,9 +12912,11 @@ window.BOARDREADY_DATA = {
         "Inhibition of pancreatic enzyme release",
       ],
       answers: [2],
-      rationale: "The small intestine can continue to absorb sodium with glucose, and water follows the absorbed solutes.",
+      rationale:
+        "The small intestine can continue to absorb sodium with glucose, and water follows the absorbed solutes.",
       source: "Uploaded HTML notes",
-      topic: "GASTROINTESTINAL & HEPATOBILIARY · Acute Gastroenteritis & Food Poisoning",
+      topic:
+        "GASTROINTESTINAL & HEPATOBILIARY · Acute Gastroenteritis & Food Poisoning",
       context: "",
       kind: "concept recall",
       number: null,
@@ -12812,9 +12934,11 @@ window.BOARDREADY_DATA = {
         "Established cirrhosis",
       ],
       answers: [3],
-      rationale: "Advanced fibrosis, especially cirrhosis, substantially increases the risk of primary liver cancer.",
+      rationale:
+        "Advanced fibrosis, especially cirrhosis, substantially increases the risk of primary liver cancer.",
       source: "Uploaded HTML notes",
-      topic: "GASTROINTESTINAL & HEPATOBILIARY · Liver Cancer & Fatty Liver Disease",
+      topic:
+        "GASTROINTESTINAL & HEPATOBILIARY · Liver Cancer & Fatty Liver Disease",
       context: "",
       kind: "concept recall",
       number: null,
@@ -12832,9 +12956,11 @@ window.BOARDREADY_DATA = {
         "Anal fistula",
       ],
       answers: [1],
-      rationale: "A small tear in the anoderm can cause severe pain as stool passes and a little fresh bleeding.",
+      rationale:
+        "A small tear in the anoderm can cause severe pain as stool passes and a little fresh bleeding.",
       source: "Uploaded HTML notes",
-      topic: "GASTROINTESTINAL & HEPATOBILIARY · Anorectal Disorders: Fissure, Fistula & Abscess",
+      topic:
+        "GASTROINTESTINAL & HEPATOBILIARY · Anorectal Disorders: Fissure, Fistula & Abscess",
       context: "",
       kind: "concept recall",
       number: null,
@@ -12852,7 +12978,8 @@ window.BOARDREADY_DATA = {
         "Beta-2 receptor activation relaxing bronchial muscle",
       ],
       answers: [0],
-      rationale: "Alpha-1 stimulation constricts blood vessels, helping reverse vasodilation. Beta effects support the heart and open the airways.",
+      rationale:
+        "Alpha-1 stimulation constricts blood vessels, helping reverse vasodilation. Beta effects support the heart and open the airways.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Anaphylaxis",
       context: "",
@@ -12872,7 +12999,8 @@ window.BOARDREADY_DATA = {
         "Type IV, T-cell mediated",
       ],
       answers: [3],
-      rationale: "Allergic contact dermatitis is a delayed cellular response involving sensitized T cells.",
+      rationale:
+        "Allergic contact dermatitis is a delayed cellular response involving sensitized T cells.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Hypersensitivity Reactions",
       context: "",
@@ -12892,7 +13020,8 @@ window.BOARDREADY_DATA = {
         "Bony enlargement of distal finger joints with brief stiffness",
       ],
       answers: [2],
-      rationale: "Inflammatory synovitis commonly affects the small joints of both hands and causes sustained stiffness after rest.",
+      rationale:
+        "Inflammatory synovitis commonly affects the small joints of both hands and causes sustained stiffness after rest.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Rheumatoid Arthritis",
       context: "",
@@ -12912,7 +13041,8 @@ window.BOARDREADY_DATA = {
         "Abrupt severe pain that peaks within several hours",
       ],
       answers: [0],
-      rationale: "Mechanical pain, crepitus and relatively short periods of stiffness are characteristic of degenerative joint disease.",
+      rationale:
+        "Mechanical pain, crepitus and relatively short periods of stiffness are characteristic of degenerative joint disease.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Osteoarthritis",
       context: "",
@@ -12932,7 +13062,8 @@ window.BOARDREADY_DATA = {
         "Polymyalgia rheumatica",
       ],
       answers: [1],
-      rationale: "Immune injury to tear and saliva glands causes ocular and oral dryness. Reduced saliva also increases dental caries.",
+      rationale:
+        "Immune injury to tear and saliva glands causes ocular and oral dryness. Reduced saliva also increases dental caries.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Sjogren's Syndrome",
       context: "",
@@ -12952,7 +13083,8 @@ window.BOARDREADY_DATA = {
         "Rheumatoid arthritis",
       ],
       answers: [1],
-      rationale: "Fibrosis of skin and internal organs can narrow finger movements and impair esophageal motility.",
+      rationale:
+        "Fibrosis of skin and internal organs can narrow finger movements and impair esophageal motility.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Scleroderma",
       context: "",
@@ -12972,7 +13104,8 @@ window.BOARDREADY_DATA = {
         "Proteinuria with red cell casts",
       ],
       answers: [3],
-      rationale: "Glomerular inflammation can cause protein leakage and red cell casts, suggesting lupus nephritis.",
+      rationale:
+        "Glomerular inflammation can cause protein leakage and red cell casts, suggesting lupus nephritis.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · SLE",
       context: "",
@@ -12992,7 +13125,8 @@ window.BOARDREADY_DATA = {
         "Total lymphocyte count",
       ],
       answers: [1],
-      rationale: "Viral load measures circulating viral RNA. CD4 counts reflect immune status and recovery.",
+      rationale:
+        "Viral load measures circulating viral RNA. CD4 counts reflect immune status and recovery.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · HIV/AIDS",
       context: "",
@@ -13012,7 +13146,8 @@ window.BOARDREADY_DATA = {
         "Milk and eggs",
       ],
       answers: [1],
-      rationale: "Some proteins in banana, avocado, kiwi and chestnut resemble latex allergens and can cross-react.",
+      rationale:
+        "Some proteins in banana, avocado, kiwi and chestnut resemble latex allergens and can cross-react.",
       source: "Uploaded HTML notes",
       topic: "IMMUNOLOGIC & INFLAMMATORY · Allergic Rhinitis & Latex Allergy",
       context: "",
@@ -13032,7 +13167,8 @@ window.BOARDREADY_DATA = {
         "The limb follows the prescribed line of pull",
       ],
       answers: [1],
-      rationale: "Traction depends on freely suspended weights. Floor contact reduces the force transmitted to the limb.",
+      rationale:
+        "Traction depends on freely suspended weights. Floor contact reduces the force transmitted to the limb.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Cast and Traction",
       context: "",
@@ -13052,7 +13188,8 @@ window.BOARDREADY_DATA = {
         "Peripheral pulses and capillary refill",
       ],
       answers: [0],
-      rationale: "After airway assessment, the breathing assessment determines whether ventilation and oxygenation are adequate.",
+      rationale:
+        "After airway assessment, the breathing assessment determines whether ventilation and oxygenation are adequate.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Trauma",
       context: "",
@@ -13072,7 +13209,8 @@ window.BOARDREADY_DATA = {
         "It increases active quadriceps strength",
       ],
       answers: [1],
-      rationale: "Sustained knee flexion can prevent recovery of full extension and impair walking.",
+      rationale:
+        "Sustained knee flexion can prevent recovery of full extension and impair walking.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Total Knee Replacement",
       context: "",
@@ -13092,7 +13230,8 @@ window.BOARDREADY_DATA = {
         "Loss of the distal arterial pulse",
       ],
       answers: [1],
-      rationale: "Rising tissue pressure can cause disproportionate pain with passive stretch long before arterial pulses disappear.",
+      rationale:
+        "Rising tissue pressure can cause disproportionate pain with passive stretch long before arterial pulses disappear.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Compartment Syndrome",
       context: "",
@@ -13112,7 +13251,8 @@ window.BOARDREADY_DATA = {
         "Needle-shaped, negatively birefringent crystals",
       ],
       answers: [3],
-      rationale: "Monosodium urate crystals are needle-shaped and show strong negative birefringence under compensated polarized light.",
+      rationale:
+        "Monosodium urate crystals are needle-shaped and show strong negative birefringence under compensated polarized light.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Gout",
       context: "",
@@ -13132,7 +13272,8 @@ window.BOARDREADY_DATA = {
         "A rim of superficial skin maceration",
       ],
       answers: [0],
-      rationale: "Bone exposure beneath a chronic ulcer raises suspicion for contiguous bone infection and warrants further evaluation.",
+      rationale:
+        "Bone exposure beneath a chronic ulcer raises suspicion for contiguous bone infection and warrants further evaluation.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Osteomyelitis",
       context: "",
@@ -13152,7 +13293,8 @@ window.BOARDREADY_DATA = {
         "A dull ache limited to the lower back",
       ],
       answers: [0],
-      rationale: "Root compression can cause radiating pain, sensory changes and loss of a corresponding deep tendon reflex.",
+      rationale:
+        "Root compression can cause radiating pain, sensory changes and loss of a corresponding deep tendon reflex.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Herniated Nucleus Pulposus",
       context: "",
@@ -13165,14 +13307,10 @@ window.BOARDREADY_DATA = {
       id: "Q0682",
       np: "NP4",
       q: "A client reports nocturnal tingling in the thumb, index and middle fingers with weakness of thumb opposition. Which nerve is compressed?",
-      options: [
-        "Median",
-        "Ulnar",
-        "Musculocutaneous",
-        "Radial",
-      ],
+      options: ["Median", "Ulnar", "Musculocutaneous", "Radial"],
       answers: [0],
-      rationale: "The median nerve passes through the carpal tunnel and supplies sensation to these digits and motor function to several thenar muscles.",
+      rationale:
+        "The median nerve passes through the carpal tunnel and supplies sensation to these digits and motor function to several thenar muscles.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Carpal Tunnel Syndrome",
       context: "",
@@ -13192,7 +13330,8 @@ window.BOARDREADY_DATA = {
         "Flexor tendon sheath",
       ],
       answers: [0],
-      rationale: "Dupuytren contracture results from thickening and shortening of palmar fascia.",
+      rationale:
+        "Dupuytren contracture results from thickening and shortening of palmar fascia.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Dupuytren's Contracture",
       context: "",
@@ -13212,7 +13351,8 @@ window.BOARDREADY_DATA = {
         "A rib prominence on one side",
       ],
       answers: [3],
-      rationale: "Vertebral rotation in structural scoliosis can produce a unilateral rib prominence during forward bending.",
+      rationale:
+        "Vertebral rotation in structural scoliosis can produce a unilateral rib prominence during forward bending.",
       source: "Uploaded HTML notes",
       topic: "MUSCULOSKELETAL · Scoliosis",
       context: "",
@@ -13232,7 +13372,8 @@ window.BOARDREADY_DATA = {
         "Autonomy versus shame and doubt",
       ],
       answers: [2],
-      rationale: "School-age children develop a sense of competence through mastering tasks and receiving feedback.",
+      rationale:
+        "School-age children develop a sense of competence through mastering tasks and receiving feedback.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Developmental Model - Erik Erikson",
       context: "",
@@ -13252,9 +13393,11 @@ window.BOARDREADY_DATA = {
         "Recurring patterns in significant relationships",
       ],
       answers: [3],
-      rationale: "Sullivan emphasized how interactions with others shape personality, anxiety and the sense of self.",
+      rationale:
+        "Sullivan emphasized how interactions with others shape personality, anxiety and the sense of self.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Interpersonal Models - Harry Stack Sullivan",
+      topic:
+        "PSYCHIATRIC NURSING · Interpersonal Models - Harry Stack Sullivan",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13272,7 +13415,8 @@ window.BOARDREADY_DATA = {
         "Formal operational",
       ],
       answers: [1],
-      rationale: "Conservation and logical thinking about tangible objects emerge during concrete operations.",
+      rationale:
+        "Conservation and logical thinking about tangible objects emerge during concrete operations.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Cognitive Model: Jean Piaget",
       context: "",
@@ -13292,7 +13436,8 @@ window.BOARDREADY_DATA = {
         "Physical sensations",
       ],
       answers: [0],
-      rationale: "The depressive triad includes a negative view of oneself, one’s experiences and what lies ahead.",
+      rationale:
+        "The depressive triad includes a negative view of oneself, one’s experiences and what lies ahead.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Cognitive Model: Aaron Beck",
       context: "",
@@ -13312,7 +13457,8 @@ window.BOARDREADY_DATA = {
         "“What evidence supports or challenges that prediction?”",
       ],
       answers: [3],
-      rationale: "Examining evidence helps the client evaluate an automatic thought and develop a more balanced interpretation.",
+      rationale:
+        "Examining evidence helps the client evaluate an automatic thought and develop a more balanced interpretation.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Cognitive Therapy",
       context: "",
@@ -13332,7 +13478,8 @@ window.BOARDREADY_DATA = {
         "Negative reinforcement",
       ],
       answers: [2],
-      rationale: "Observational learning occurs when a person acquires a behavior by watching another person perform it.",
+      rationale:
+        "Observational learning occurs when a person acquires a behavior by watching another person perform it.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Concepts and Patterns of Human Behavior",
       context: "",
@@ -13352,9 +13499,11 @@ window.BOARDREADY_DATA = {
         "Proportion of clinic visits involving a mental health concern",
       ],
       answers: [0],
-      rationale: "The treatment gap compares the population needing care with the portion that receives appropriate services.",
+      rationale:
+        "The treatment gap compares the population needing care with the portion that receives appropriate services.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Global and Regional Perspectives on Mental Health",
+      topic:
+        "PSYCHIATRIC NURSING · Global and Regional Perspectives on Mental Health",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13372,9 +13521,11 @@ window.BOARDREADY_DATA = {
         "A person’s symptom score rises during a period of intense distress",
       ],
       answers: [2],
-      rationale: "People can experience purpose, connection and functioning while continuing to manage symptoms.",
+      rationale:
+        "People can experience purpose, connection and functioning while continuing to manage symptoms.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Dimensions of Mental Health and Mental Illness",
+      topic:
+        "PSYCHIATRIC NURSING · Dimensions of Mental Health and Mental Illness",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13392,7 +13543,8 @@ window.BOARDREADY_DATA = {
         "Extend visiting hours at the provincial hospital",
       ],
       answers: [2],
-      rationale: "Integrating care into local primary services reduces travel barriers while preserving a referral path for complex needs.",
+      rationale:
+        "Integrating care into local primary services reduces travel barriers while preserving a referral path for complex needs.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · State of Mental Health in the Philippines",
       context: "",
@@ -13412,7 +13564,8 @@ window.BOARDREADY_DATA = {
         "Admission to a short-stay crisis unit",
       ],
       answers: [1],
-      rationale: "Community follow-up links the discharge plan to ongoing treatment, rehabilitation and support.",
+      rationale:
+        "Community follow-up links the discharge plan to ongoing treatment, rehabilitation and support.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Mental Health Care Delivery System",
       context: "",
@@ -13432,7 +13585,8 @@ window.BOARDREADY_DATA = {
         "Bipolar I disorder",
       ],
       answers: [2],
-      rationale: "A nursing diagnosis identifies a response that nursing interventions can address. The other terms name medical disorders.",
+      rationale:
+        "A nursing diagnosis identifies a response that nursing interventions can address. The other terms name medical disorders.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Nursing Diagnosis: NANDA Taxonomy",
       context: "",
@@ -13452,7 +13606,8 @@ window.BOARDREADY_DATA = {
         "NANDA-I taxonomy",
       ],
       answers: [2],
-      rationale: "The DSM sets out psychiatric diagnostic criteria. The WHO publishes the ICD and mhGAP resources.",
+      rationale:
+        "The DSM sets out psychiatric diagnostic criteria. The WHO publishes the ICD and mhGAP resources.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Diagnosis: DSM",
       context: "",
@@ -13472,7 +13627,8 @@ window.BOARDREADY_DATA = {
         "Classical conditioning",
       ],
       answers: [1],
-      rationale: "Secondary appraisal considers coping options and resources. Primary appraisal considers the meaning or threat of the event.",
+      rationale:
+        "Secondary appraisal considers coping options and resources. Primary appraisal considers the meaning or threat of the event.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Stress Models",
       context: "",
@@ -13492,7 +13648,8 @@ window.BOARDREADY_DATA = {
         "Increased intestinal motility and salivation",
       ],
       answers: [0],
-      rationale: "Sympathetic activation rapidly prepares the body for action, increasing heart rate and dilating the pupils.",
+      rationale:
+        "Sympathetic activation rapidly prepares the body for action, increasing heart rate and dilating the pupils.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Acute and Long-Term Effects of Stress",
       context: "",
@@ -13505,14 +13662,10 @@ window.BOARDREADY_DATA = {
       id: "Q0699",
       np: "NP5",
       q: "In Selye’s model, a person adapts to a prolonged stressor and maintains daily functioning despite ongoing physiological demand. Which phase fits best?",
-      options: [
-        "Exhaustion",
-        "Resistance",
-        "Alarm",
-        "Recovery",
-      ],
+      options: ["Exhaustion", "Resistance", "Alarm", "Recovery"],
       answers: [1],
-      rationale: "During resistance the body adapts to continued demand. Exhaustion may follow if adaptive resources become depleted.",
+      rationale:
+        "During resistance the body adapts to continued demand. Exhaustion may follow if adaptive resources become depleted.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · General Adaptation Syndrome (GAS)",
       context: "",
@@ -13532,7 +13685,8 @@ window.BOARDREADY_DATA = {
         "Practicing slow breathing before each shift",
       ],
       answers: [1],
-      rationale: "Problem-focused strategies directly alter a stressor. The other strategies primarily regulate the emotional response.",
+      rationale:
+        "Problem-focused strategies directly alter a stressor. The other strategies primarily regulate the emotional response.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Measuring Stress and Coping Styles",
       context: "",
@@ -13545,16 +13699,13 @@ window.BOARDREADY_DATA = {
       id: "Q0701",
       np: "NP5",
       q: "A clinician explains depression through genetic vulnerability, habitual thinking and social isolation. Which model is being used?",
-      options: [
-        "Biomedical",
-        "Psychodynamic",
-        "Biopsychosocial",
-        "Behavioral",
-      ],
+      options: ["Biomedical", "Psychodynamic", "Biopsychosocial", "Behavioral"],
       answers: [2],
-      rationale: "This formulation integrates biological predisposition, psychological processes and the person’s social environment.",
+      rationale:
+        "This formulation integrates biological predisposition, psychological processes and the person’s social environment.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Psychopathology: etiology and psychodynamics",
+      topic:
+        "PSYCHIATRIC NURSING · Psychopathology: etiology and psychodynamics",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13572,9 +13723,11 @@ window.BOARDREADY_DATA = {
         "Loose associations",
       ],
       answers: [3],
-      rationale: "Loose associations disrupt the links between ideas. Thought blocking is a sudden interruption in the flow of thought.",
+      rationale:
+        "Loose associations disrupt the links between ideas. Thought blocking is a sudden interruption in the flow of thought.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Schizophrenia and Other Psychosis: disturbances in thought/content/form",
+      topic:
+        "PSYCHIATRIC NURSING · Schizophrenia and Other Psychosis: disturbances in thought/content/form",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13592,7 +13745,8 @@ window.BOARDREADY_DATA = {
         "A sudden change after a recent bereavement",
       ],
       answers: [2],
-      rationale: "Personality disorders involve persistent patterns that affect functioning across contexts and usually begin by adolescence or early adulthood.",
+      rationale:
+        "Personality disorders involve persistent patterns that affect functioning across contexts and usually begin by adolescence or early adulthood.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Personality Disorders",
       context: "",
@@ -13612,7 +13766,8 @@ window.BOARDREADY_DATA = {
         "New fluctuating inattention over several hours",
       ],
       answers: [3],
-      rationale: "A rapid change in awareness and attention from baseline suggests delirium and requires prompt medical assessment.",
+      rationale:
+        "A rapid change in awareness and attention from baseline suggests delirium and requires prompt medical assessment.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Cognitive Disorders",
       context: "",
@@ -13632,7 +13787,8 @@ window.BOARDREADY_DATA = {
         "Avoidant/restrictive food intake disorder",
       ],
       answers: [1],
-      rationale: "Recurrent distressing binges without regular compensation distinguish binge-eating disorder from bulimia nervosa.",
+      rationale:
+        "Recurrent distressing binges without regular compensation distinguish binge-eating disorder from bulimia nervosa.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Eating Disorders",
       context: "",
@@ -13652,7 +13808,8 @@ window.BOARDREADY_DATA = {
         "Repeated rule violations and disregard for others’ rights",
       ],
       answers: [0],
-      rationale: "The core domains involve social communication and interaction, together with restricted or repetitive patterns of behavior or interests.",
+      rationale:
+        "The core domains involve social communication and interaction, together with restricted or repetitive patterns of behavior or interests.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Disorders in Childhood and Adolescence",
       context: "",
@@ -13672,9 +13829,11 @@ window.BOARDREADY_DATA = {
         "“Have you been sleeping fewer than six hours?”",
       ],
       answers: [2],
-      rationale: "An open invitation lets the client identify the main concern before the nurse asks focused questions.",
+      rationale:
+        "An open invitation lets the client identify the main concern before the nurse asks focused questions.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Nursing Process in Psychiatric/Mental Health Care: assessment",
+      topic:
+        "PSYCHIATRIC NURSING · Nursing Process in Psychiatric/Mental Health Care: assessment",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13692,7 +13851,8 @@ window.BOARDREADY_DATA = {
         "The client walks the corridor for 15 minutes",
       ],
       answers: [1],
-      rationale: "An internal experience reported by the client is subjective. The other entries describe observable behavior.",
+      rationale:
+        "An internal experience reported by the client is subjective. The other entries describe observable behavior.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Subjective Data",
       context: "",
@@ -13712,7 +13872,8 @@ window.BOARDREADY_DATA = {
         "“Looked at the floor and gave one-word replies.”",
       ],
       answers: [3],
-      rationale: "Gaze and reply length can be observed directly. The other entries infer feelings or intent.",
+      rationale:
+        "Gaze and reply length can be observed directly. The other entries infer feelings or intent.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Objective Data",
       context: "",
@@ -13732,7 +13893,8 @@ window.BOARDREADY_DATA = {
         "During admission, the client will improve emotional well-being",
       ],
       answers: [1],
-      rationale: "A defined behavior, quantity and time frame allow the nurse and client to assess progress together.",
+      rationale:
+        "A defined behavior, quantity and time frame allow the nurse and client to assess progress together.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Planning and Implementation of Care",
       context: "",
@@ -13752,9 +13914,11 @@ window.BOARDREADY_DATA = {
         "Agree on roles, boundaries and meeting times",
       ],
       answers: [3],
-      rationale: "The introductory phase establishes trust and a shared agreement about the purpose and limits of meetings.",
+      rationale:
+        "The introductory phase establishes trust and a shared agreement about the purpose and limits of meetings.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Nurse-Client Relationship: orientation stage",
+      topic:
+        "PSYCHIATRIC NURSING · Nurse-Client Relationship: orientation stage",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13772,7 +13936,8 @@ window.BOARDREADY_DATA = {
         "Practicing a new response to a recurring conflict",
       ],
       answers: [3],
-      rationale: "The working phase focuses on identified problems, insight and trying new behaviors.",
+      rationale:
+        "The working phase focuses on identified problems, insight and trying new behaviors.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Nurse-Client Relationship: working stage",
       context: "",
@@ -13792,9 +13957,11 @@ window.BOARDREADY_DATA = {
         "Begin exploring an unrelated long-term concern",
       ],
       answers: [0],
-      rationale: "Planned closure acknowledges feelings, consolidates progress and supports continued care.",
+      rationale:
+        "Planned closure acknowledges feelings, consolidates progress and supports continued care.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Nurse-Client Relationship: termination stage",
+      topic:
+        "PSYCHIATRIC NURSING · Nurse-Client Relationship: termination stage",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13812,7 +13979,8 @@ window.BOARDREADY_DATA = {
         "Loss of interest in usually enjoyable activities",
       ],
       answers: [3],
-      rationale: "Depressed mood or loss of interest is central to a depressive episode. A complete assessment also considers functioning and safety.",
+      rationale:
+        "Depressed mood or loss of interest is central to a depressive episode. A complete assessment also considers functioning and safety.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · mhGAP: Depressive Disorder (DEP)",
       context: "",
@@ -13832,9 +14000,11 @@ window.BOARDREADY_DATA = {
         "Feeling detached from previously close friends",
       ],
       answers: [0],
-      rationale: "A flashback involves reliving the event. Avoidance, hyperarousal and emotional detachment belong to other symptom clusters.",
+      rationale:
+        "A flashback involves reliving the event. Avoidance, hyperarousal and emotional detachment belong to other symptom clusters.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · mhGAP: Post-Traumatic Stress Disorder (PTSD)",
+      topic:
+        "PSYCHIATRIC NURSING · mhGAP: Post-Traumatic Stress Disorder (PTSD)",
       context: "",
       kind: "concept recall",
       number: null,
@@ -13852,7 +14022,8 @@ window.BOARDREADY_DATA = {
         "Auditory illusion",
       ],
       answers: [1],
-      rationale: "A hallucination is a perception without an external stimulus. An illusion is a misinterpretation of an actual stimulus.",
+      rationale:
+        "A hallucination is a perception without an external stimulus. An illusion is a misinterpretation of an actual stimulus.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · mhGAP: Psychosis (PSY)",
       context: "",
@@ -13872,7 +14043,8 @@ window.BOARDREADY_DATA = {
         "Two unprovoked seizures a week apart",
       ],
       answers: [3],
-      rationale: "Two unprovoked events more than 24 hours apart meet a standard diagnostic criterion for epilepsy.",
+      rationale:
+        "Two unprovoked events more than 24 hours apart meet a standard diagnostic criterion for epilepsy.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · mhGAP: Epilepsy/Seizures (EPI)",
       context: "",
@@ -13892,7 +14064,8 @@ window.BOARDREADY_DATA = {
         "Poor performance in one school subject alone",
       ],
       answers: [1],
-      rationale: "Diagnosis requires limitations in everyday adaptive abilities with onset during the developmental period.",
+      rationale:
+        "Diagnosis requires limitations in everyday adaptive abilities with onset during the developmental period.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · mhGAP: Intellectual Disability (ID)",
       context: "",
@@ -13912,7 +14085,8 @@ window.BOARDREADY_DATA = {
         "Brief confusion after regaining consciousness",
       ],
       answers: [0],
-      rationale: "Unresponsiveness with absent normal breathing and no definite pulse requires immediate resuscitation and emergency activation.",
+      rationale:
+        "Unresponsiveness with absent normal breathing and no definite pulse requires immediate resuscitation and emergency activation.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Concepts on Acute Biologic Crisis",
       context: "",
@@ -13932,7 +14106,8 @@ window.BOARDREADY_DATA = {
         "Replacing prescribed care with an herbal remedy",
       ],
       answers: [1],
-      rationale: "A complementary approach is used alongside conventional treatment. Substitution is described as alternative use.",
+      rationale:
+        "A complementary approach is used alongside conventional treatment. Substitution is described as alternative use.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Alternative/Complementary Therapy",
       context: "",
@@ -13952,7 +14127,8 @@ window.BOARDREADY_DATA = {
         "Response cost",
       ],
       answers: [2],
-      rationale: "The approach pairs graded exposure with relaxation. Flooding begins with much more intense exposure.",
+      rationale:
+        "The approach pairs graded exposure with relaxation. Flooding begins with much more intense exposure.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Psychotherapies: behavioral therapies",
       context: "",
@@ -13972,7 +14148,8 @@ window.BOARDREADY_DATA = {
         "Dream interpretation",
       ],
       answers: [2],
-      rationale: "A planned real-world test compares a prediction with observable evidence and helps the client revise a belief.",
+      rationale:
+        "A planned real-world test compares a prediction with observable evidence and helps the client revise a belief.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Psychotherapies: cognitive therapies",
       context: "",
@@ -13992,7 +14169,8 @@ window.BOARDREADY_DATA = {
         "Administer a standardized diagnostic interview",
       ],
       answers: [1],
-      rationale: "Milieu therapy uses the unit’s structure, relationships and daily activities to support safety and recovery.",
+      rationale:
+        "Milieu therapy uses the unit’s structure, relationships and daily activities to support safety and recovery.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Milieu Therapy / Therapeutic Milieu",
       context: "",
@@ -14012,7 +14190,8 @@ window.BOARDREADY_DATA = {
         "“Can you draw it again with more detail?”",
       ],
       answers: [1],
-      rationale: "Inviting the client’s own interpretation avoids assigning a fixed meaning to an image or judging artistic skill.",
+      rationale:
+        "Inviting the client’s own interpretation avoids assigning a fixed meaning to an image or judging artistic skill.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Art Therapy",
       context: "",
@@ -14032,7 +14211,8 @@ window.BOARDREADY_DATA = {
         "Identifying the composer of a familiar melody",
       ],
       answers: [2],
-      rationale: "Creating or selecting sounds to convey emotion allows communication without relying on spoken language.",
+      rationale:
+        "Creating or selecting sounds to convey emotion allows communication without relying on spoken language.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Dance/Music Therapy",
       context: "",
@@ -14052,7 +14232,8 @@ window.BOARDREADY_DATA = {
         "Reminiscence therapy",
       ],
       answers: [0],
-      rationale: "Current time, place and person cues help the client interpret the immediate environment.",
+      rationale:
+        "Current time, place and person cues help the client interpret the immediate environment.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Attitude Therapies",
       context: "",
@@ -14072,7 +14253,8 @@ window.BOARDREADY_DATA = {
         "Drug-induced parkinsonism",
       ],
       answers: [0],
-      rationale: "Akathisia causes distressing motor restlessness. Dystonia produces sustained muscle contractions.",
+      rationale:
+        "Akathisia causes distressing motor restlessness. Dystonia produces sustained muscle contractions.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Psychopharmacology: antipsychotics",
       context: "",
@@ -14092,7 +14274,8 @@ window.BOARDREADY_DATA = {
         "Inhibiting breakdown of several monoamines",
       ],
       answers: [0],
-      rationale: "Sertraline is an SSRI. Blocking the serotonin transporter increases serotonin availability in the synaptic cleft.",
+      rationale:
+        "Sertraline is an SSRI. Blocking the serotonin transporter increases serotonin availability in the synaptic cleft.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Psychopharmacology: antidepressants",
       context: "",
@@ -14112,9 +14295,11 @@ window.BOARDREADY_DATA = {
         "Sodium and fluid losses can reduce renal lithium clearance",
       ],
       answers: [3],
-      rationale: "Volume and sodium depletion promote renal reabsorption of lithium and can raise its blood concentration.",
+      rationale:
+        "Volume and sodium depletion promote renal reabsorption of lithium and can raise its blood concentration.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Psychopharmacology: lithium/mood stabilizers",
+      topic:
+        "PSYCHIATRIC NURSING · Psychopharmacology: lithium/mood stabilizers",
       context: "",
       kind: "concept recall",
       number: null,
@@ -14132,7 +14317,8 @@ window.BOARDREADY_DATA = {
         "Fresh cottage cheese",
       ],
       answers: [0],
-      rationale: "Aged cheeses can contain substantial tyramine. With an irreversible MAO inhibitor, tyramine can trigger severe hypertension.",
+      rationale:
+        "Aged cheeses can contain substantial tyramine. With an irreversible MAO inhibitor, tyramine can trigger severe hypertension.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Nutrition and Diet Therapy",
       context: "",
@@ -14152,7 +14338,8 @@ window.BOARDREADY_DATA = {
         "Fully met",
       ],
       answers: [1],
-      rationale: "The client completed one of two planned sessions. The nurse can document progress and explore barriers to the remaining goal.",
+      rationale:
+        "The client completed one of two planned sessions. The nurse can document progress and explore barriers to the remaining goal.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Evaluation of Care: outcome-based",
       context: "",
@@ -14172,7 +14359,8 @@ window.BOARDREADY_DATA = {
         "Restore effective coping and usual functioning",
       ],
       answers: [3],
-      rationale: "Crisis care focuses on stabilizing the present situation, mobilizing support and restoring function.",
+      rationale:
+        "Crisis care focuses on stabilizing the present situation, mobilizing support and restoring function.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Crisis Intervention",
       context: "",
@@ -14192,7 +14380,8 @@ window.BOARDREADY_DATA = {
         "Ask for a detailed explanation in the busy dayroom",
       ],
       answers: [2],
-      rationale: "Calm communication, personal space and limited choices reduce stimulation and support the least restrictive response.",
+      rationale:
+        "Calm communication, personal space and limited choices reduce stimulation and support the least restrictive response.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Aggression, Violence & Restraint/Seclusion",
       context: "",
@@ -14212,7 +14401,8 @@ window.BOARDREADY_DATA = {
         "Deliberate symptom production to obtain a financial benefit",
       ],
       answers: [1],
-      rationale: "The defining concern is the disproportionate response to distressing symptoms, which may coexist with a medical condition.",
+      rationale:
+        "The defining concern is the disproportionate response to distressing symptoms, which may coexist with a medical condition.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Somatic Symptom & Related Disorders",
       context: "",
@@ -14232,7 +14422,8 @@ window.BOARDREADY_DATA = {
         "Dissociative amnesia",
       ],
       answers: [0],
-      rationale: "Detachment from the self is depersonalization. Derealization concerns a sense that the surroundings are unreal.",
+      rationale:
+        "Detachment from the self is depersonalization. Derealization concerns a sense that the surroundings are unreal.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Dissociative Disorders",
       context: "",
@@ -14245,16 +14436,13 @@ window.BOARDREADY_DATA = {
       id: "Q0736",
       np: "NP5",
       q: "A competent adult receiving voluntary psychiatric care declines a medication in a nonemergency situation. Which ethical principle most directly supports this choice?",
-      options: [
-        "Beneficence",
-        "Fidelity",
-        "Justice",
-        "Autonomy",
-      ],
+      options: ["Beneficence", "Fidelity", "Justice", "Autonomy"],
       answers: [3],
-      rationale: "Respect for a capable person’s informed decision includes the right to decline treatment.",
+      rationale:
+        "Respect for a capable person’s informed decision includes the right to decline treatment.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Legal & Ethical Issues in Psychiatric Nursing",
+      topic:
+        "PSYCHIATRIC NURSING · Legal & Ethical Issues in Psychiatric Nursing",
       context: "",
       kind: "concept recall",
       number: null,
@@ -14265,14 +14453,10 @@ window.BOARDREADY_DATA = {
       id: "Q0737",
       np: "NP5",
       q: "Which group therapy factor is illustrated when a client says, “I thought I was the only one who felt this way”?",
-      options: [
-        "Catharsis",
-        "Imitative behavior",
-        "Universality",
-        "Altruism",
-      ],
+      options: ["Catharsis", "Imitative behavior", "Universality", "Altruism"],
       answers: [2],
-      rationale: "Recognizing shared experiences can reduce isolation and shame. Altruism involves helping other members.",
+      rationale:
+        "Recognizing shared experiences can reduce isolation and shame. Altruism involves helping other members.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Group & Family Therapy",
       context: "",
@@ -14292,9 +14476,11 @@ window.BOARDREADY_DATA = {
         "Marked slowness with reduced reflexes",
       ],
       answers: [0],
-      rationale: "Neuromuscular excitation, particularly clonus and brisk reflexes, favors serotonin toxicity and requires urgent evaluation.",
+      rationale:
+        "Neuromuscular excitation, particularly clonus and brisk reflexes, favors serotonin toxicity and requires urgent evaluation.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Drug-Induced Hyperthermic Syndromes (NMS, Serotonin Syndrome, Malignant Hyperthermia)",
+      topic:
+        "PSYCHIATRIC NURSING · Drug-Induced Hyperthermic Syndromes (NMS, Serotonin Syndrome, Malignant Hyperthermia)",
       context: "",
       kind: "concept recall",
       number: null,
@@ -14312,7 +14498,8 @@ window.BOARDREADY_DATA = {
         "A hypomanic episode",
       ],
       answers: [0],
-      rationale: "A manic episode establishes the defining mood history for bipolar I. Bipolar II involves hypomania and major depression without mania.",
+      rationale:
+        "A manic episode establishes the defining mood history for bipolar I. Bipolar II involves hypomania and major depression without mania.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Bipolar Disorder",
       context: "",
@@ -14332,7 +14519,8 @@ window.BOARDREADY_DATA = {
         "“Would you like me to explain why finishing soon is important?”",
       ],
       answers: [0],
-      rationale: "Consent is ongoing. Pausing immediately respects the survivor’s control over each step of care.",
+      rationale:
+        "Consent is ongoing. Pausing immediately respects the survivor’s control over each step of care.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Rape Trauma & Elder Abuse",
       context: "",
@@ -14352,7 +14540,8 @@ window.BOARDREADY_DATA = {
         "Reaction formation",
       ],
       answers: [1],
-      rationale: "Displacement redirects an emotion from its original source toward a less threatening target.",
+      rationale:
+        "Displacement redirects an emotion from its original source toward a less threatening target.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Ego Defense Mechanisms",
       context: "",
@@ -14365,14 +14554,10 @@ window.BOARDREADY_DATA = {
       id: "Q0742",
       np: "NP5",
       q: "A client repeatedly checks the stove to reduce distress from an intrusive fear of fire. How is the checking behavior classified?",
-      options: [
-        "Obsession",
-        "Illusion",
-        "Compulsion",
-        "Delusion",
-      ],
+      options: ["Obsession", "Illusion", "Compulsion", "Delusion"],
       answers: [2],
-      rationale: "The repetitive act intended to reduce anxiety is a compulsion. The unwanted fear is the obsession.",
+      rationale:
+        "The repetitive act intended to reduce anxiety is a compulsion. The unwanted fear is the obsession.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Obsessive-Compulsive & Related Disorders",
       context: "",
@@ -14392,7 +14577,8 @@ window.BOARDREADY_DATA = {
         "Sleep-maintenance insomnia",
       ],
       answers: [3],
-      rationale: "The central difficulty is remaining asleep or resuming sleep after waking, rather than initially falling asleep.",
+      rationale:
+        "The central difficulty is remaining asleep or resuming sleep after waking, rather than initially falling asleep.",
       source: "Uploaded HTML notes",
       topic: "PSYCHIATRIC NURSING · Sleep-Wake Disorders",
       context: "",
@@ -14412,9 +14598,11 @@ window.BOARDREADY_DATA = {
         "Similar difficulties during home routines and activities",
       ],
       answers: [3],
-      rationale: "Several symptoms must occur in at least two settings. Reports from home and school help establish whether the pattern extends across environments.",
+      rationale:
+        "Several symptoms must occur in at least two settings. Reports from home and school help establish whether the pattern extends across environments.",
       source: "Uploaded HTML notes",
-      topic: "PSYCHIATRIC NURSING · Attention-Deficit/Hyperactivity Disorder (ADHD)",
+      topic:
+        "PSYCHIATRIC NURSING · Attention-Deficit/Hyperactivity Disorder (ADHD)",
       context: "",
       kind: "concept recall",
       number: null,
@@ -17086,7 +17274,8 @@ window.BOARDREADY_DATA = {
         "A client with an itchy rash localized to adhesive tape",
       ],
       answers: [2],
-      rationale: "New stridor can signal upper airway obstruction and requires an immediate response.",
+      rationale:
+        "New stridor can signal upper airway obstruction and requires an immediate response.",
       source: "BoardReady V1.3 original educational draft",
       topic: "Emergency and critical care",
       context: "",
@@ -18270,7 +18459,8 @@ window.BOARDREADY_DATA = {
         "Recent memory has declined steadily over two years",
       ],
       answers: [2],
-      rationale: "Rapidly fluctuating attention and awareness are hallmarks of delirium. A change from the client’s usual state needs prompt evaluation.",
+      rationale:
+        "Rapidly fluctuating attention and awareness are hallmarks of delirium. A change from the client’s usual state needs prompt evaluation.",
       source: "BoardReady V1.3 original educational draft",
       topic: "Mental health and care planning concepts",
       context: "",
@@ -18317,7 +18507,8 @@ window.BOARDREADY_DATA = {
         "Feel more relaxed after being outdoors today",
       ],
       answers: [0],
-      rationale: "The duration and timing specify an observable action that the client and nurse can review together.",
+      rationale:
+        "The duration and timing specify an observable action that the client and nurse can review together.",
       source: "BoardReady V1.3 original educational draft",
       topic: "Mental health and care planning concepts",
       context: "",
@@ -20862,7 +21053,8 @@ window.BOARDREADY_DATA = {
         "The external indicator has changed to its expected color",
       ],
       answers: [1],
-      rationale: "Moisture can carry microorganisms through a wrapper. A damp pack cannot be relied on to maintain sterility.",
+      rationale:
+        "Moisture can carry microorganisms through a wrapper. A damp pack cannot be relied on to maintain sterility.",
       source: "BoardReady V1.4 original educational draft",
       context: "",
       kind: "authored",
@@ -21776,7 +21968,8 @@ window.BOARDREADY_DATA = {
         "A patient with asthma now speaking only one word per breath",
       ],
       answers: [3],
-      rationale: "The inability to speak in full sentences during an asthma exacerbation suggests severe respiratory distress. Airway and breathing take priority.",
+      rationale:
+        "The inability to speak in full sentences during an asthma exacerbation suggests severe respiratory distress. Airway and breathing take priority.",
       source: "BoardReady V1.4 original educational draft",
       context: "",
       kind: "authored",
@@ -36481,15 +36674,124 @@ window.BOARDREADY_DATA = {
     Q0744: ["NP5:358", "NP5:27", "NP5:28", "NP5:49"],
   },
   previousQuestions: {
-    Q0191: {"q": "The strongest predictor of suicide is:", "options": ["A previous suicide attempt", "Female sex", "Being married", "Young age alone"], "answers": [0], "rationale": "Ask directly about thoughts, plan and means."},
-    Q0336: {"q": "During a clinic visit, a pregnant woman is issued a specific tracking health record. According to standard community chart conventions, a Pink Card represents a:", "options": ["Malnourished child under 5", "Pregnant client record", "Tuberculosis directly observed therapy chart", "Senior citizen wellness booklet"], "answers": [1], "rationale": "Under standard public health facility conventions, maternal/prenatal files are color-coded as Pink Cards, while child health records are designated as Yellow Cards."},
-    Q0419: {"q": "The tool used to prioritize family health needs is:", "options": ["SOAP chart", "Family Nursing Problems Framework", "PRC Handbook", "Inventory Form"], "answers": [1], "rationale": "This framework helps nurses assess and rank health problems in families."},
-    Q0430: {"q": "First action in outbreak investigation is:", "options": ["Interview patients", "Determine existence of outbreak", "Media announcement", "Mass vaccination"], "answers": [1], "rationale": "Confirming that an outbreak exists is the first epidemiologic step."},
-    Q0454: {"q": "A mother asks how to tell if the newborn has an effective latch. Which finding supports effective feeding?", "options": ["Deep latch with audible swallowing and minimal nipple pain", "Persistent clicking and severe nipple pain", "Only the nipple in the mouth", "No swallowing throughout the feed"], "answers": [0], "rationale": "Deep attachment and audible swallowing suggest effective milk transfer."},
-    V13Q0096: {"q": "Two patients need help at the same time: one has a new breathing problem, the other requests routine linens. Which patient requires first assessment?", "options": ["Whichever patient was admitted first", "The patient closest to the desk regardless of symptoms", "The patient with new breathing difficulty", "The patient requesting linens"], "answers": [2], "rationale": "Potential airway or breathing compromise takes priority over routine comfort needs."},
-    V13Q0146: {"q": "A client suddenly develops fluctuating attention and disorientation during an acute illness. Which pattern is most concerning for delirium?", "options": ["Stable lifelong personality traits", "A consistent preference for solitude", "Acute onset with fluctuating attention", "Gradual change over years without altered attention"], "answers": [2], "rationale": "Delirium often involves acute onset, fluctuation and impaired attention."},
-    V13Q0148: {"q": "A client identifies walking as a coping strategy and agrees to a realistic plan. Which outcome is most measurable?", "options": ["The client will identify and use one agreed coping strategy today", "The client will never experience stress again", "The nurse will understand the client's personality", "The client will be happier someday"], "answers": [0], "rationale": "A measurable outcome specifies an observable behavior and timeframe."},
-    V14Q0025: {"q": "A sterile package is found wet before a dressing change. What should the nurse do?", "options": ["Dry the outside and proceed", "Replace it with an intact dry sterile package", "Place it under the sterile field to hide moisture", "Use it only for the final dressing layer"], "answers": [1], "rationale": "Moisture compromises the integrity of sterile packaging; use a replacement."},
-    V14Q0063: {"q": "A patient reports new breathing difficulty while another stable patient requests help choosing a meal. Which action is the priority?", "options": ["Complete meal selection first", "Document meal preferences before assessing either patient", "Ask both patients to wait until scheduled rounds", "Assess and respond to the breathing difficulty"], "answers": [3], "rationale": "New breathing difficulty represents a potentially urgent physiologic problem and takes precedence over routine preferences."},
+    Q0191: {
+      q: "The strongest predictor of suicide is:",
+      options: [
+        "A previous suicide attempt",
+        "Female sex",
+        "Being married",
+        "Young age alone",
+      ],
+      answers: [0],
+      rationale: "Ask directly about thoughts, plan and means.",
+    },
+    Q0336: {
+      q: "During a clinic visit, a pregnant woman is issued a specific tracking health record. According to standard community chart conventions, a Pink Card represents a:",
+      options: [
+        "Malnourished child under 5",
+        "Pregnant client record",
+        "Tuberculosis directly observed therapy chart",
+        "Senior citizen wellness booklet",
+      ],
+      answers: [1],
+      rationale:
+        "Under standard public health facility conventions, maternal/prenatal files are color-coded as Pink Cards, while child health records are designated as Yellow Cards.",
+    },
+    Q0419: {
+      q: "The tool used to prioritize family health needs is:",
+      options: [
+        "SOAP chart",
+        "Family Nursing Problems Framework",
+        "PRC Handbook",
+        "Inventory Form",
+      ],
+      answers: [1],
+      rationale:
+        "This framework helps nurses assess and rank health problems in families.",
+    },
+    Q0430: {
+      q: "First action in outbreak investigation is:",
+      options: [
+        "Interview patients",
+        "Determine existence of outbreak",
+        "Media announcement",
+        "Mass vaccination",
+      ],
+      answers: [1],
+      rationale:
+        "Confirming that an outbreak exists is the first epidemiologic step.",
+    },
+    Q0454: {
+      q: "A mother asks how to tell if the newborn has an effective latch. Which finding supports effective feeding?",
+      options: [
+        "Deep latch with audible swallowing and minimal nipple pain",
+        "Persistent clicking and severe nipple pain",
+        "Only the nipple in the mouth",
+        "No swallowing throughout the feed",
+      ],
+      answers: [0],
+      rationale:
+        "Deep attachment and audible swallowing suggest effective milk transfer.",
+    },
+    V13Q0096: {
+      q: "Two patients need help at the same time: one has a new breathing problem, the other requests routine linens. Which patient requires first assessment?",
+      options: [
+        "Whichever patient was admitted first",
+        "The patient closest to the desk regardless of symptoms",
+        "The patient with new breathing difficulty",
+        "The patient requesting linens",
+      ],
+      answers: [2],
+      rationale:
+        "Potential airway or breathing compromise takes priority over routine comfort needs.",
+    },
+    V13Q0146: {
+      q: "A client suddenly develops fluctuating attention and disorientation during an acute illness. Which pattern is most concerning for delirium?",
+      options: [
+        "Stable lifelong personality traits",
+        "A consistent preference for solitude",
+        "Acute onset with fluctuating attention",
+        "Gradual change over years without altered attention",
+      ],
+      answers: [2],
+      rationale:
+        "Delirium often involves acute onset, fluctuation and impaired attention.",
+    },
+    V13Q0148: {
+      q: "A client identifies walking as a coping strategy and agrees to a realistic plan. Which outcome is most measurable?",
+      options: [
+        "The client will identify and use one agreed coping strategy today",
+        "The client will never experience stress again",
+        "The nurse will understand the client's personality",
+        "The client will be happier someday",
+      ],
+      answers: [0],
+      rationale:
+        "A measurable outcome specifies an observable behavior and timeframe.",
+    },
+    V14Q0025: {
+      q: "A sterile package is found wet before a dressing change. What should the nurse do?",
+      options: [
+        "Dry the outside and proceed",
+        "Replace it with an intact dry sterile package",
+        "Place it under the sterile field to hide moisture",
+        "Use it only for the final dressing layer",
+      ],
+      answers: [1],
+      rationale:
+        "Moisture compromises the integrity of sterile packaging; use a replacement.",
+    },
+    V14Q0063: {
+      q: "A patient reports new breathing difficulty while another stable patient requests help choosing a meal. Which action is the priority?",
+      options: [
+        "Complete meal selection first",
+        "Document meal preferences before assessing either patient",
+        "Ask both patients to wait until scheduled rounds",
+        "Assess and respond to the breathing difficulty",
+      ],
+      answers: [3],
+      rationale:
+        "New breathing difficulty represents a potentially urgent physiologic problem and takes precedence over routine preferences.",
+    },
   },
 };

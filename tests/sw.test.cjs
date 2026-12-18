@@ -95,7 +95,7 @@ async function ready(e) {
   online = false;
   assert(
     (await (await event(a, "fetch", { request: req(scope) })).text()).includes(
-      "BoardReady",
+      "NurseLyt",
     ),
   );
   assert(
@@ -109,7 +109,7 @@ async function ready(e) {
   const deepLink = { ...req(scope), url: scope + "index.html?from=home" };
   assert.match(
     await (await event(a, "fetch", { request: deepLink })).text(),
-    /BoardReady/,
+    /NurseLyt/,
   );
   for (const request of [
     req(scope + "other.js"),

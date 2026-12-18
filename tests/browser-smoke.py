@@ -44,6 +44,9 @@ def run_suite(browser, url, root, in_memory):
         context = browser.new_context(viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
+            page.set_default_timeout(5000)
+            errors = []
+            page.on("pageerror", lambda exc: errors.append(str(exc)))
             page.on("dialog", lambda dialog: dialog.accept())
             if in_memory:
                 html = (root / "index.html").read_text()
@@ -61,12 +64,18 @@ def run_suite(browser, url, root, in_memory):
                   window.BRStorage = {initial:{}, available:true, save:()=>true,
                     requestPersistence:async()=>false, flush:async()=>true};
                 }""")
-                for path in ("data/content.js", "js/app.js"):
+                for path in (
+                    "data/content.js",
+                    "data/topics.js",
+                    "js/search.js",
+                    "js/app.js",
+                ):
                     page.add_script_tag(content=(root / path).read_text())
             else:
                 wait_app(page, url)
-            require(page.evaluate("window.BRAppRelease") == "1.4.11", "Wrong release")
+            require(page.evaluate("window.BRAppRelease") == "2.0.1", "Wrong release")
             test(context, page)
+            require(not errors, str(errors))
             results.append((name, "PASS", ""))
         except Exception as error:
             results.append((name, "FAIL", str(error)))
@@ -86,17 +95,36 @@ def run_suite(browser, url, root, in_memory):
           complete();
         }""")
         attempt = a.evaluate("state.history[0].id")
-        a.wait_for_function("JSON.parse(localStorage.getItem('boardready2027-v1') || '{}').history?.length > 0")
+        a.wait_for_function(
+            "JSON.parse(localStorage.getItem('boardready2027-v1') || '{}').history?.length > 0"
+        )
         # The older window attempts to write after the first window saved.
         b.evaluate("async () => {toggleBookmark(BANK[0].id); await BRStorage.flush();}")
         b.wait_for_selector("#storage-conflict[open]")
         b.reload()
         b.wait_for_function("!!window.BRAppRelease")
-        require(b.evaluate("id => state.history.some(r => r.id === id)", attempt), "BR-01: completed attempt was lost")
+        require(
+            b.evaluate("id => state.history.some(r => r.id === id)", attempt),
+            "BR-01: completed attempt was lost",
+        )
 
     def safe_pools(_context, page):
-        for mode in ("exact", "rnsource", "subject", "full", "mockfull", "custom", "rn85", "rn150", "drill", "smart", "quick", "due"):
-            data = page.evaluate("""mode => {
+        for mode in (
+            "exact",
+            "rnsource",
+            "subject",
+            "full",
+            "mockfull",
+            "custom",
+            "rn85",
+            "rn150",
+            "drill",
+            "smart",
+            "quick",
+            "due",
+        ):
+            data = page.evaluate(
+                """mode => {
               state.session = null;
               const ids = mode === 'drill' || mode === 'smart' || mode === 'quick' || mode === 'due'
                 ? BANK.filter(q => q.warning).slice(0, 10).map(q => q.id) : null;
@@ -108,11 +136,27 @@ def run_suite(browser, url, root, in_memory):
                 count: s.sections.flatMap(x => x.items).length,
                 flaggedScored: s.sections.flatMap(x => x.items).filter(i => !i.unscored && map.get(i.id)?.warning).map(i => i.id),
               } : { count: 0, flaggedScored: [] };
-            }""", mode)
-            require(not data["flaggedScored"], f"BR-05: {mode} scores flagged questions: {data['flaggedScored']}")
-            expected = {"exact":80, "rnsource":0, "subject":100, "full":500,
-                        "mockfull":500, "custom":25, "rn85":85, "rn150":150,
-                        "drill":0, "smart":0, "quick":0, "due":0}
+            }""",
+                mode,
+            )
+            require(
+                not data["flaggedScored"],
+                f"BR-05: {mode} scores flagged questions: {data['flaggedScored']}",
+            )
+            expected = {
+                "exact": 80,
+                "rnsource": 0,
+                "subject": 100,
+                "full": 500,
+                "mockfull": 500,
+                "custom": 25,
+                "rn85": 85,
+                "rn150": 150,
+                "drill": 0,
+                "smart": 0,
+                "quick": 0,
+                "due": 0,
+            }
             require(data["count"] == expected[mode], f"Wrong {mode} item count: {data}")
 
     def shuffle(_context, page):
@@ -127,15 +171,29 @@ def run_suite(browser, url, root, in_memory):
     def filters(_context, page):
         page.evaluate("go('bank')")
         page.locator("#banksearch").fill("__boardready_no_match_8b1b2__")
-        require("0" in page.locator("#bankcount").inner_text(), "BR-13: no zero-result count")
+        require(
+            "0" in page.locator("#bankcount").inner_text(),
+            "BR-13: no zero-result count",
+        )
         start = page.get_by_role("button", name="Start practice", exact=True)
-        require(start.count() == 0 or start.is_disabled(), "BR-13: empty pool can still start practice")
+        require(
+            start.count() == 0 or start.is_disabled(),
+            "BR-13: empty pool can still start practice",
+        )
         clear = page.get_by_role("button", name="Clear filters", exact=False).first
         require(clear.is_visible(), "BR-13: no clear-filters action")
         clear.click()
-        require(page.locator("#banksearch").input_value() == "", "BR-13: search was not cleared")
-        options = page.locator("#app select option").evaluate_all("els => els.map(e => ({value:e.value, text:e.textContent, disabled:e.disabled}))")
-        require(any(x["disabled"] for x in options), "BR-13: no unavailable options disabled (use a baseline with at least one empty category)")
+        require(
+            page.locator("#banksearch").input_value() == "",
+            "BR-13: search was not cleared",
+        )
+        options = page.locator("#app select option").evaluate_all(
+            "els => els.map(e => ({value:e.value, text:e.textContent, disabled:e.disabled}))"
+        )
+        require(
+            any(x["disabled"] for x in options),
+            "BR-13: no unavailable options disabled (use a baseline with at least one empty category)",
+        )
 
     def exam_accessibility(_context, page):
         page.evaluate("""() => {
@@ -145,56 +203,117 @@ def run_suite(browser, url, root, in_memory):
           choose(q.answers[0]);
           flag();
         }""")
-        labels = page.locator(".palette button").evaluate_all("els => els.map(e => e.getAttribute('aria-label') || '')")
-        require(any("answered" in x.lower() and "flagged" in x.lower() for x in labels), "BR-14: palette does not expose answered and flagged state")
+        labels = page.locator(".palette button").evaluate_all(
+            "els => els.map(e => e.getAttribute('aria-label') || '')"
+        )
+        require(
+            any("answered" in x.lower() and "flagged" in x.lower() for x in labels),
+            "BR-14: palette does not expose answered and flagged state",
+        )
         # Either a semantic fieldset or a labelled ARIA group is acceptable.
-        grouped = page.locator(".option").first.evaluate("e => !!e.closest('fieldset, [role=group], [role=radiogroup]')")
+        grouped = page.locator(".option").first.evaluate(
+            "e => !!e.closest('fieldset, [role=group], [role=radiogroup]')"
+        )
         require(grouped, "BR-14: answer choices have no semantic group")
-        require(page.locator("#dlg").get_attribute("aria-labelledby") == "active-dialog-title", "Dialog label missing")
+        require(
+            page.locator("#dlg").get_attribute("aria-labelledby")
+            == "active-dialog-title",
+            "Dialog label missing",
+        )
         page.evaluate("checkAnswer(); complete()")
         require(page.locator("#resultitems").count() == 1, "Missing result screen")
-        require(page.evaluate("state.history[0].total === 1 && state.history[0].right === 1"), "Scoring regression")
+        require(
+            page.evaluate(
+                "state.history[0].total === 1 && state.history[0].right === 1"
+            ),
+            "Scoring regression",
+        )
 
     def layout(_context, page):
         page.evaluate("state.preferences.text='extra'; applyPreferences()")
         presets = page.evaluate("PRESETS.map(p => p.id)")
         require(len(presets) == 7, "Theme preset count changed")
-        for width, height in ((320, 568), (390, 844), (768, 1024), (1024, 768), (1440, 900)):
+        for width, height in (
+            (320, 568),
+            (390, 844),
+            (768, 1024),
+            (1024, 768),
+            (1440, 900),
+        ):
             page.set_viewport_size({"width": width, "height": height})
             for preset in presets:
                 for theme in ("light", "dark"):
-                    page.evaluate("""([preset,theme]) => {
+                    page.evaluate(
+                        """([preset,theme]) => {
                       state.preferences.preset=preset;
                       state.preferences.theme=theme;
                       applyPreferences(); go('settings');
-                    }""", [preset, theme])
-                    require(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"Overflow: {width} {preset} {theme}")
+                    }""",
+                        [preset, theme],
+                    )
+                    require(
+                        page.evaluate(
+                            "document.documentElement.scrollWidth <= innerWidth + 1"
+                        ),
+                        f"Overflow: {width} {preset} {theme}",
+                    )
             page.evaluate("go('notes')")
-            targets = page.locator("#notelist summary").evaluate_all("els => els.map(e => e.getBoundingClientRect().height)")
+            targets = page.locator("#notelist summary").evaluate_all(
+                "els => els.map(e => e.getBoundingClientRect().height)"
+            )
             require(bool(targets), "No study notes rendered")
-            require(min(targets) >= 44, f"BR-14: study note tap target under 44px at {width}px")
+            require(
+                min(targets) >= 44,
+                f"BR-14: study note tap target under 44px at {width}px",
+            )
             page.evaluate("openBank()")
-            require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), f"Library overflow at {width}")
-        normal = page.evaluate("state.preferences.text='normal';applyPreferences();parseFloat(getComputedStyle(document.querySelector('.source')).fontSize)")
-        large = page.evaluate("state.preferences.text='extra';applyPreferences();parseFloat(getComputedStyle(document.querySelector('.source')).fontSize)")
+            require(
+                page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),
+                f"Library overflow at {width}",
+            )
+        normal = page.evaluate(
+            "state.preferences.text='normal';applyPreferences();parseFloat(getComputedStyle(document.querySelector('.source')).fontSize)"
+        )
+        large = page.evaluate(
+            "state.preferences.text='extra';applyPreferences();parseFloat(getComputedStyle(document.querySelector('.source')).fontSize)"
+        )
         require(large > normal, "Secondary text did not scale")
 
     def backup(_context, page):
         page.evaluate("go('settings')")
-        require("Not recorded" in page.locator("#backup-status").inner_text(), "Backup age missing")
+        require(
+            "Not recorded" in page.locator("#backup-status").inner_text(),
+            "Backup age missing",
+        )
         with page.expect_download() as download:
             page.get_by_role("button", name="Download backup").click()
-        require(download.value.suggested_filename.endswith("Progress.json"), "Wrong backup filename")
-        require("0 days ago" in page.locator("#backup-status").inner_text(), "Backup date not updated")
+        require(
+            download.value.suggested_filename.endswith("Progress.json"),
+            "Wrong backup filename",
+        )
+        require(
+            "0 days ago" in page.locator("#backup-status").inner_text(),
+            "Backup date not updated",
+        )
 
     def concurrent_windows(context, first):
         second = context.new_page()
         wait_app(second, url)
-        first.evaluate("() => {setTimeout(()=>BRStorage.save({history:[{id:'A'}]}),1000)}")
-        second.evaluate("() => {setTimeout(()=>BRStorage.save({history:[{id:'B'}]}),1000)}")
+        first.evaluate(
+            "() => {setTimeout(()=>BRStorage.save({history:[{id:'A'}]}),1000)}"
+        )
+        second.evaluate(
+            "() => {setTimeout(()=>BRStorage.save({history:[{id:'B'}]}),1000)}"
+        )
         first.wait_for_timeout(1800)
-        require(first.evaluate("BRStorage.conflicted") != second.evaluate("BRStorage.conflicted"), "Expected one conflict")
-        durable = first.evaluate("JSON.parse(localStorage.getItem('boardready2027-v1')).history[0].id")
+        require(
+            first.evaluate("BRStorage.conflicted")
+            != second.evaluate("BRStorage.conflicted"),
+            "Expected one conflict",
+        )
+        durable = first.evaluate(
+            "JSON.parse(localStorage.getItem('boardready2027-v1')).history[0].id"
+        )
         require(durable in ("A", "B"), "No committed snapshot")
         winner = first if durable == "A" else second
         require(not winner.evaluate("BRStorage.conflicted"), "Winning snapshot lost")
@@ -205,9 +324,155 @@ def run_suite(browser, url, root, in_memory):
         try:
             page.reload(wait_until="load", timeout=15000)
             page.wait_for_function("!!window.BRAppRelease", timeout=15000)
-            require(page.evaluate("BANK.length") == 1096, "Offline question bank count changed")
+            require(
+                page.evaluate("BANK.length") == 1096,
+                "Offline question bank count changed",
+            )
         finally:
             context.set_offline(False)
+
+    def library_layout(_context, page):
+        page.evaluate("go('review')")
+        page.get_by_role("button", name="Browse topics", exact=True).click()
+        cards = page.locator("#topiclist .topiccard")
+        require(
+            cards.count() == 24
+            and page.locator("#topiccount").inner_text() == "626 topics",
+            "Wrong library size",
+        )
+        for width in [320, 375, 390, 430, 600, 748, 768, 820, 860, 1024, 1280, 1440]:
+            page.set_viewport_size({"width": width, "height": 820})
+            problems = page.evaluate("""() => {
+              const failures = [];
+              for(const text of ['normal','extra']){
+                for(const preset of PRESETS){
+                  for (const theme of ['light','dark']) {
+                    Object.assign(state.preferences,{text,preset:preset.id,theme});
+                    applyPreferences();
+                    const list=document.querySelector('#topiclist');
+                    const box=list.getBoundingClientRect();
+                    const cards=[...list.querySelectorAll('.topiccard')];
+                    const first=cards[0].getBoundingClientRect();
+                    const next=cards[1].getBoundingClientRect();
+                    const last=cards[2].getBoundingClientRect();
+                    const wide=innerWidth>=860;
+                    const uneven=cards.some(c=>Math.abs(c.getBoundingClientRect().width-first.width)>1 || c.scrollWidth > c.clientWidth+1 || c.getBoundingClientRect().height<44);
+                    if(uneven || document.documentElement.scrollWidth>innerWidth+1 ||
+                       Math.abs(box.left-first.left)>1 || Math.abs(box.right-next.right)>1 ||
+                       (wide ? next.left-first.right<9 || last.top-first.bottom<8 : next.top-first.bottom<8))
+                        failures.push([text,preset.id,theme]);
+                  }
+                }
+              }
+              return failures;
+            }""")
+            require(not problems, f"Layout problems at {width}px: {problems}")
+        page.set_viewport_size({"width": 320, "height": 640})
+        page.evaluate("topicview.page=26;renderTopics()")
+        require(
+            cards.count() == 2
+            and page.get_by_role("button", name="Next", exact=True).is_disabled(),
+            "Last page",
+        )
+        page.get_by_role("button", name="Previous", exact=True).click()
+        require(cards.count() == 24 and page.evaluate("topicview.page===25"), "Paging")
+        page.locator("#topics-letter").select_option("T")
+        require(
+            page.evaluate(
+                "topicview.page===0 && [...document.querySelectorAll('.topic-copy strong')].every(e=>e.textContent.startsWith('T'))"
+            ),
+            "Letter filter",
+        )
+        page.locator("#clear-topics").click()
+        page.locator("#topics-status").select_option("tracker")
+        require(page.locator("#topiccount").inner_text() == "479 topics", "Tracker")
+        page.locator("#topicsearch").fill("xyzzyxyzzy")
+        require(
+            cards.count() == 0 and page.locator(".topic-empty").is_visible(),
+            "No results state",
+        )
+        page.locator("#clear-topics").click()
+        require(cards.count() == 24, "Clear filters")
+        page.locator("#topicsearch").fill("heart failure")
+        page.locator("#topics-np").select_option("NP3")
+        cards.first.click()
+        require(
+            page.locator(".topic-reader h1").inner_text() == "Heart Failure",
+            "Exact title rank",
+        )
+        require(page.locator(".master-control").count() == 2, "Two linked notes")
+        require(
+            page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),
+            "Reader overflow",
+        )
+        page.locator(".master-control input").first.check()
+        page.locator(".library-back").click()
+        require(
+            page.locator("#topicsearch").input_value() == "heart failure"
+            and page.locator("#topics-np").input_value() == "NP3",
+            "Lost result context",
+        )
+        require("1 mastered" in cards.first.inner_text(), "Partial mastery")
+        cards.first.click()
+        page.locator(".master-control input").last.check()
+        page.locator(".library-back").click()
+        page.locator("#topics-status").select_option("done")
+        require(
+            cards.count() == 1 and page.locator(".topic-complete").is_visible(),
+            "Mastery filter",
+        )
+        page.locator("#clear-topics").click()
+        page.locator("#topicsearch").fill("acute phase management")
+        cards.first.click()
+        require(
+            "Diverticulitis" in page.locator(".topic-reader h1").inner_text(),
+            "Unlinked tracker entry",
+        )
+
+    def library_saved(context, page):
+        page.evaluate("go('topics')")
+        page.locator("#topicsearch").fill("HTN")
+        page.locator(".topiccard").first.click()
+        require(
+            page.locator(".topic-reader h1").inner_text() == "Hypertension",
+            "HTN result",
+        )
+        page.locator(".master-control input").first.check()
+        page.evaluate("BRStorage.flush()")
+        page.wait_for_function("!!navigator.serviceWorker.controller", timeout=30000)
+        context.set_offline(True)
+        page.reload()
+        page.wait_for_function("!!window.BRAppRelease")
+        page.evaluate("go('topics')")
+        page.locator("#topics-status").select_option("done")
+        require(
+            "Hypertension" in page.locator(".topiccard").first.inner_text(),
+            "Offline saved note",
+        )
+        page.locator("#clear-topics").click()
+        page.locator("#topicsearch").fill("D.K.A.")
+        require(
+            "Diabetic Ketoacidosis" in page.locator(".topiccard").first.inner_text(),
+            "Offline search",
+        )
+        page.locator("#clear-topics").click()
+        page.evaluate("view.kind='missed';view.difficulty='hard'")
+        page.locator("#topicsearch").fill("Hypertension")
+        page.locator(".topiccard").first.click()
+        page.get_by_role("button", name="Practice this topic").click()
+        require(
+            page.evaluate(
+                "filtered().some(x=>!x.warning) && view.kind==='all' && view.difficulty==='all'"
+            ),
+            "Stale drill filter",
+        )
+        context.set_offline(False)
+
+    run(
+        "Topic library layout, paging, filters, shared notes and mastery",
+        library_layout,
+    )
+    run("Offline search, retained mastery and related practice", library_saved, True)
 
     run("BR-01 real-browser stale window", stale_window, True)
     run("BR-01 concurrent-window save", concurrent_windows, True)
@@ -224,8 +489,14 @@ def run_suite(browser, url, root, in_memory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path, nargs="?", default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--in-memory", action="store_true", help="Run DOM tests without a hosted origin; skip real storage and service worker tests")
+    parser.add_argument(
+        "root", type=Path, nargs="?", default=Path(__file__).resolve().parents[1]
+    )
+    parser.add_argument(
+        "--in-memory",
+        action="store_true",
+        help="Run DOM tests without a hosted origin; skip real storage and service worker tests",
+    )
     args = parser.parse_args()
     root = args.root.resolve()
     require((root / "index.html").is_file(), "Project root must contain index.html")

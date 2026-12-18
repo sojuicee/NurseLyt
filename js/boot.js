@@ -13,7 +13,13 @@
   function fail() {
     if (window.BRStartFailure) window.BRStartFailure();
   }
-  if (!window.BOARDREADY_DATA || !window.BRStorage || !window.BRStorage.ready) {
+  if (
+    !window.NURSELYT_TOPICS?.length ||
+    !window.NurseSearch?.rank ||
+    !window.BOARDREADY_DATA ||
+    !window.BRStorage ||
+    !window.BRStorage.ready
+  ) {
     fail();
     return;
   }
@@ -22,7 +28,7 @@
       return loadScript("./js/app.js");
     })
     .then(function () {
-      if (window.BRAppRelease !== "1.4.11")
+      if (window.BRAppRelease !== "2.0.1")
         throw Error("Incomplete application startup");
       return loadScript("./js/pwa.js")
         .then(function () {
@@ -33,7 +39,7 @@
           el.className = "notice";
           el.setAttribute("role", "status");
           el.textContent =
-            "Offline access could not be prepared. You can study online. Reopen BoardReady when connected to retry.";
+            "Offline access could not be prepared. You can study online. Reopen NurseLyt when connected to retry.";
           document.body.insertBefore(el, document.getElementById("app"));
         });
     })

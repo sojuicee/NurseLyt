@@ -1,53 +1,33 @@
-# BoardReady Reviewer V1.4.11
+# NurseLyt Reviewer v2.0.1
 
-Offline-first nursing study tool for PNLE, NCLEX and mock board preparation. Version 1.4.11 protects saved progress, excludes flagged content from scores, improves practice filters and accessibility, and adds backup reminders. The V1.4.10 study data and historical-answer handling are preserved.
+This is the deployable topic library update for the supplied NurseLyt v2.0.0 project. From **Study notes**, choose **Browse topics**. The 626 library entries point to 635 original notes. The question bank retains 1,096 questions, including 41 reference-only items. The 37 external practice sets need a connection.
 
-## Start locally
+- [Update your existing project on macOS](docs/UPDATE_EXISTING.md)
+- [Deploy to a static host](docs/DEPLOYMENT_GUIDE.md)
+- [Student guide](docs/USER_GUIDE.md)
+- [Changes](docs/CHANGELOG.md), [QA report](docs/QA_REPORT.md) and [historical audit](docs/AUDIT_TRACKER.md)
 
-From the project root, run `npm run serve` and visit http://localhost:8000/. Python 3 is needed for this development server. Node.js and npm are only needed for developer tools, not for students using the hosted app.
+## Local preview
 
-## Update and deploy
-
-1. Review and format the source files. Use two spaces and LF line endings.
-2. Run `npm run release` to generate matching hashes and execute all validation tests. No npm install is required.
-3. Run `git add .` and `git --no-pager diff --cached --stat` to review changes.
-4. Commit and push only if tests pass. Check the GitHub Pages deployment and test on real devices.
-
-See [update instructions](docs/UPDATE_EXISTING.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), [student guide](docs/USER_GUIDE.md), [changelog](docs/CHANGELOG.md) and [QA report](docs/QA_REPORT.md).
-
-## Automated checks
-
-`npm test` runs release validation, service-worker simulation, content lint and 22 Node application/storage tests. No npm install is required. `npm run release` regenerates the hashes and runs the tests after deliberate source changes. The existing Prettier configuration is retained; format before running the release command, not after.
-
-Optional browser tests (development-only):
+Use Node.js 22 or 24 for release checks and Python 3 for the preview. There are no runtime package dependencies. In the project folder run
 
 ```sh
-python3 -m pip install playwright
-python3 -m playwright install chromium
-npm run test:browser
+npm test
+npm run serve
 ```
 
-For environments that block localhost, `python3 tests/browser-smoke.py --in-memory` checks the rendered interface but skips real storage and service-worker tests. See [QA results](docs/QA_REPORT.md), [audit tracker](docs/AUDIT_TRACKER.md) and [independent audit](docs/INDEPENDENT_AUDIT.html).
+Open http://127.0.0.1:8000/ and stop the server with Control+C. Use a normal browser. Opening the HTML in a file viewer can disable features.
 
-## Project map
+## Maintenance
 
-| Path | Purpose |
-|---|---|
-| `index.html` | HTML application shell |
-| `css/styles.css` | Styles, themes and responsive layouts |
-| `js/app.js` | Study interface, examinations and smart learning |
-| `js/boot.js` | Application startup |
-| `js/pwa.js` | Install and offline status |
-| `js/storage.js` | Local progress and IndexedDB mirror |
-| `data/content.js` | 1,096 questions, 635 study topics, 37 online sets |
-| `assets/icons/` | App icons |
-| `manifest.webmanifest`, `sw.js` | PWA metadata and service worker |
-| `scripts/` | Developer build tools |
-| `tests/` | Automated validation |
-| `docs/` | Release documentation |
+The UI and topic reader are in `js/app.js` and `css/styles.css`. Local search runs in `js/search.js`. The scripts `js/boot.js`, `js/storage.js`, `js/pwa.js` and `sw.js` handle startup, saved progress and offline installation.
 
-If you format files manually, run `npm run release` again before committing. Increment the release identifier for changes to worker logic and update the app, boot and footer version strings consistently. The cache revision additionally changes when cached asset bytes change.
+`data/content.js` contains the question bank, notes, revision maps and online catalog. `data/tracker-topics.json` holds checklist titles. Only after changing those inputs should you regenerate `data/topics.js` with `node scripts/build-topics.cjs`. Review the diff for changes to IDs and counts. The compatibility keys and service worker prefix retain the historical BoardReady name.
+
+Format changes before running `npm run release`. That command refreshes the worker integrity table and runs the release checks. Use `npm test` to verify existing hashes without changing them. For browser tests see the QA report.
 
 ## Limits
 
-This is a static application, not a cloud service. Browser storage may be cleared or evicted. Keep a backup and use the same hosted address to preserve local progress. Clinical accuracy and third-party redistribution permissions require independent review before public distribution. Real iPhone, iPad and Android tests remain necessary.
+This is an independent study tool. Review educational accuracy and permissions for third-party material before public redistribution. Progress stays in the browser. Save a backup before changing browsers, devices or hosting addresses.
+
+Created by @joshoucreates\_ · NurseLyt Reviewer · 2026–2027

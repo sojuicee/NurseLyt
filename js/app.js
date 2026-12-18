@@ -22,8 +22,8 @@ function openDialog() {
   dlg.showModal();
 }
 const BASE = window.BOARDREADY_DATA
-  ? window.BOARDREADY_DATA.bankdata
-  : JSON.parse($("#bankdata").textContent),
+    ? window.BOARDREADY_DATA.bankdata
+    : JSON.parse($("#bankdata").textContent),
   NOTES = window.BOARDREADY_DATA
     ? window.BOARDREADY_DATA.notesdata
     : JSON.parse($("#notesdata").textContent),
@@ -338,7 +338,8 @@ let page = "home",
   catsearch = "";
 function showStorageConflict() {
   clearInterval(timer);
-  if (typeof document.createElement !== "function" || $("#storage-conflict")) return;
+  if (typeof document.createElement !== "function" || $("#storage-conflict"))
+    return;
   if (dlg.open) dlg.close();
   const panel = document.createElement("dialog");
   panel.id = "storage-conflict";
@@ -346,8 +347,8 @@ function showStorageConflict() {
   panel.innerHTML = `<h2 id="storage-conflict-title">Progress updated in another window</h2>
     <p>To protect your newer saved progress, saving is paused in this window. Reload to continue with the latest saved progress.</p>
     <p>Any changes made only in this window may not have been saved. You can download a separate copy before reloading. Restoring that copy later would replace your saved progress.</p>
-    <div class="flex"><button class="btn" onclick="location.reload()">Reload BoardReady</button>
-    <button class="btn secondary" onclick="downloadJSON('BoardReady-unsaved-copy.json', state)">Download unsaved copy</button></div>`;
+    <div class="flex"><button class="btn" onclick="location.reload()">Reload NurseLyt</button>
+    <button class="btn secondary" onclick="downloadJSON('NurseLyt-unsaved-copy.json', state)">Download unsaved copy</button></div>`;
   document.body.appendChild(panel);
   panel.addEventListener("cancel", (event) => event.preventDefault());
   if (typeof panel.showModal === "function") panel.showModal();
@@ -384,15 +385,22 @@ async function saveAndExit() {
 function updateSaveNotice() {
   const indicator = $("#save-state");
   if (indicator) {
-    indicator.textContent = window.BRStorage?.pending ? "Saving changes…" : persist ? "Changes saved on this device." : "Progress may not be saved.";
+    indicator.textContent = window.BRStorage?.pending
+      ? "Saving changes…"
+      : persist
+        ? "Changes saved on this device."
+        : "Progress may not be saved.";
   }
   const notice = $("#save-notice");
-  if (persist || !["home", "history", "exam", "settings", "result"].includes(page)) {
+  if (
+    persist ||
+    !["home", "history", "exam", "settings", "result"].includes(page)
+  ) {
     notice?.remove();
   } else if (!notice) {
     app.insertAdjacentHTML(
       "afterbegin",
-      '<div id="save-notice" class="notice" role="status"><b>Progress may not be saved:</b> Keep BoardReady open to retain your current session. Back up your progress in Settings if this viewer supports downloads.</div>',
+      '<div id="save-notice" class="notice" role="status"><b>Progress may not be saved:</b> Keep NurseLyt open to retain your current session. Back up your progress in Settings if this viewer supports downloads.</div>',
     );
   }
 }
@@ -442,7 +450,8 @@ function paint(html) {
   document.querySelectorAll("nav button").forEach((b) => {
     const active =
       b.dataset.page === page ||
-      (b.dataset.page === "review" && ["notes", "catalog"].includes(page)) ||
+      (b.dataset.page === "review" &&
+        ["notes", "catalog", "topics", "topic"].includes(page)) ||
       (b.dataset.page === "practice" &&
         ["pnle", "nclex", "mock", "exam", "result"].includes(page));
     b.classList.toggle("active", active);
@@ -509,6 +518,8 @@ function go(p) {
       bank,
       history,
       notes,
+      topics: topicsPage,
+      topic: topicPage,
       catalog,
       exam,
       result,
@@ -595,8 +606,8 @@ function startSmart(type = "smart") {
       ? dueQuestions()
       : type === "quick"
         ? shuffle(
-          safeQuestions().filter((q) => !state.itemStats[q.id]?.attempts),
-        )
+            safeQuestions().filter((q) => !state.itemStats[q.id]?.attempts),
+          )
         : smartPool();
   if (type === "due" && !pool.length) {
     toast("No scheduled reviews are due today.");
@@ -669,7 +680,7 @@ function resetAppearance() {
 }
 function presetMarkup() {
   const current = presetOf(state.preferences.preset);
-  return `<fieldset class="presetfieldset"><legend>Color presets</legend><p class="helptext">Choose a color style you like. Your selection applies immediately and works with any appearance mode. The cards show light-mode previews.</p><div class="presetgrid">${PRESETS.map((p) => `<label class="preset-choice"><input type="radio" name="colorpreset" value="${p.id}" ${p.id === current.id ? "checked" : ""} onchange="setPref('preset',this.value)"><span class="preset-inner"><span class="preset-sample" aria-hidden="true" style="--sample-bg:${p.sample.bg};--sample-ink:${p.sample.ink};--sample-main:${p.sample.main};--sample-panel:${p.sample.panel}"><span class="preset-sample-head"><span class="preset-sample-mark">+</span>BoardReady</span><span class="preset-sample-content"><i></i><i></i><b></b></span></span><span class="preset-swatches" aria-hidden="true">${p.colors.map((c) => `<span style="background:${c}"></span>`).join("")}</span><span class="preset-label">${p.name}<span class="preset-selected" aria-hidden="true">✓</span></span><span class="preset-description">${p.description}</span></span></label>`).join("")}</div><div class="preset-footer"><p id="presetstatus" class="helptext" role="status">Selected: ${current.name}${persist ? "" : " (this session only)"}</p><button type="button" class="btn secondary" onclick="resetAppearance()">Reset appearance</button></div></fieldset><div class="appearance-preview" aria-hidden="true"><div><small>Live preview</small><b>Ready to study?</b><br><span class="tag">Study notes</span></div><span class="btn">Start practice</span></div>`;
+  return `<fieldset class="presetfieldset"><legend>Color presets</legend><p class="helptext">Choose a color style you like. Your selection applies immediately and works with any appearance mode. The cards show light-mode previews.</p><div class="presetgrid">${PRESETS.map((p) => `<label class="preset-choice"><input type="radio" name="colorpreset" value="${p.id}" ${p.id === current.id ? "checked" : ""} onchange="setPref('preset',this.value)"><span class="preset-inner"><span class="preset-sample" aria-hidden="true" style="--sample-bg:${p.sample.bg};--sample-ink:${p.sample.ink};--sample-main:${p.sample.main};--sample-panel:${p.sample.panel}"><span class="preset-sample-head"><span class="preset-sample-mark">+</span>NurseLyt</span><span class="preset-sample-content"><i></i><i></i><b></b></span></span><span class="preset-swatches" aria-hidden="true">${p.colors.map((c) => `<span style="background:${c}"></span>`).join("")}</span><span class="preset-label">${p.name}<span class="preset-selected" aria-hidden="true">✓</span></span><span class="preset-description">${p.description}</span></span></label>`).join("")}</div><div class="preset-footer"><p id="presetstatus" class="helptext" role="status">Selected: ${current.name}${persist ? "" : " (this session only)"}</p><button type="button" class="btn secondary" onclick="resetAppearance()">Reset appearance</button></div></fieldset><div class="appearance-preview" aria-hidden="true"><div><small>Live preview</small><b>Ready to study?</b><br><span class="tag">Study notes</span></div><span class="btn">Start practice</span></div>`;
 }
 
 function confidenceMarkup(it) {
@@ -711,7 +722,7 @@ function home() {
     last = state.history[0],
     answered = summary.reduce((sum, row) => sum + row.seen, 0);
   paint(
-    `<section class="hero"><div><div class="eyebrow">Nursing board preparation</div><h1>Study with purpose.</h1><p>Review nursing concepts, practice questions and prepare for PNLE, NCLEX and mock boards at your own pace.</p><div class="flex">${state.session ? btn("Continue saved session", "go('exam')") : btn("Start smart practice", "startSmart()")}${btn("Choose practice mode", "go('practice')", "secondary")}</div></div><aside>${goalMarkup()}<div class="between" style="margin-top:15px"><small>${streak()} day study streak</small><small>${due} due for review</small></div>${due ? btn("Review due questions", "startSmart('due')", "secondary") : ""}</aside></section><div class="stats"><div class="stat"><b>${formatCount(BANK.length)}</b><span>Practice questions</span></div><div class="stat"><b>${formatCount(NOTES.length)}</b><span>Study topics</span></div><div class="stat"><b>${last && last.total ? last.percent + "%" : "—"}</b><span>Last practice score</span></div></div><h2 class="section">What would you like to do?</h2><div class="homeactions">${tile("STUDY", "Study notes", "Read explanations and review nursing concepts by subject.", "Open study notes", "go('review')")}${tile("PRACTICE", "Quick practice", "Answer a short set of questions with explanations.", "Start quick practice", "startSmart('quick')")}${tile("EXAMS", "Mock boards & exams", "Choose PNLE, NCLEX or a focused mock board.", "Choose an exam", "go('practice')")}${tile("QUESTIONS", "Question library", "Search topics, find unanswered questions or review bookmarks.", "Browse questions", "openBank()")}</div><div class="card section"><h2>Continue learning</h2><p>${formatCount(answered)} of ${formatCount(BANK.length)} questions answered.</p><div class="progress"><i style="width:${pct(answered, BANK.length)}%"></i></div>${weak ? `<p><b>Suggested focus: ${esc(weak.np)} · ${esc(TITLES[weak.np])}</b><br><small>${weak.accuracy}% correct on latest answers (${weak.seen} questions answered).</small></p>` : '<p class="muted">Complete practice questions to get study recommendations.</p>'}<div class="flex">${btn("Practice unanswered", "openBank('unanswered')")}${btn("Review missed", "openBank('missed')", "secondary")}${btn("View progress", "go('history')", "secondary")}</div></div><p class="source section">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect.</p>`,
+    `<section class="hero"><div><div class="eyebrow">Nursing board preparation</div><h1>Study with purpose.</h1><p>Review nursing concepts, practice questions and prepare for PNLE, NCLEX and mock boards at your own pace.</p><div class="flex">${state.session ? btn("Continue saved session", "go('exam')") : btn("Start smart practice", "startSmart()")}${btn("Choose practice mode", "go('practice')", "secondary")}</div></div><aside>${goalMarkup()}<div class="between" style="margin-top:15px"><small>${streak()} day study streak</small><small>${due} due for review</small></div>${due ? btn("Review due questions", "startSmart('due')", "secondary") : ""}</aside></section><div class="stats"><div class="stat"><b>${formatCount(BANK.length)}</b><span>Practice questions</span></div><div class="stat"><b>${formatCount(NOTES.length)}</b><span>Study notes</span></div><div class="stat"><b>${last && last.total ? last.percent + "%" : "—"}</b><span>Last practice score</span></div></div><h2 class="section">What would you like to do?</h2><div class="homeactions">${tile("STUDY", "Study notes", "Read explanations and review nursing concepts by subject.", "Open study notes", "go('review')")}${tile("PRACTICE", "Quick practice", "Answer a short set of questions with explanations.", "Start quick practice", "startSmart('quick')")}${tile("EXAMS", "Mock boards & exams", "Choose PNLE, NCLEX or a focused mock board.", "Choose an exam", "go('practice')")}${tile("QUESTIONS", "Question library", "Search topics, find unanswered questions or review bookmarks.", "Browse questions", "openBank()")}</div><div class="card section"><h2>Continue learning</h2><p>${formatCount(answered)} of ${formatCount(BANK.length)} questions answered.</p><div class="progress"><i style="width:${pct(answered, BANK.length)}%"></i></div>${weak ? `<p><b>Suggested focus: ${esc(weak.np)} · ${esc(TITLES[weak.np])}</b><br><small>${weak.accuracy}% correct on latest answers (${weak.seen} questions answered).</small></p>` : '<p class="muted">Complete practice questions to get study recommendations.</p>'}<div class="flex">${btn("Practice unanswered", "openBank('unanswered')")}${btn("Review missed", "openBank('missed')", "secondary")}${btn("View progress", "go('history')", "secondary")}</div></div><p class="source section">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect.</p>`,
   );
 }
 function practice() {
@@ -723,7 +734,9 @@ const BACKUP_KEY = KEY + "-backup-at";
 function backupTimestamp() {
   try {
     const value = Number(localStorage.getItem(BACKUP_KEY));
-    return Number.isFinite(value) && value > 0 && value <= Date.now() ? value : 0;
+    return Number.isFinite(value) && value > 0 && value <= Date.now()
+      ? value
+      : 0;
   } catch (error) {
     return 0;
   }
@@ -731,7 +744,9 @@ function backupTimestamp() {
 function backupStatus() {
   const timestamp = backupTimestamp();
   const days = timestamp ? Math.floor((Date.now() - timestamp) / 86400000) : 0;
-  const label = timestamp ? new Date(timestamp).toLocaleDateString() : "Not recorded";
+  const label = timestamp
+    ? new Date(timestamp).toLocaleDateString()
+    : "Not recorded";
   const remind = state.history.length && (!timestamp || days >= 7);
   return `<p class="helptext"><b>Last backup requested:</b> ${esc(label)}${timestamp ? ` (${days} day${days === 1 ? "" : "s"} ago)` : ""}.</p>${remind ? '<p class="helptext">Keep a recent backup in case your device clears saved progress.</p>' : ""}`;
 }
@@ -745,7 +760,7 @@ function settings() {
       )
       .join("");
   paint(
-    `<h1>Settings</h1><p class="muted">Make BoardReady comfortable for your study routine.</p><div class="settingsgrid"><section class="card appearance-card"><h2>Appearance</h2><p class="helptext">Make the reviewer comfortable for your eyes.</p><div class="appearance-controls"><label class="settingrow">Mode<select id="appearancemode" aria-label="Appearance mode" onchange="setPref('theme',this.value)">${opts(
+    `<h1>Settings</h1><p class="muted">Make NurseLyt comfortable for your study routine.</p><div class="settingsgrid"><section class="card appearance-card"><h2>Appearance</h2><p class="helptext">Make the reviewer comfortable for your eyes.</p><div class="appearance-controls"><label class="settingrow">Mode<select id="appearancemode" aria-label="Appearance mode" onchange="setPref('theme',this.value)">${opts(
       [
         ["system", "Match device"],
         ["light", "Light"],
@@ -768,12 +783,12 @@ function settings() {
         [100, "100 questions"],
       ],
       p.goal,
-    )}</select></label><p class="helptext">Your goal counts answered questions in completed sessions.</p></section><section class="card reset-card"><h2>Reset study progress</h2><p>Start fresh by clearing your study history, bookmarks and saved session. Your study materials and appearance stay the same.</p>${btn("Reset all progress", "resetProgressDialog()", "reset-entry")}</section></div><div class="settings-column"><section class="card"><h2>Progress backup</h2><p>Save a backup before changing devices or clearing browser data. Restoring a backup replaces current progress.</p><div id="backup-status">${backupStatus()}</div><div class="flex">${btn("Download backup", "exportProgress()")}${btn("Restore backup", "restoreDialog()", "secondary")}</div><p class="helptext">${persist ? "Progress is saved on this device. Keep a backup for safekeeping." : "Automatic saving is unavailable or still being checked. Keep a backup."}</p></section><section class="card"><h2>About BoardReady</h2><p>Version details, study guidance and references.</p>${btn("About & references", "go('about')", "secondary")}<details><summary>Advanced question bank tools</summary><p class="helptext">Optional tools for managing authorized question banks. No additional files are needed to study.</p><div class="flex">${btn("Import questions", "importDialog()", "secondary")}${btn("Export questions", "exportBank()", "secondary")}</div></details></section></div></div></div>`,
+    )}</select></label><p class="helptext">Your goal counts answered questions in completed sessions.</p></section><section class="card reset-card"><h2>Reset study progress</h2><p>Start fresh by clearing your study history, bookmarks and saved session. Your study materials and appearance stay the same.</p>${btn("Reset all progress", "resetProgressDialog()", "reset-entry")}</section></div><div class="settings-column"><section class="card"><h2>Progress backup</h2><p>Save a backup before changing devices or clearing browser data. Restoring a backup replaces current progress.</p><div id="backup-status">${backupStatus()}</div><div class="flex">${btn("Download backup", "exportProgress()")}${btn("Restore backup", "restoreDialog()", "secondary")}</div><p class="helptext">${persist ? "Progress is saved on this device. Keep a backup for safekeeping." : "Automatic saving is unavailable or still being checked. Keep a backup."}</p></section><section class="card"><h2>About NurseLyt</h2><p>Version details, study guidance and references.</p>${btn("About & references", "go('about')", "secondary")}<details><summary>Advanced question bank tools</summary><p class="helptext">Optional tools for managing authorized question banks. No additional files are needed to study.</p><div class="flex">${btn("Import questions", "importDialog()", "secondary")}${btn("Export questions", "exportBank()", "secondary")}</div></details></section></div></div></div>`,
   );
 }
 function about() {
   paint(
-    `<h1>About BoardReady</h1><div class="card"><h2>Version 1.4.11</h2><p>This update protects saved progress across windows, excludes flagged questions from new scores, improves filters and accessibility, and adds backup reminders. Difficulty labels remain estimates.</p><p>BoardReady is an independent offline nursing review tool for PNLE, NCLEX and mock board preparation.</p><p><b>${formatCount(BASE.length)} built-in questions.</b> Existing questions and study notes are retained. The current expansion includes ${BASE.filter((q) => q.id.startsWith("V14Q")).length} new educational draft questions. The planned 1,524-question target is not yet complete.</p><p>Version 1.4.10 revises 257 questions. Previously answered items retain the wording and scoring from your original attempt. New attempts use the revised choices.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from all new scored practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. The standalone HTML still requires a JavaScript-capable browser. Keep a progress backup; browser storage can be cleared.</p></div>`,
+    `<h1>About NurseLyt</h1><div class="card"><h2>Version 2.0.1</h2><p>NurseLyt is an independent nursing reviewer for PNLE, NCLEX and mock board preparation.</p><p>Search ${topicData().topics.length} topics across ${NOTES.length} study notes and practice with ${formatCount(BASE.length)} built-in questions. Each topic collects its notes from all relevant subjects. Difficulty labels are estimates.</p><div class="notice">Practice materials are not released official board questions. Some uploaded notes and source answer keys may be dated or imperfect. New and existing content has not undergone independent nursing-educator review. Verify clinical information against authoritative sources. Questions with known concerns are flagged and excluded from all new scored practice.</div><h3>Suggested references</h3><p>${link("Open RN Nursing Fundamentals", "https://www.ncbi.nlm.nih.gov/books/NBK610815/")} · ${link("CDC Infection Control", "https://www.cdc.gov/infection-control/hcp/core-practices/")} · ${link("AHRQ Teach-back", "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html")} · ${link("NCSBN NCLEX test plans", SOURCES.nclex)} · ${link("Philippine Nursing Act", SOURCES.law)}</p><h3>How progress works</h3><p>Smart practice selects due and missed questions, then questions from your weakest subject and unanswered questions. Review intervals are simple rules (1, 3, 7, 14 or 30 days), not clinically validated predictions. Timing continues when a timed exam is closed. Device storage and external links depend on your viewer.</p><h3>Compatibility</h3><p>Open the hosted reviewer in Safari or Chrome. After offline preparation completes, built-in materials work without internet. Keep a progress backup in case this device clears browser storage.</p></div>`,
   );
 }
 function resetProgressDialog() {
@@ -807,7 +822,7 @@ function resetStudyProgress() {
 }
 function restoreDialog() {
   document.querySelector("#dialogbody").innerHTML =
-    `<h2>Restore progress</h2><p>Choose a BoardReady progress backup. Restoring replaces current progress, bookmarks, imported questions and any saved session.</p><input class="restorearea" id="restorefile" type="file" accept=".json,application/json"><div class="flex">${btn("Restore", "restoreProgress()")}${btn("Cancel", "dlg.close()", "secondary")}</div><p id="restorestatus" role="status" class="source"></p>`;
+    `<h2>Restore progress</h2><p>Choose a NurseLyt progress backup. Restoring replaces current progress, bookmarks, imported questions and any saved session.</p><input class="restorearea" id="restorefile" type="file" accept=".json,application/json"><div class="flex">${btn("Restore", "restoreProgress()")}${btn("Cancel", "dlg.close()", "secondary")}</div><p id="restorestatus" role="status" class="source"></p>`;
   openDialog();
 }
 function validProgress(x) {
@@ -819,7 +834,7 @@ function validProgress(x) {
     x.history.length > 25 ||
     (x.imports != null && !Array.isArray(x.imports))
   )
-    throw Error("This is not a supported BoardReady progress backup.");
+    throw Error("This is not a supported NurseLyt progress backup.");
   const imports = Array.isArray(x.imports) ? x.imports : [];
   const ids = new Map(BASE.map((q) => [q.id, q]));
   for (const q of imports) {
@@ -913,12 +928,14 @@ function validProgress(x) {
       typeof x.session.title !== "string" ||
       (x.session.break && x.session.sec + 1 >= x.session.sections.length) ||
       (x.session.timed &&
-        x.session.sections.slice(x.session.sec + 1).some(
-          (sec) =>
-            !Number.isFinite(sec.minutes) ||
-            sec.minutes <= 0 ||
-            (sec.deadline != null && !Number.isFinite(sec.deadline)),
-        )) ||
+        x.session.sections
+          .slice(x.session.sec + 1)
+          .some(
+            (sec) =>
+              !Number.isFinite(sec.minutes) ||
+              sec.minutes <= 0 ||
+              (sec.deadline != null && !Number.isFinite(sec.deadline)),
+          )) ||
       (x.session.timed &&
         !Number.isFinite(x.session.sections[x.session.sec].deadline) &&
         !x.session.break))
@@ -1026,11 +1043,11 @@ async function restoreProgress() {
       typeof f.text === "function"
         ? await f.text()
         : await new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.onerror = rej;
-          r.readAsText(f);
-        });
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = rej;
+            r.readAsText(f);
+          });
     if (
       !dlg.hasAttribute("open") ||
       !status.isConnected ||
@@ -1054,7 +1071,7 @@ async function restoreProgress() {
 }
 function review() {
   paint(
-    `<div class="eyebrow">Study center</div><h1>Reviewer</h1><p class="muted">Choose a nursing subject, read study notes, or practice answering questions.</p><div class="grid">${NPS.map((n) => tile(n, TITLES[n], `${NOTES.filter((t) => t.np === n).length} notes · ${count(n)} practice questions`, "Review subject", `reviewSubject('${n}')`)).join("")}${tile("ONLINE", "More practice exams", "37 online practice sets with answers. Opens RNpedia in a new tab.", "Browse all sets", "go('catalog')")}${tile("LIBRARY", "Search all notes", "Read study notes and track mastered topics.", "Search notes", "go('notes')")}${tile("DRILL", "All practice questions", "Filter by subject or question type.", "Open test bank", "go('bank')")}</div><div class="section">${rulePN()}</div>`,
+    `<div class="eyebrow">Study center</div><h1>Study notes</h1><div class="library-entry"><div><h2>Topic library</h2><p>Find a topic by name, abbreviation or keyword.</p></div>${btn("Browse topics", "go('topics')")}</div><div class="grid">${NPS.map((n) => tile(n, TITLES[n], `${NOTES.filter((t) => t.np === n).length} notes · ${count(n)} practice questions`, "Review subject", `reviewSubject('${n}')`)).join("")}${tile("ONLINE", "More practice exams", "37 online practice sets with answers. Opens RNpedia in a new tab.", "Browse all sets", "go('catalog')")}${tile("REVIEW", "All study notes", "Browse individual notes and mark your progress.", "View all notes", "go('notes')")}${tile("DRILL", "All practice questions", "Filter by subject or question type.", "Open test bank", "go('bank')")}</div><div class="section">${rulePN()}</div>`,
   );
 }
 function reviewSubject(n) {
@@ -1105,9 +1122,12 @@ function sourcePool(source) {
   return BANK.filter((q) => q.source === source && !q.warning);
 }
 function setup(type, np = "NP1", ids = null) {
-  if (ids) ids = [...new Set(ids)].filter((id) => map.has(id) && !map.get(id).warning);
+  if (ids)
+    ids = [...new Set(ids)].filter((id) => map.has(id) && !map.get(id).warning);
   if (ids && !ids.length) {
-    toast("No questions are available for scored practice. Flagged questions can be reviewed in the library.");
+    toast(
+      "No questions are available for scored practice. Flagged questions can be reviewed in the library.",
+    );
     return;
   }
   if (type === "rnsource" && !sourcePool("NCLEX-RN PDF").length) {
@@ -1141,7 +1161,13 @@ function setup(type, np = "NP1", ids = null) {
     due: "Review due questions",
   };
   let isRN = type.startsWith("rn");
-  let max = ids ? ids.length : type === "exact" ? sourcePool("CHN 2026 mock PDF").length : type === "rnsource" ? sourcePool("NCLEX-RN PDF").length : eligible(np).length;
+  let max = ids
+    ? ids.length
+    : type === "exact"
+      ? sourcePool("CHN 2026 mock PDF").length
+      : type === "rnsource"
+        ? sourcePool("NCLEX-RN PDF").length
+        : eligible(np).length;
   let title = titles[type] || "Practice";
   $("#dialogbody").innerHTML =
     `<div class="eyebrow">Exam setup</div><h2>${esc(title)}</h2><p class="muted">Choose how you want to practice.</p>${["custom", "drill", "smart", "quick", "due", "exact", "rnsource"].includes(type) ? `<p id="setup-count" class="helptext">${formatCount(max)} questions available for scored practice.</p>` : ""}${type === "custom" ? `<label>Subject <select id="setnp" onchange="updateCustomLimit()">${NPS.map((n) => `<option value="${n}">${n + " · " + TITLES[n]}</option>`).join("")}</select></label>` : ""}${["custom", "drill", "smart", "quick", "due"].includes(type) ? `<p><label>Items <input id="setnum" type="number" min="1" max="${max}" value="${Math.min(type === "quick" ? 10 : state.preferences.goal || 25, max)}"></label></p>` : ""}<fieldset><legend>When should answers be revealed?</legend><label class="choice"><input type="radio" name="feedback" value="end" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>After the exam</label><label class="choice"><input type="radio" name="feedback" value="instant" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>After each question</label></fieldset><fieldset><legend>Timer</legend><label class="choice"><input type="radio" name="timing" value="timed" ${["drill", "smart", "quick", "due"].includes(type) ? "" : "checked"}>Timed practice</label><label class="choice"><input type="radio" name="timing" value="none" ${["drill", "smart", "quick", "due"].includes(type) ? "checked" : ""}>No time limit</label></fieldset><p class="source">${isRN ? "NCLEX practice does not produce an official pass/fail decision." : "Full exam results apply the 75% / 60% practice thresholds only."} Practice scores are for study only.</p><div class="flex">${btn("Start attempt", "startConfigured()")} ${btn("Cancel", "dlg.close()", "secondary")}</div>`;
@@ -1153,7 +1179,8 @@ function updateCustomLimit() {
   const input = $("#setnum");
   input.max = max;
   input.value = clampNum(input.value, max);
-  $("#setup-count").textContent = `${formatCount(max)} questions available for scored practice.`;
+  $("#setup-count").textContent =
+    `${formatCount(max)} questions available for scored practice.`;
 }
 function startConfigured() {
   let { type, np, ids, title } = setup.config;
@@ -1183,7 +1210,9 @@ function startConfigured() {
     add(np, weighted(eligible(np), n), Math.ceil(n * 1.2));
     title = `${np} custom mock`;
   } else if (["drill", "smart", "quick", "due"].includes(type)) {
-    let pool = (ids || []).map((id) => map.get(id)).filter((q) => q && !q.warning),
+    let pool = (ids || [])
+        .map((id) => map.get(id))
+        .filter((q) => q && !q.warning),
       n = clampNum($("#setnum").value, pool.length);
     add(
       "Practice",
@@ -1555,7 +1584,9 @@ function complete() {
         localStorage.setItem(KEY + "-persist-requested", "1");
         window.BRStorage.requestPersistence();
       }
-    } catch (error) { window.BRStorage.requestPersistence(); }
+    } catch (error) {
+      window.BRStorage.requestPersistence();
+    }
   }
   result.id = record.id;
   go("result");
@@ -1623,9 +1654,33 @@ function retry(id) {
   else toast("No missed items in this attempt.");
 }
 const BANK_FILTERS = {
-  np: [["all", "All subjects"], ...[...NPS, "NCLEX"].map((n) => [n, n === "NCLEX" ? "NCLEX-RN" : n + " · " + TITLES[n]])],
-  kind: [["all", "All items"], ["unanswered", "Not yet answered"], ["new", "Recently added"], ["calculation", "Calculation exercises"], ["NGN case", "Clinical judgment cases"], ["SATA", "Select all that apply"], ["bookmarked", "Bookmarked"], ["missed", "Previously missed"], ["written", "Clinical and written questions"], ["concept recall", "Concept review"], ["ethics-source", "NCLEX ethics source review"]],
-  difficulty: [["all", "All levels"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"], ["unrated", "Unrated"]],
+  np: [
+    ["all", "All subjects"],
+    ...[...NPS, "NCLEX"].map((n) => [
+      n,
+      n === "NCLEX" ? "NCLEX-RN" : n + " · " + TITLES[n],
+    ]),
+  ],
+  kind: [
+    ["all", "All items"],
+    ["unanswered", "Not yet answered"],
+    ["new", "Recently added"],
+    ["calculation", "Calculation exercises"],
+    ["NGN case", "Clinical judgment cases"],
+    ["SATA", "Select all that apply"],
+    ["bookmarked", "Bookmarked"],
+    ["missed", "Previously missed"],
+    ["written", "Clinical and written questions"],
+    ["concept recall", "Concept review"],
+    ["ethics-source", "NCLEX ethics source review"],
+  ],
+  difficulty: [
+    ["all", "All levels"],
+    ["easy", "Easy"],
+    ["medium", "Medium"],
+    ["hard", "Hard"],
+    ["unrated", "Unrated"],
+  ],
 };
 function bank() {
   paint(
@@ -1643,7 +1698,8 @@ function bank() {
   renderBank();
 }
 function matchesKind(x, kind) {
-  return kind === "all" ||
+  return (
+    kind === "all" ||
     (kind === "unanswered" && !state.itemStats[x.id]?.attempts) ||
     (kind === "new" && /^V1[34]Q/.test(x.id)) ||
     (kind === "SATA" && x.answers.length > 1) ||
@@ -1651,14 +1707,19 @@ function matchesKind(x, kind) {
     (kind === "missed" && state.missed[x.id]) ||
     (kind === "written" && x.kind !== "concept recall") ||
     (kind === "ethics-source" && x.source === "NCLEX-RN PDF") ||
-    x.kind === kind;
+    x.kind === kind
+  );
 }
 function filtered(filters = view) {
   const q = searchQuery(filters.q);
-  return BANK.filter((x) =>
-    (filters.np === "all" || x.np === filters.np) &&
-    (!filters.difficulty || filters.difficulty === "all" || difficultyOf(x) === filters.difficulty) &&
-    matchesKind(x, filters.kind) && (!q || searchText(x).includes(q)),
+  return BANK.filter(
+    (x) =>
+      (filters.np === "all" || x.np === filters.np) &&
+      (!filters.difficulty ||
+        filters.difficulty === "all" ||
+        difficultyOf(x) === filters.difficulty) &&
+      matchesKind(x, filters.kind) &&
+      (!q || searchText(x).includes(q)),
   );
 }
 function refreshBankCounts(a = filtered()) {
@@ -1667,15 +1728,26 @@ function refreshBankCounts(a = filtered()) {
     // Count candidates with the other filters held constant, rather than
     // counting only the currently selected option.
     const pool = filtered({ ...view, [key]: "all" });
-    select.innerHTML = options.map(([value, label]) => {
-      const count = pool.filter((q) => value === "all" || (key === "np" ? q.np === value : key === "kind" ? matchesKind(q, value) : difficultyOf(q) === value)).length;
-      const selected = (view[key] || "all") === value;
-      return `<option value="${esc(value)}" ${selected ? "selected" : ""} ${!count && !selected ? "disabled" : ""}>${esc(label)} (${formatCount(count)})</option>`;
-    }).join("");
+    select.innerHTML = options
+      .map(([value, label]) => {
+        const count = pool.filter(
+          (q) =>
+            value === "all" ||
+            (key === "np"
+              ? q.np === value
+              : key === "kind"
+                ? matchesKind(q, value)
+                : difficultyOf(q) === value),
+        ).length;
+        const selected = (view[key] || "all") === value;
+        return `<option value="${esc(value)}" ${selected ? "selected" : ""} ${!count && !selected ? "disabled" : ""}>${esc(label)} (${formatCount(count)})</option>`;
+      })
+      .join("");
   }
   $("#bankcount").textContent = formatCount(a.length) + " matching questions";
   const eligible = a.filter((q) => !q.warning).length;
-  $("#bankeligible").textContent = `${formatCount(eligible)} available for scored practice`;
+  $("#bankeligible").textContent =
+    `${formatCount(eligible)} available for scored practice`;
   $("#bankstart").disabled = !eligible;
 }
 function clearBankFilters() {
@@ -1695,39 +1767,307 @@ function renderBank() {
         (q) =>
           `<details><summary>${esc(q.np)} · ${esc(q.q)}</summary><span class="tag">${esc(difficultyOf(q))}</span> ${q.warning ? '<span class="tag">Reference only · not scored</span>' : ""} ${q.context ? `<div class="case">${esc(q.context)}</div>` : ""}<ol type="A">${q.options.map((o, i) => `<li>${q.answers.includes(i) ? "<b>" : ""}${esc(o)}${q.answers.includes(i) ? (q.warning ? " (source key, under review)</b>" : " (correct)</b>") : ""}</li>`).join("")}</ol><p><b>Rationale:</b> ${esc(q.rationale)}</p>${sourceInfo(q)}${q.warning ? `<div class="notice">${esc(studentWarning(q.warning))}</div>` : ""}<div class="between"><span class="source">${esc(TITLES[q.np] || q.np)}</span><button class="btn secondary" onclick="toggleBookmark('${q.id}');renderBank()">${state.bookmarks[canonical(q.id)] ? "Bookmarked" : "Bookmark"}</button></div></details>`,
       )
-      .join("") || '<p>No matching questions. Try a different search or clear the filters.</p>';
+      .join("") ||
+    "<p>No matching questions. Try a different search or clear the filters.</p>";
   $("#bankpages").innerHTML =
     `<button class="btn secondary" ${view.p === 0 ? "disabled" : ""} onclick="view.p--;renderBank();scrollTo(0,0)">Previous</button><span>Page ${view.p + 1} / ${Math.max(1, Math.ceil(a.length / size))}</span><button class="btn secondary" ${view.p + 1 >= Math.ceil(a.length / size) ? "disabled" : ""} onclick="view.p++;renderBank();scrollTo(0,0)">Next</button>`;
 }
 function drillFiltered() {
-  let ids = filtered().filter((q) => !q.warning).map((q) => q.id);
+  let ids = filtered()
+    .filter((q) => !q.warning)
+    .map((q) => q.id);
   if (ids.length) setup("drill", "NP1", ids);
   else toast("No matching questions.");
 }
+
+// Keep shared titles linked to the underlying notes and their existing mastery IDs.
+const TOPICS_PER_PAGE = 24;
+const defaultTopics = () => ({
+  id: null,
+  np: "all",
+  q: "",
+  status: "all",
+  letter: "all",
+  page: 0,
+});
+let topicview = defaultTopics();
+let topicCache;
+function topicData() {
+  if (topicCache) return topicCache;
+  const byId = new Map(),
+    ofNote = new Map();
+  const topics = window.NURSELYT_TOPICS.map((topic) => {
+    const t = { ...topic, normalized: NurseSearch.normalize(topic.title) };
+    t.noteIds.forEach((id) => ofNote.set(id, t));
+    byId.set(t.id, t);
+    return t;
+  });
+  // The abbreviated tracker heading is a cross-reference, not a new note.
+  for (const t of topics) {
+    if (
+      !t.noteIds.length &&
+      t.title === "Acute Phase Management" &&
+      ofNote.has("NP4:31")
+    ) {
+      t.noteIds = ["NP4:31"];
+      t.target = ofNote.get("NP4:31").id;
+    }
+    t.sections = [
+      ...new Set(
+        t.noteIds.map((id) => notesById.get(id)?.section).filter(Boolean),
+      ),
+    ];
+  }
+  topicCache = {
+    topics,
+    byId,
+    ofNote,
+    letters: [...new Set(topics.map((t) => t.title[0].toUpperCase()))].sort(),
+  };
+  return topicCache;
+}
+function libraryIcon(name) {
+  const paths = {
+    search: '<circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>',
+    arrow: '<path d="m9 6 6 6-6 6"/>',
+    book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    clear: '<path d="m6 6 12 12M6 18 18 6"/>',
+  };
+  return `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`;
+}
+function topicFilter(key, label, values) {
+  const options = values.map(
+    ([v, text]) =>
+      `<option value="${v}" ${topicview[key] === v ? "selected" : ""}>${esc(text)}</option>`,
+  );
+  return `<select id="topics-${key}" aria-label="${label}" onchange="topicview.${key}=this.value;topicview.page=0;renderTopics()">${options.join("")}</select>`;
+}
+function topicsPage() {
+  const { letters } = topicData();
+  NurseSearch.prepare(NOTES);
+  const done = NOTES.filter((n) => state.mastered[n.id]).length;
+  paint(`<section class="library" aria-labelledby="library-title">
+    <div class="library-heading">
+      <div><div class="eyebrow">${libraryIcon("book")} Study notes</div><h1 id="library-title">Topic library</h1></div>
+      <div class="library-progress">
+        <span>${libraryIcon("check")} <strong>${done} of ${NOTES.length}</strong> notes mastered</span>
+        <progress aria-label="Mastered study notes" value="${done}" max="${NOTES.length}"></progress>
+      </div>
+    </div>
+    <div class="library-tools" role="search" aria-label="Filter topics">
+      <div class="library-search">
+        ${libraryIcon("search")}
+        <input id="topicsearch" type="search" maxlength="100" autocomplete="off" aria-label="Search topics or abbreviations" placeholder="Search topics or keywords" value="${esc(topicview.q)}" oninput="topicview.q=this.value;topicview.page=0;renderTopics()" onkeydown="if(event.key==='Enter')this.blur()">
+        <button id="reset-query" aria-label="Clear search" onclick="clearTopicSearch()">${libraryIcon("clear")}</button>
+      </div>
+      ${topicFilter("np", "Subject", [["all", "All subjects"], ...NPS.map((np) => [np, np])])}
+      ${topicFilter("status", "Collection or mastery", [
+        ["all", "All topics"],
+        ["tracker", "PNLE tracker"],
+        ["todo", "To review"],
+        ["done", "Mastered"],
+      ])}
+    </div>
+    <div class="library-count">
+      <strong role="status" aria-live="polite" id="topiccount"></strong>
+      <button id="clear-topics" onclick="clearTopicFilters()">Clear filters</button>
+      ${topicFilter("letter", "First letter", [["all", "All letters"], ...letters.map((l) => [l, l])])}
+    </div>
+    <div id="topiclist"></div>
+    <div id="topicpages" class="library-paging"></div>
+  </section>`);
+  renderTopics();
+}
+function clearTopicSearch() {
+  $("#topicsearch").value = "";
+  topicview.q = "";
+  topicview.page = 0;
+  renderTopics();
+  $("#topicsearch").focus();
+}
+function clearTopicFilters() {
+  topicview = defaultTopics();
+  topicsPage();
+  $("#topicsearch").focus();
+}
+function topicDone(t) {
+  return t.noteIds.length > 0 && t.noteIds.every((id) => state.mastered[id]);
+}
+function matchingTopics(filters) {
+  const { topics, ofNote } = topicData();
+  const query = filters.q.trim();
+  const needle = NurseSearch.normalize(query);
+  let list = topics;
+  if (query) {
+    if (!needle) return [];
+    const matches = new Set();
+    // Exact titles lead, even when related terms match more often in another note.
+    for (const t of topics) if (t.normalized === needle) matches.add(t);
+    for (const i of NurseSearch.rank(query, NOTES)) {
+      const t = ofNote.get(NOTES[i].id);
+      if (t) matches.add(t);
+    }
+    if (needle.length >= 3) {
+      for (const t of topics) if (t.normalized.includes(needle)) matches.add(t);
+    } else {
+      for (const t of topics)
+        if (t.normalized.startsWith(needle)) matches.add(t);
+    }
+    list = [...matches];
+  }
+  return list.filter(
+    (t) =>
+      (filters.np === "all" || t.np.includes(filters.np)) &&
+      (filters.letter === "all" ||
+        t.title[0].toUpperCase() === filters.letter) &&
+      (filters.status === "all" ||
+        (filters.status === "tracker"
+          ? t.inTracker
+          : topicDone(t) === (filters.status === "done"))),
+  );
+}
+function sectionLabel(name) {
+  if (!name) return "Study notes";
+  return name
+    .toLowerCase()
+    .replace(/^./, (c) => c.toUpperCase())
+    .replace(/\bpalmer\b/gi, "PALMER");
+}
+function topicCard(t) {
+  const total = t.noteIds.length;
+  const mastered = t.noteIds.filter((id) => state.mastered[id]).length;
+  const done = topicDone(t);
+  const label = t.target
+    ? "See " + topicData().byId.get(t.target).title
+    : total > 1
+      ? `${total} study notes${mastered && !done ? " · " + mastered + " mastered" : ""}`
+      : sectionLabel(t.sections[0]);
+  const badges = t.np
+    .map(
+      (np) => `<span class="subject-badge" data-subject="${np}">${np}</span>`,
+    )
+    .join("");
+  return `<button class="topiccard" data-topic="${t.id}" onclick="openTopic(this.dataset.topic)">
+    <span class="subject-tags">${badges}</span>
+    <span class="topic-copy"><strong>${esc(t.title)}</strong><small>${esc(label)}</small>
+    ${done ? `<span class="topic-complete">${libraryIcon("check")} Mastered</span>` : ""}</span>
+    ${libraryIcon("arrow")}</button>`;
+}
+function renderTopics() {
+  const list = matchingTopics(topicview);
+  const pages = Math.max(1, Math.ceil(list.length / TOPICS_PER_PAGE));
+  topicview.page = Math.max(0, Math.min(topicview.page, pages - 1));
+  const offset = topicview.page * TOPICS_PER_PAGE;
+  $("#topiccount").textContent =
+    `${list.length} topic${list.length === 1 ? "" : "s"}`;
+  $("#reset-query").hidden = !topicview.q;
+  $("#clear-topics").hidden =
+    !topicview.q &&
+    ["np", "status", "letter"].every((k) => topicview[k] === "all");
+  $("#topiclist").innerHTML =
+    list
+      .slice(offset, offset + TOPICS_PER_PAGE)
+      .map(topicCard)
+      .join("") ||
+    `<div class="topic-empty">${libraryIcon("search")}<h2>No matching topics</h2><p>Try a different keyword or clear the filters.</p></div>`;
+  $("#topicpages").innerHTML =
+    pages === 1
+      ? ""
+      : `<button class="btn secondary" onclick="turnTopics(-1)" ${topicview.page === 0 ? "disabled" : ""}>Previous</button>
+    <span>${topicview.page + 1} / ${pages}</span>
+    <button class="btn secondary" onclick="turnTopics(1)" ${topicview.page === pages - 1 ? "disabled" : ""}>Next</button>`;
+}
+function turnTopics(step) {
+  topicview.page += step;
+  renderTopics();
+  $("#topiclist button")?.focus({ preventScroll: true });
+  scrollAfterRender();
+}
+function openTopic(id) {
+  topicview.id = id;
+  topicview.scroll = window.scrollY;
+  go("topic");
+}
+function returnToTopics() {
+  const { id, scroll } = topicview;
+  go("topics");
+  const target = document.querySelector(`[data-topic="${id}"]`);
+  if (target) {
+    target.focus({ preventScroll: true });
+    scrollAfterRender(scroll);
+  } else scrollAfterRender();
+}
+function topicDrill(t) {
+  const title = topicData().byId.get(t.target || t.id).title;
+  const direct = { q: title, kind: "all", difficulty: "all", np: "all", p: 0 };
+  const matching = filtered(direct);
+  if (matching.some((q) => !q.warning)) {
+    return btn("Practice this topic", `practiceTopic('${t.id}')`);
+  }
+  return t.np
+    .map((np) => btn("Practice " + np, `openBank('all','${np}')`, "secondary"))
+    .join("");
+}
+function practiceTopic(id) {
+  const t = topicData().byId.get(id);
+  view = {
+    q: topicData().byId.get(t.target || id).title,
+    kind: "all",
+    np: "all",
+    difficulty: "all",
+    p: 0,
+  };
+  go("bank");
+}
+function topicPage() {
+  const entry = topicData().byId.get(topicview.id);
+  if (!entry) return go("topics");
+  const t = topicData().byId.get(entry.target || entry.id);
+  const notes = t.noteIds.map((id) => notesById.get(id)).filter(Boolean);
+  paint(`<article class="topic-reader">
+    <button class="library-back" onclick="returnToTopics()">${libraryIcon("arrow")} Back to topics</button>
+    <h1>${esc(t.title)}</h1>
+    ${notes
+      .map(
+        (n) => `<section class="card">
+      <h2><span class="subject-badge" data-subject="${n.np}">${n.np}</span>${esc(sectionLabel(n.section))}</h2>
+      ${noteDefinition(n)}
+      <ul>${n.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      <label class="master-control"><input type="checkbox" data-note="${esc(n.id)}" ${state.mastered[n.id] ? "checked" : ""} onchange="state.mastered[this.dataset.note]=this.checked;save()">Mark mastered</label>
+    </section>`,
+      )
+      .join("")}
+    <div class="flex">${topicDrill(t)}${btn("Back to topics", "returnToTopics()", "secondary")}</div>
+  </article>`);
+}
 function notes() {
+  NurseSearch.prepare(NOTES);
   paint(
-    `<div class="eyebrow">Study notes</div><h1>Full topic reviewer</h1><p class="muted">Explore ${NOTES.length} nursing topics, review key concepts, and mark topics you have mastered. For study, not clinical guidance.</p><div class="toolbar"><input type="search" aria-label="Search study notes" placeholder="Search topic or note text" value="${esc(notesview.q)}" oninput="notesview.q=this.value;notesview.p=0;renderNotes()"><select aria-label="Nursing subject" onchange="notesview.np=this.value;notesview.p=0;renderNotes()"><option value="all">All subjects</option>${NPS.map((n) => `<option value="${n}" ${notesview.np === n ? "selected" : ""}>${n + " · " + TITLES[n]}</option>`).join("")}</select>${btn("Subject question drills", "openBank('all',notesview.np)", "secondary")}</div><div id="notecount"></div><div id="notelist"></div><div class="pagebuttons" id="notepages"></div>`,
+    `<div class="eyebrow">Study notes</div><h1>All study notes</h1><p><button class="btn secondary" onclick="go('topics')">Browse topic library</button></p><p class="muted">Explore ${NOTES.length} nursing notes, review key concepts, and mark topics you have mastered. For study, not clinical guidance.</p><div class="toolbar"><input type="search" aria-label="Search study notes" placeholder="Search topic or note text" value="${esc(notesview.q)}" oninput="notesview.q=this.value;notesview.p=0;renderNotes()"><select aria-label="Nursing subject" onchange="notesview.np=this.value;notesview.p=0;renderNotes()"><option value="all">All subjects</option>${NPS.map((n) => `<option value="${n}" ${notesview.np === n ? "selected" : ""}>${n + " · " + TITLES[n]}</option>`).join("")}</select>${btn("Subject question drills", "openBank('all',notesview.np)", "secondary")}</div><div id="notecount"></div><div id="notelist"></div><div class="pagebuttons" id="notepages"></div>`,
   );
   renderNotes();
 }
 function noteDefinition(n) {
-  return String(n.definition || "").trim().split(/\s+/).filter(Boolean).length > 1
-    ? `<p><b>${esc(n.definition)}</b></p>` : "";
+  return String(n.definition || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length > 1
+    ? `<p><b>${esc(n.definition)}</b></p>`
+    : "";
 }
 function renderNotes() {
-  const query = searchQuery(notesview.q);
-  let a = NOTES.filter(
-    (n) =>
-      (notesview.np === "all" || notesview.np === n.np) &&
-      (!query || searchText(n).includes(query)),
-  );
+  const ranked = notesview.q.trim()
+    ? NurseSearch.rank(notesview.q, NOTES).map((i) => NOTES[i])
+    : NOTES;
+  let a = ranked.filter((n) => notesview.np === "all" || notesview.np === n.np);
   let size = 25;
   notesview.p = Math.min(
     notesview.p,
     Math.max(0, Math.ceil(a.length / size) - 1),
   );
   $("#notecount").textContent =
-    `${a.length} topics · ${a.filter((n) => state.mastered[n.id]).length} mastered`;
+    `${a.length} notes · ${a.filter((n) => state.mastered[n.id]).length} mastered`;
   $("#notelist").innerHTML =
     a
       .slice(notesview.p * size, (notesview.p + 1) * size)
@@ -1741,7 +2081,7 @@ function renderNotes() {
 }
 function catalog() {
   paint(
-    `<div class="eyebrow">Online practice</div><h1>RNpedia practice exams</h1><p class="muted">Explore 37 additional practice exams on RNpedia. These open in a new tab and results are not saved in BoardReady.</p><div class="notice">Some online practice exams use older PNLE subject labels. A few links may be unavailable.</div><div class="toolbar"><input type="search" aria-label="Search online practice sets" placeholder="Search the 37 sets" value="${esc(catsearch)}" oninput="catsearch=this.value;renderCatalog()">${link("Visit RNpedia", SOURCES.rn)}</div><div id="cataloglist"></div>`,
+    `<div class="eyebrow">Online practice</div><h1>RNpedia practice exams</h1><p class="muted">Explore 37 additional practice exams on RNpedia. These open in a new tab and results are not saved in NurseLyt.</p><div class="notice">Some online practice exams use older PNLE subject labels. A few links may be unavailable.</div><div class="toolbar"><input type="search" aria-label="Search online practice sets" placeholder="Search the 37 sets" value="${esc(catsearch)}" oninput="catsearch=this.value;renderCatalog()">${link("Visit RNpedia", SOURCES.rn)}</div><div id="cataloglist"></div>`,
   );
   renderCatalog();
 }
@@ -1784,11 +2124,13 @@ function downloadJSON(name, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportBank() {
-  downloadJSON("BoardReady_V1.4.11_QuestionBank.json", BANK);
+  downloadJSON("NurseLyt_V2.0.1_QuestionBank.json", BANK);
 }
 function exportProgress() {
-  downloadJSON("BoardReady_V1.4.11_Progress.json", state);
-  try { localStorage.setItem(BACKUP_KEY, String(Date.now())); } catch (error) { }
+  downloadJSON("NurseLyt_V2.0.1_Progress.json", state);
+  try {
+    localStorage.setItem(BACKUP_KEY, String(Date.now()));
+  } catch (error) {}
   const status = $("#backup-status");
   if (status) status.innerHTML = backupStatus();
 }
@@ -1813,11 +2155,11 @@ async function readImport() {
       typeof file.text === "function"
         ? await file.text()
         : await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.onerror = reject;
-          r.readAsText(file);
-        });
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = reject;
+            r.readAsText(file);
+          });
     if (
       !dlg.hasAttribute("open") ||
       !status.isConnected ||
@@ -1914,4 +2256,4 @@ if (window.BRStorage) {
   });
 }
 
-window.BRAppRelease = "1.4.11";
+window.BRAppRelease = "2.0.1";

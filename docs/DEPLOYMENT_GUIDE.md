@@ -1,7 +1,29 @@
-# Deployment guide
+# Host NurseLyt v2.0.1
 
-See [update instructions](UPDATE_EXISTING.md) for the existing repository. For a new deployment, put the contents of the ZIP at the root of an authorized repository, configure GitHub Pages to deploy from main/root and enable HTTPS. Verify redistribution permission before making the content public. Keep all required application files and `.nojekyll`. Use the same hosted address for subsequent releases.
+Use the [update guide](UPDATE_EXISTING.md) for the existing repository. The static project is ready to serve over HTTPS. It needs no API server or build step on the host.
 
-For source edits, review your changes, format, then run `npm run release`. Do not push after a failed test. The service worker uses the exact bytes of the cached assets, so any formatting after building requires another build. The app cache identifier includes an asset fingerprint to separate revisions. For worker-logic-only changes, also increment the version in the worker, HTML, app and boot code.
+## Files
 
-After deployment, test installation, offline reopening, saved session recovery, backup restore, themes and layout on iPhone/iPad Safari and Android Chrome. Check that the footer version is current. Finish or save active exams before updating. Do not clear existing website data as a first troubleshooting step.
+Extract the project and keep its relative paths. For a hosting service that expects only public files, copy these entries together into the publishing directory.
+
+- `index.html`, `sw.js`, `manifest.webmanifest` and `.nojekyll`
+- `assets/icons/` and `css/styles.css`
+- `data/content.js` and `data/topics.js`
+- `js/app.js`, `js/boot.js`, `js/pwa.js`, `js/search.js` and `js/storage.js`
+
+Keep source backups and student files out of the public directory. Keep the existing GitHub Pages repository and branch settings for an in-place update. Relative URLs also work in a subfolder. Changing domains or paths can separate the app from its old stored data and installed worker. Transfer progress by backup when moving.
+
+## Integrity and offline access
+
+Run `npm test` from the full project folder. Publish the release together. If you upload in stages, replace the service worker last. Keep file bytes unchanged during deployment. Automatic minification or injected scripts can invalidate integrity checks. Serve JavaScript, CSS, PNG and the manifest with the correct media types. Allow revalidation of the service worker and entry page.
+
+## Verify on the actual site
+
+1. Verify the footer shows V2.0.1 and the app reports **Ready for offline study**.
+2. Open **Study notes → Browse topics** and check for 626 topics with filters cleared. Confirm a search for `D.K.A.` finds Diabetic Ketoacidosis.
+3. Confirm **Back to topics** restores the results. Check the Mastered filter after marking a note.
+4. Finish a short quiz, reopen and confirm your score. Export a backup and check the file was saved.
+5. Enable airplane mode, reopen and repeat the search. External practice websites need a connection.
+6. Check a real iPhone, iPad and Android phone in portrait and landscape. Verify large text, keyboard navigation, screen reader labels, the bottom bar and the exam report.
+
+If the app remains on an older version, close every browser tab and installed window for this address. Reopen online after deployment completes. Inspect missing asset errors before retrying. Avoid clearing data. Browser progress has no server copy.

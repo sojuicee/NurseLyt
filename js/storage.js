@@ -236,25 +236,31 @@
       api.pending++;
       queue = queue
         .then(() => (locks ? locks.request(key + "-write", commit) : commit()))
-        .then(function (ok) {
-          api.pending--;
-          api.available = ok && !api.conflicted;
-          if (ok) state._savedAt = last;
-          if (callback) callback(api.available);
-          return api.available;
-        }, function () {
-          api.pending--;
-          api.available = false;
-          if (callback) callback(false);
-          return false;
-        });
+        .then(
+          function (ok) {
+            api.pending--;
+            api.available = ok && !api.conflicted;
+            if (ok) state._savedAt = last;
+            if (callback) callback(api.available);
+            return api.available;
+          },
+          function () {
+            api.pending--;
+            api.available = false;
+            if (callback) callback(false);
+            return false;
+          },
+        );
       return api.available;
     },
     requestPersistence: async function () {
       try {
         if (typeof navigator === "undefined" || !navigator.storage?.persist)
           return false;
-        if (navigator.storage.persisted && (await navigator.storage.persisted()))
+        if (
+          navigator.storage.persisted &&
+          (await navigator.storage.persisted())
+        )
           return true;
         return await navigator.storage.persist();
       } catch (error) {
@@ -265,8 +271,11 @@
   if (typeof window.addEventListener === "function") {
     window.addEventListener("storage", function (event) {
       if (
-        initialized && event.key === key && stamp(parse(event.newValue)) > last
-      ) conflict();
+        initialized &&
+        event.key === key &&
+        stamp(parse(event.newValue)) > last
+      )
+        conflict();
     });
   }
   api.ready = (async function () {
@@ -289,7 +298,7 @@
     // Re-read after asynchronous startup to avoid loading an older local copy.
     try {
       localRaw = localStorage.getItem(key);
-    } catch (error) { }
+    } catch (error) {}
     var local = parse(localRaw);
     var mirror = mirrorRaw === localRaw ? local : parse(mirrorRaw);
     api.initial = stamp(mirror) > stamp(local) ? mirror : local || mirror || {};
@@ -297,7 +306,8 @@
     // Repair only a missing or older copy, preserving the original save time.
     if (mirror && mirror !== local && api.initial === mirror && localOK) {
       try {
-        if (localStorage.getItem(key) === localRaw) localOK = writeLocal(mirrorRaw);
+        if (localStorage.getItem(key) === localRaw)
+          localOK = writeLocal(mirrorRaw);
       } catch (error) {
         localOK = false;
       }

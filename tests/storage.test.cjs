@@ -15,7 +15,7 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
   let transactions = Promise.resolve();
   let lockQueue = Promise.resolve();
   const database = {
-    close() { },
+    close() {},
     transaction() {
       let request;
       let k;
@@ -46,20 +46,24 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
       return tx;
     },
   };
-  const indexedDB = idb ? {
-    open() {
-      const request = { result: database };
-      setImmediate(() => request.onsuccess?.());
-      return request;
-    },
-  } : undefined;
-  const locksAPI = locks ? {
-    request(_name, fn) {
-      const result = lockQueue.then(fn);
-      lockQueue = result.catch(() => { });
-      return result;
-    },
-  } : undefined;
+  const indexedDB = idb
+    ? {
+        open() {
+          const request = { result: database };
+          setImmediate(() => request.onsuccess?.());
+          return request;
+        },
+      }
+    : undefined;
+  const locksAPI = locks
+    ? {
+        request(_name, fn) {
+          const result = lockQueue.then(fn);
+          lockQueue = result.catch(() => {});
+          return result;
+        },
+      }
+    : undefined;
   async function openWindow() {
     const events = new Map();
     const window = {
@@ -81,15 +85,24 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
         values.set(key, newValue);
         for (const other of listeners) {
           if (other !== events) {
-            setImmediate(() => other.get("storage")?.({ key, oldValue, newValue }));
+            setImmediate(() =>
+              other.get("storage")?.({ key, oldValue, newValue }),
+            );
           }
         }
       },
-      removeItem(key) { values.delete(key); },
+      removeItem(key) {
+        values.delete(key);
+      },
     };
     vm.runInNewContext(source, {
-      window, localStorage, navigator: { locks: locksAPI }, URL,
-      location: { href: "https://example.test/BoardReady/" }, setTimeout, clearTimeout,
+      window,
+      localStorage,
+      navigator: { locks: locksAPI },
+      URL,
+      location: { href: "https://example.test/BoardReady/" },
+      setTimeout,
+      clearTimeout,
     });
     await window.BRStorage.ready;
     return window.BRStorage;
@@ -98,7 +111,10 @@ function sharedStorage({ idb = true, local = true, locks = false } = {}) {
   return { openWindow, durable };
 }
 
-const completed = () => ({ history: [{ id: "completed", percent: 100 }], daily: { day: { answered: 1, right: 1 } } });
+const completed = () => ({
+  history: [{ id: "completed", percent: 100 }],
+  daily: { day: { answered: 1, right: 1 } },
+});
 const stale = () => ({ history: [], daily: {}, bookmarks: { Q0001: true } });
 
 for (const settings of [
@@ -154,8 +170,17 @@ test("rapid writes within one window remain ordered and reopen correctly", async
 });
 
 test("BR-12 requests persistence and handles denial or unsupported API", async () => {
-  for (const [storage, expected] of [[{ persist: async () => true }, true], [{ persist: async () => false }, false], [undefined, false]]) {
-    const context = { window: {}, navigator: { storage }, setTimeout, clearTimeout };
+  for (const [storage, expected] of [
+    [{ persist: async () => true }, true],
+    [{ persist: async () => false }, false],
+    [undefined, false],
+  ]) {
+    const context = {
+      window: {},
+      navigator: { storage },
+      setTimeout,
+      clearTimeout,
+    };
     vm.runInNewContext(source, context);
     await context.window.BRStorage.ready;
     assert.equal(await context.window.BRStorage.requestPersistence(), expected);

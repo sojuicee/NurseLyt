@@ -14,7 +14,8 @@ const updated = {};
 for (const name of Object.keys(assets)) {
   assert(name.startsWith("./") && !name.includes(".."), "Invalid asset path");
   const bytes = fs.readFileSync(path.join(root, name));
-  updated[name] = "sha256-" + crypto.createHash("sha256").update(bytes).digest("base64");
+  updated[name] =
+    "sha256-" + crypto.createHash("sha256").update(bytes).digest("base64");
 }
 
 const revision = crypto
@@ -28,7 +29,12 @@ assert(assetPattern.test(source), "Missing ASSETS declaration");
 assert(revisionPattern.test(source), "Missing REVISION declaration");
 
 const next = source
-  .replace(assetPattern, () => `const ASSETS = ${JSON.stringify(updated, null, 2)};`)
+  .replace(
+    assetPattern,
+    () => `const ASSETS = ${JSON.stringify(updated, null, 2)};`,
+  )
   .replace(revisionPattern, () => `const REVISION = "${revision}";`);
 if (next !== source) fs.writeFileSync(worker, next, "utf8");
-console.log(`Built BoardReady V${release}: ${Object.keys(updated).length} assets, cache revision ${revision}.`);
+console.log(
+  `Built NurseLyt V${release}: ${Object.keys(updated).length} assets, cache revision ${revision}.`,
+);

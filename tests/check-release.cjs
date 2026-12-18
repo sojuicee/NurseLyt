@@ -13,6 +13,8 @@ const required = [
   "index.html",
   "css/styles.css",
   "data/content.js",
+  "data/topics.js",
+  "js/search.js",
   "js/storage.js",
   "js/boot.js",
   "js/app.js",
@@ -48,7 +50,11 @@ try {
   );
   assert.equal(
     revision,
-    crypto.createHash("sha256").update(JSON.stringify(assets)).digest("hex").slice(0, 16),
+    crypto
+      .createHash("sha256")
+      .update(JSON.stringify(assets))
+      .digest("hex")
+      .slice(0, 16),
     "Cache revision mismatch: run npm run build",
   );
   const html = read("index.html").toString();
@@ -66,16 +72,15 @@ try {
     "data/content.js",
     "js/storage.js",
     "js/boot.js",
+    "js/search.js",
+    "data/topics.js",
     "css/styles.css",
     "manifest.webmanifest",
   ]) {
     assert(html.includes("./" + file), "Missing HTML dependency: " + file);
   }
   for (const file of ["js/app.js", "js/pwa.js"]) {
-    assert(
-      boot.includes("./" + file),
-      "Missing boot dependency: " + file,
-    );
+    assert(boot.includes("./" + file), "Missing boot dependency: " + file);
   }
   for (const file of required
     .filter((f) => f.endsWith(".js"))
@@ -95,12 +100,39 @@ try {
   const ctx = { window: {} };
   vm.runInNewContext(read("data/content.js").toString(), ctx);
   const data = ctx.window.BOARDREADY_DATA;
+  vm.runInNewContext(read("data/topics.js").toString(), ctx);
+  const topics = ctx.window.NURSELYT_TOPICS;
+  assert.equal(topics.length, 626);
+  assert.equal(topics.filter((t) => t.inTracker).length, 479);
+  assert.equal(new Set(topics.map((t) => t.id)).size, topics.length);
+  const linked = topics.flatMap((t) => t.noteIds);
+  assert.deepEqual(
+    [...linked].sort(),
+    Array.from(data.notesdata, (n) => n.id).sort(),
+  );
+  assert.equal(topics.filter((t) => !t.noteIds.length).length, 1);
+  assert(
+    topics.some(
+      (t) => !t.noteIds.length && t.title === "Acute Phase Management",
+    ),
+  );
+  assert(
+    data.notesdata.some(
+      (n) =>
+        n.id === "NP4:31" &&
+        n.topic === "Diverticulitis: Acute Phase Management",
+    ),
+  );
+  for (const topic of topics) {
+    assert.match(topic.id, /^T[0-9]+$/);
+    assert(topic.np.length && topic.np.every((s) => /^NP[1-5]$/.test(s)));
+  }
   assert.equal(data.bankdata.length, 1096);
   assert.equal(data.notesdata.length, 635);
   assert.equal(data.catalogdata.length, 37);
   assert.equal(new Set(data.bankdata.map((q) => q.id)).size, 1096);
   console.log(
-    `PASS BoardReady V${release}: ${required.length} required assets, integrity, script syntax, manifest, 1,096 questions, 635 topics and 37 online sets.`,
+    `PASS NurseLyt V${release}: ${required.length} required assets, integrity, script syntax, manifest, 1,096 questions, 626 topics, 635 notes and 37 online sets.`,
   );
 } catch (error) {
   console.error(

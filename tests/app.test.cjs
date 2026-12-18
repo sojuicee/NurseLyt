@@ -14,15 +14,15 @@ const app = script("js/app.js");
 function reviewer(initial = {}) {
   const element = {
     dataset: {},
-    style: { setProperty() { } },
-    focus() { },
-    showModal() { },
+    style: { setProperty() {} },
+    focus() {},
+    showModal() {},
   };
   const context = vm.createContext({
     window: {
       BRStorage: { initial, available: true, save: () => true },
-      addEventListener() { },
-      scrollTo() { },
+      addEventListener() {},
+      scrollTo() {},
     },
     document: {
       body: element,
@@ -31,8 +31,8 @@ function reviewer(initial = {}) {
         ["#app", "header", "#dlg"].includes(name) ? element : null,
       querySelectorAll: () => [],
     },
-    requestAnimationFrame() { },
-    clearInterval() { },
+    requestAnimationFrame() {},
+    clearInterval() {},
   });
   data.runInContext(context);
   app.runInContext(context);
@@ -98,7 +98,11 @@ test("new drills use distinct choices without copied definitions or labels", () 
   assert.equal(conn.options[conn.answers[0]], "High aldosterone and low renin");
   assert.ok(conn.options.every((option) => !/conn/i.test(option)));
   for (const query of ["Conn’s", "Conn's", "Conns"]) {
-    assert.ok(run(`view.q = ${JSON.stringify(query)}; filtered().some(q => q.id === "Q0634")`));
+    assert.ok(
+      run(
+        `view.q = ${JSON.stringify(query)}; filtered().some(q => q.id === "Q0634")`,
+      ),
+    );
   }
 });
 
@@ -137,13 +141,16 @@ test("restore validates section scores and break position before replacing progr
     /unsupported attempt/,
   );
   assert.throws(
-    () => run(`validProgress({history: [], session: {
+    () =>
+      run(`validProgress({history: [], session: {
       title: "Exam", mode: "end", sections: [section], pos: 0, sec: 0, break: true
     }})`),
     /not valid/,
   );
   assert.equal(run("state.bookmarks.Q0001"), true);
-  const markup = run('sectionBreakdown({name: "NP1", right: "<b>", total: 1, percent: "bad"})');
+  const markup = run(
+    'sectionBreakdown({name: "NP1", right: "<b>", total: 1, percent: "bad"})',
+  );
   assert.match(markup, /&lt;b&gt;\/1 · 0%/);
   assert.doesNotMatch(markup, /bad|<b>/);
 });
@@ -206,13 +213,45 @@ test("new exam pools exclude warnings and retain expected exam lengths", () => {
       if (selector === '#setnum') return {value:'25'};
       return null;
     };`);
-  for (const [type, count] of Object.entries({ full: 500, mockfull: 500, subject: 100, exact: 80, custom: 25, rn85: 85, rn150: 150, rnsource: 0, drill: 25, smart: 25, quick: 25, due: 25 })) {
-    run(`state.session = null; setup.config = {type:${JSON.stringify(type)}, np:'NP1', title:'Test', ids:BANK.slice(0,100).map(q=>q.id)}; startConfigured()`);
-    assert.equal(run("state.session?.sections.flatMap(s=>s.items).length || 0"), count, type);
-    assert.ok(run("!state.session || state.session.sections.every(s=>s.items.every(i=>!map.get(i.id).warning))"), type);
-    if (type === 'rn85' || type === 'rn150') {
-      assert.equal(run('state.session.sections[0].items.filter(i=>i.unscored).length'), 15);
-      assert.equal(run('state.session.sections[0].items.filter(i=>map.get(i.id).kind === "NGN case").length'), 18);
+  for (const [type, count] of Object.entries({
+    full: 500,
+    mockfull: 500,
+    subject: 100,
+    exact: 80,
+    custom: 25,
+    rn85: 85,
+    rn150: 150,
+    rnsource: 0,
+    drill: 25,
+    smart: 25,
+    quick: 25,
+    due: 25,
+  })) {
+    run(
+      `state.session = null; setup.config = {type:${JSON.stringify(type)}, np:'NP1', title:'Test', ids:BANK.slice(0,100).map(q=>q.id)}; startConfigured()`,
+    );
+    assert.equal(
+      run("state.session?.sections.flatMap(s=>s.items).length || 0"),
+      count,
+      type,
+    );
+    assert.ok(
+      run(
+        "!state.session || state.session.sections.every(s=>s.items.every(i=>!map.get(i.id).warning))",
+      ),
+      type,
+    );
+    if (type === "rn85" || type === "rn150") {
+      assert.equal(
+        run("state.session.sections[0].items.filter(i=>i.unscored).length"),
+        15,
+      );
+      assert.equal(
+        run(
+          'state.session.sections[0].items.filter(i=>map.get(i.id).kind === "NGN case").length',
+        ),
+        18,
+      );
     }
   }
 });
@@ -223,28 +262,46 @@ test("flagged items in saved sessions become unscored without changing historica
     const record = {sections:[{items:[{...item}]}], total:1, right:1, percent:100};
     state.history = [record]; state.session = {sections:[{items:[item]}]};
     excludeFlaggedFromSession(state.session);`);
-  assert.equal(run('item.unscored'), true);
-  assert.equal(run('record.sections[0].items[0].unscored'), false);
-  assert.equal(run('record.percent'), 100);
-  assert.match(run('feedback(flagged,item)'), /Reference only/);
+  assert.equal(run("item.unscored"), true);
+  assert.equal(run("record.sections[0].items[0].unscored"), false);
+  assert.equal(run("record.percent"), 100);
+  assert.match(run("feedback(flagged,item)"), /Reference only/);
 });
 
 test("all built-in answer choices can shuffle and explicit fixedOrder is respected", () => {
   const run = reviewer();
   // Deterministic shuffle ensures this regression does not fail by chance.
-  run('Math.random = () => 0');
-  assert.equal(run('BANK.filter(q=>!q.fixedOrder && makeItem(q).order.every((v,i)=>v===i)).length'), 0);
-  assert.ok(run('makeItem({...BANK[0],fixedOrder:true}).order.every((v,i)=>v===i)'));
+  run("Math.random = () => 0");
+  assert.equal(
+    run(
+      "BANK.filter(q=>!q.fixedOrder && makeItem(q).order.every((v,i)=>v===i)).length",
+    ),
+    0,
+  );
+  assert.ok(
+    run("makeItem({...BANK[0],fixedOrder:true}).order.every((v,i)=>v===i)"),
+  );
 });
 
 test("filter counts, reference-only ethics items and incomplete notes", () => {
   const run = reviewer();
   assert.equal(run('filtered({...view,difficulty:"hard"}).length'), 0);
-  assert.equal(run('filtered({...view,kind:"ethics-source",np:"NCLEX"}).length'), 10);
-  assert.equal(run('filtered({...view,kind:"ethics-source",np:"NCLEX"}).filter(q=>!q.warning).length'), 0);
-  assert.equal(run('NOTES.filter(n=>!noteDefinition(n)).length'), 31);
+  assert.equal(
+    run('filtered({...view,kind:"ethics-source",np:"NCLEX"}).length'),
+    10,
+  );
+  assert.equal(
+    run(
+      'filtered({...view,kind:"ethics-source",np:"NCLEX"}).filter(q=>!q.warning).length',
+    ),
+    0,
+  );
+  assert.equal(run("NOTES.filter(n=>!noteDefinition(n)).length"), 31);
   assert.equal(run('noteDefinition({definition:""})'), "");
   assert.equal(run('noteDefinition({definition:"Pain."})'), "");
   assert.match(run('noteDefinition({definition:"Two words"})'), /Two words/);
-  assert.equal(run('paletteLabel({selected:[0],flag:true},0)'), "Question 1, answered, flagged");
+  assert.equal(
+    run("paletteLabel({selected:[0],flag:true},0)"),
+    "Question 1, answered, flagged",
+  );
 });

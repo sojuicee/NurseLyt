@@ -23,7 +23,7 @@
       detail +
       '</small></div><div class="flex">' +
       (!standalone()
-        ? '<button class="btn secondary" onclick="BRPWA.install()">Install BoardReady</button>'
+        ? '<button class="btn secondary" onclick="BRPWA.install()">Install NurseLyt</button>'
         : "") +
       '<button class="btn ghost" onclick="BRPWA.help()">App help</button></div></section>'
     );
@@ -48,11 +48,11 @@
       ? "Open this link in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if offered, then tap Add."
       : "Open this link in Chrome or another supported browser. Open the browser menu and choose Install app or Add to Home Screen if available.";
     document.getElementById("dialogbody").innerHTML =
-      "<h2>Use BoardReady like an app</h2><p>" +
+      "<h2>Use NurseLyt like an app</h2><p>" +
       instructions +
       "</p><p>Wait for “Ready for offline study” before going offline. External reference websites still need internet. Your study progress stays on this device. Save a backup in Settings before switching devices or clearing browser data.</p>" +
       (waiting
-        ? "<p><b>Update available:</b> finish your examination or save your progress, close all BoardReady windows, then reopen while online. The app will not force a reload.</p>"
+        ? "<p><b>Update available:</b> finish your examination or save your progress, close all NurseLyt windows, then reopen while online. The app will not force a reload.</p>"
         : "") +
       '<div class="flex"><button class="btn secondary" onclick="BRPWA.retry()">Check offline access</button><button class="btn" onclick="dlg.close()">Done</button></div>';
     openDialog();
@@ -95,7 +95,7 @@
     if (waiting) {
       set(
         "Update ready",
-        "Finish studying, close all BoardReady windows, then reopen online. No forced reload.",
+        "Finish studying, close all NurseLyt windows, then reopen online. No forced reload.",
         ready,
       );
       return;
@@ -104,7 +104,7 @@
     if (!worker) {
       set(
         "Preparing offline access",
-        "Keep BoardReady open until offline study is ready.",
+        "Keep NurseLyt open until offline study is ready.",
         false,
       );
       return;
@@ -127,7 +127,7 @@
         waiting = true;
         set(
           "Update ready",
-          "Finish studying, close all BoardReady windows, then reopen online.",
+          "Finish studying, close all NurseLyt windows, then reopen online.",
           ready,
         );
         return;
@@ -135,7 +135,7 @@
       if (e.data && e.data.release !== window.BRAppRelease) {
         set(
           "Update needed",
-          "Finish or save your study session, close BoardReady, then reopen online.",
+          "Finish or save your study session, close NurseLyt, then reopen online.",
           false,
         );
         return;
@@ -159,7 +159,7 @@
       clearTimeout(timer);
       set(
         "Offline access not confirmed",
-        "Use BoardReady online or reload to try again.",
+        "Use NurseLyt online or reload to try again.",
         false,
       );
     }
@@ -212,13 +212,13 @@
       );
     });
   window.addEventListener("online", function () {
-    if (registration) registration.update().catch(function () { });
+    if (registration) registration.update().catch(function () {});
     check();
   });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") {
       if (registration && navigator.onLine)
-        registration.update().catch(function () { });
+        registration.update().catch(function () {});
       check();
     }
   });

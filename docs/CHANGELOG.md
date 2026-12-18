@@ -1,3 +1,15 @@
+# NurseLyt v2.0.1
+
+- Replaced variable-width browser buttons with a responsive topic library. The same design works across seven presets and light or dark mode.
+- Added a direct Browse topics action, mastery progress, subject badges, first-letter and collection filters, a clear action, a reader with a return path and 24 entries per page.
+- Linked the short Acute Phase Management heading to the existing Diverticulitis note. Preserved all original note, topic and question IDs.
+- Improved ranking for full titles, common abbreviations and dotted initials. Separated opposite electrolyte terms. Prepared the search index in batches and cached up to 24 ranked searches in memory.
+- Updated the browser and release checks for the new interface and verified the in-place offline upgrade.
+
+# NurseLyt v2.0.0
+
+The supplied release introduced the NurseLyt brand, a shared topic library and offline keyword search on the BoardReady study bank.
+
 # V1.4.11 — Safety, Reliability & Quality Assurance
 
 - Protect study progress against stale-window writes with transactional checks and conflict handling (BR-01).

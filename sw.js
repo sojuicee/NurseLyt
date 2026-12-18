@@ -1,26 +1,32 @@
-/* BoardReady offline shell. Every release must have a new RELEASE and refreshed integrity hashes. */
-const RELEASE = "1.4.11";
+/* NurseLyt offline shell. Every release must have a new RELEASE and refreshed integrity hashes. */
+const RELEASE = "2.0.1";
 const PREFIX = "boardready:" + new URL(self.registration.scope).pathname + ":";
+// prettier-ignore
 const ASSETS = {
-  "./index.html": "sha256-qorBFPwbaDJ+343T43odGsyAY8SRUy9Dfk2KfOEGRa0=",
-  "./css/styles.css": "sha256-C6l2IkoZyfuQgY72umXJv02t1GJKmOsIDvfLINYNvIQ=",
-  "./data/content.js": "sha256-vgcQ7pC+oDQnzYZEB7WZlqT53J2NouUJj0MUfpgpy8E=",
-  "./js/storage.js": "sha256-e+tjPpiF0f+gRcG3CHuqFkOe2vP+HH6/oOW+3FFn3qM=",
-  "./js/boot.js": "sha256-VpAP6TSWHxPaJTqgbuVFVmfdVB35XUKHzji2pQpsuTo=",
-  "./js/app.js": "sha256-TZbYO6Y1jtBFPVgTo2WVJ3ZZILeHKqiWbQhyQjC0Av8=",
-  "./js/pwa.js": "sha256-Gn0ltvobQLzZPe4tSm96FiOjpPualdmQdsuij08zeUo=",
-  "./manifest.webmanifest": "sha256-onEjjTiNFGpweaedw6/Q1RmVfjbxPeowiIQgLhNAQTE=",
+  "./index.html": "sha256-zApoJG5r/EKb+MV4sAGjpE1QOzBEWm9rqIkmTMtmSDI=",
+  "./css/styles.css": "sha256-VnwB/9Hudk6d72XrHxHfgYa2MFviRJLxu1mINj8HIks=",
+  "./data/content.js": "sha256-Ep7NGilRY6AJYsqRBkao8ukqGrKXQhaq4fFXBCdSqEk=",
+  "./data/topics.js": "sha256-xB3nmqSuoHNMvPKBOPqhpuv0aWEnSzzgwmtEH4wMrYY=",
+  "./js/search.js": "sha256-YODtrSf2xXMSsrZq9k9uenkMClZI7MQawaD2HTHDI4k=",
+  "./js/storage.js": "sha256-DIiOI1+prENXd2lyVDF+YIXOWBDDhMzLT9O3HwfsreY=",
+  "./js/boot.js": "sha256-Owj4LeQXWdF6txMi+02dSlqbWgnfQhRMDts0oNPjA20=",
+  "./js/app.js": "sha256-ZzU9hct4hrL0BPa/7LHO33jEOGf3cKT0gWpOEQrjcBw=",
+  "./js/pwa.js": "sha256-g64tTX8fIqmjBKZDcigmBp+fa0jw4bo3J7c/e6YkqqA=",
+  "./manifest.webmanifest": "sha256-wb+ZyIopczQMoUMKnxNUloxLUyJSAFoOzGGPDJKE8WM=",
   "./assets/icons/icon-192.png": "sha256-l797cdqevTiSYyoXiyhFPG+79P2qX+GCm/72/MVqcEY=",
   "./assets/icons/icon-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8=",
   "./assets/icons/apple-touch-icon.png": "sha256-kpG+K31ht295/Qg8M8NXhg5LmarzYx8s2svbMAJRnYg=",
   "./assets/icons/maskable-512.png": "sha256-XjsYa5BnU+GgzOy0oJ45nRdz/1gf8InVGa2UXpbLUG8="
 };
-const REVISION = "2515de46814fc1e3";
+const REVISION = "ece946163c0449a0";
 const CACHE = PREFIX + RELEASE + ":" + REVISION;
 const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./index.html", SCOPE);
 const INTEGRITY = new Map(
-  Object.entries(ASSETS).map(([path, hash]) => [new URL(path, SCOPE).href, hash]),
+  Object.entries(ASSETS).map(([path, hash]) => [
+    new URL(path, SCOPE).href,
+    hash,
+  ]),
 );
 const URLS = [...INTEGRITY.keys()];
 function verifiedRequest(url) {
@@ -70,7 +76,7 @@ self.addEventListener("fetch", (event) => {
       try {
         await cache.put(key, response.clone());
       } catch (error) {
-        console.warn("BoardReady could not cache the repaired asset.", error);
+        console.warn("NurseLyt could not cache the repaired asset.", error);
       }
       return response;
     })(),

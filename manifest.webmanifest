@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "BoardReady Reviewer",
-  "short_name": "BoardReady",
+  "name": "NurseLyt Reviewer",
+  "short_name": "NurseLyt",
   "description": "Offline nursing review for PNLE, NCLEX and mock boards.",
   "start_url": "./",
   "scope": "./",

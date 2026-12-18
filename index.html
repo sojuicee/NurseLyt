@@ -7,10 +7,10 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#854124" />
-    <title>BoardReady | Reviewer 2026 - 2027</title>
+    <title>NurseLyt | Reviewer 2026 - 2027</title>
     <meta
       name="description"
-      content="BoardReady is an independent nursing study tool for PNLE, NCLEX-RN and mock board preparation, with practice questions, rationales and progress tracking."
+      content="NurseLyt is an independent nursing study tool for PNLE, NCLEX-RN and mock board preparation, with practice questions, rationales and progress tracking."
     />
     <link rel="stylesheet" href="./css/styles.css" />
     <link rel="preload" href="./js/app.js" as="script" />
@@ -26,53 +26,60 @@
     <header>
       <div class="top">
         <button class="brand" onclick="go('home')">
-          <span class="mark">✚</span
-          ><span>BoardReady<small>REVIEWER · 2026 - 2027</small></span>
+          <span class="mark">✚</span>
+          <span>
+            NurseLyt
+            <small>REVIEWER · 2026 - 2027</small>
+          </span>
         </button>
         <nav aria-label="Main navigation">
-          <button data-page="home" onclick="go('home')">Home</button
-          ><button data-page="review" onclick="go('review')">Study notes</button
-          ><button class="desktopnav" data-page="pnle" onclick="go('pnle')">
-            PNLE</button
-          ><button class="desktopnav" data-page="nclex" onclick="go('nclex')">
-            NCLEX</button
-          ><button class="desktopnav" data-page="mock" onclick="go('mock')">
-            Mock board</button
-          ><button data-page="bank" onclick="go('bank')">Questions</button
-          ><button data-page="history" onclick="go('history')">Progress</button>
+          <button data-page="home" onclick="go('home')">Home</button>
+          <button data-page="review" onclick="go('review')">Study notes</button>
+          <button class="desktopnav" data-page="pnle" onclick="go('pnle')">
+            PNLE
+          </button>
+          <button class="desktopnav" data-page="nclex" onclick="go('nclex')">
+            NCLEX
+          </button>
+          <button class="desktopnav" data-page="mock" onclick="go('mock')">
+            Mock board
+          </button>
+          <button data-page="bank" onclick="go('bank')">Questions</button>
+          <button data-page="history" onclick="go('history')">Progress</button>
           <button
             class="mobilenav"
             data-page="practice"
             onclick="go('practice')"
           >
-            Practice</button
-          ><button data-page="settings" onclick="go('settings')">
+            Practice
+          </button>
+          <button data-page="settings" onclick="go('settings')">
             Settings
           </button>
         </nav>
       </div>
     </header>
     <main id="app" tabindex="-1">
-      <noscript
-        ><div class="notice">
-          This interactive reviewer requires JavaScript. Open BoardReady in
-          Safari or Chrome with JavaScript enabled.
-        </div></noscript
-      >
-      <p class="muted" id="loading">Opening BoardReady…</p>
+      <noscript>
+        <div class="notice">
+          This interactive reviewer requires JavaScript. Open NurseLyt in Safari
+          or Chrome with JavaScript enabled.
+        </div>
+      </noscript>
+      <p class="muted" id="loading">Opening NurseLyt…</p>
     </main>
     <footer>
-      Created by @joshoucreates_ · BoardReady Reviewer · 2026 - 2027 · V1.4.11
+      Created by @joshoucreates_ · NurseLyt Reviewer · 2026–2027 · V2.0.1
     </footer>
     <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <button data-page="home" onclick="go('home')">Home</button
-      ><button data-page="review" onclick="go('review')">Study notes</button
-      ><button data-page="practice" onclick="go('practice')">Practice</button
-      ><button data-page="history" onclick="go('history')">Progress</button
-      ><button data-page="settings" onclick="go('settings')">Settings</button>
+      <button data-page="home" onclick="go('home')">Home</button>
+      <button data-page="review" onclick="go('review')">Study notes</button>
+      <button data-page="practice" onclick="go('practice')">Practice</button>
+      <button data-page="history" onclick="go('history')">Progress</button>
+      <button data-page="settings" onclick="go('settings')">Settings</button>
     </nav>
     <div id="toast" class="hidden" role="status"></div>
-    <dialog id="dlg" aria-label="BoardReady setup">
+    <dialog id="dlg" aria-label="NurseLyt setup">
       <div id="dialogbody"></div>
     </dialog>
 
@@ -81,7 +88,7 @@
         var el = document.getElementById("loading");
         if (!el) return;
         el.textContent =
-          "BoardReady could not open. Connect to the internet and try again. Your saved progress has not been cleared.";
+          "NurseLyt could not open. Connect to the internet and try again. Your saved progress has not been cleared.";
         if (!document.getElementById("retry-start")) {
           var b = document.createElement("button");
           b.id = "retry-start";
@@ -95,6 +102,8 @@
         }
       };
     </script>
+    <script defer src="./data/topics.js" onerror="BRStartFailure()"></script>
+    <script defer src="./js/search.js" onerror="BRStartFailure()"></script>
     <script defer src="./js/storage.js" onerror="BRStartFailure()"></script>
     <script defer src="./data/content.js" onerror="BRStartFailure()"></script>
     <script defer src="./js/boot.js" onerror="BRStartFailure()"></script>

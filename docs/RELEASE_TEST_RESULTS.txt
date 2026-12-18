@@ -1,17 +1,16 @@
-
-> boardready@1.4.11 release
+> nurselyt@2.0.1 release
 > npm run build && npm test
 
 
-> boardready@1.4.11 build
+> nurselyt@2.0.1 build
 > node scripts/build-release.cjs
 
-Built BoardReady V1.4.11: 12 assets, cache revision 266cbf0f99ea68a3.
+Built NurseLyt V2.0.1: 14 assets, cache revision ece946163c0449a0.
 
-> boardready@1.4.11 test
-> node tests/check-release.cjs && node tests/sw.test.cjs && node tests/content-lint.cjs && node --test tests/app.test.cjs tests/storage.test.cjs
+> nurselyt@2.0.1 test
+> node tests/check-release.cjs && node tests/sw.test.cjs && node tests/content-lint.cjs && node --test tests/app.test.cjs tests/storage.test.cjs tests/search.test.cjs
 
-PASS BoardReady V1.4.11: 12 required assets, integrity, script syntax, manifest, 1,096 questions, 635 topics and 37 online sets.
+PASS NurseLyt V2.0.1: 14 required assets, integrity, script syntax, manifest, 1,096 questions, 626 topics, 635 notes and 37 online sets.
 PASS simulated offline shell, data, readiness, external bypass
 PASS simulated missing and mismatched asset rejection, old cache retention, version activation
 PASS simulated missing cache detection and integrity-checked repair
@@ -97,145 +96,43 @@ PASS simulated missing cache detection and integrity-checked repair
   "errors": []
 }
 PASS structural content lint. This is not clinical or copyright verification.
-TAP version 13
-# Subtest: search defers indexing and handles restored questions with reused IDs
-ok 1 - search defers indexing and handles restored questions with reused IDs
-  ---
-  duration_ms: 75.779332
-  type: 'test'
-  ...
-# Subtest: history migration records the latest scored answer once
-ok 2 - history migration records the latest scored answer once
-  ---
-  duration_ms: 16.376465
-  type: 'test'
-  ...
-# Subtest: new drills use distinct choices without copied definitions or labels
-ok 3 - new drills use distinct choices without copied definitions or labels
-  ---
-  duration_ms: 48.618796
-  type: 'test'
-  ...
-# Subtest: a restored drill preserves old answers and updates unanswered questions
-ok 4 - a restored drill preserves old answers and updates unanswered questions
-  ---
-  duration_ms: 44.031816
-  type: 'test'
-  ...
-# Subtest: restore validates section scores and break position before replacing progress
-ok 5 - restore validates section scores and break position before replacing progress
-  ---
-  duration_ms: 16.667794
-  type: 'test'
-  ...
-# Subtest: appearance reset saves once and retains the daily goal
-ok 6 - appearance reset saves once and retains the daily goal
-  ---
-  duration_ms: 16.419038
-  type: 'test'
-  ...
-# Subtest: the last NCLEX response stays editable on cancel and rejects late changes
-ok 7 - the last NCLEX response stays editable on cancel and rejects late changes
-  ---
-  duration_ms: 18.989148
-  type: 'test'
-  ...
-# Subtest: storage starts even if both browser storage APIs are denied
-ok 8 - storage starts even if both browser storage APIs are denied
-  ---
-  duration_ms: 2.523733
-  type: 'test'
-  ...
-# Subtest: new exam pools exclude warnings and retain expected exam lengths
-ok 9 - new exam pools exclude warnings and retain expected exam lengths
-  ---
-  duration_ms: 34.811115
-  type: 'test'
-  ...
-# Subtest: flagged items in saved sessions become unscored without changing historical records
-ok 10 - flagged items in saved sessions become unscored without changing historical records
-  ---
-  duration_ms: 33.848034
-  type: 'test'
-  ...
-# Subtest: all built-in answer choices can shuffle and explicit fixedOrder is respected
-ok 11 - all built-in answer choices can shuffle and explicit fixedOrder is respected
-  ---
-  duration_ms: 25.319566
-  type: 'test'
-  ...
-# Subtest: filter counts, reference-only ethics items and incomplete notes
-ok 12 - filter counts, reference-only ethics items and incomplete notes
-  ---
-  duration_ms: 33.281629
-  type: 'test'
-  ...
-# Subtest: BR-01 rejects a sequential stale save {"idb":true,"local":true,"locks":false}
-ok 13 - BR-01 rejects a sequential stale save {"idb":true,"local":true,"locks":false}
-  ---
-  duration_ms: 7.521784
-  type: 'test'
-  ...
-# Subtest: BR-01 rejects a sequential stale save {"idb":true,"local":false,"locks":false}
-ok 14 - BR-01 rejects a sequential stale save {"idb":true,"local":false,"locks":false}
-  ---
-  duration_ms: 1.983476
-  type: 'test'
-  ...
-# Subtest: BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":true}
-ok 15 - BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":true}
-  ---
-  duration_ms: 1.890118
-  type: 'test'
-  ...
-# Subtest: BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":false}
-ok 16 - BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":false}
-  ---
-  duration_ms: 2.243469
-  type: 'test'
-  ...
-# Subtest: BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":false}
-ok 17 - BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":false}
-  ---
-  duration_ms: 2.936211
-  type: 'test'
-  ...
-# Subtest: BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":false,"locks":false}
-ok 18 - BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":false,"locks":false}
-  ---
-  duration_ms: 2.196359
-  type: 'test'
-  ...
-# Subtest: BR-01 competing writes cannot overwrite the first committed save {"idb":false,"local":true,"locks":true}
-ok 19 - BR-01 competing writes cannot overwrite the first committed save {"idb":false,"local":true,"locks":true}
-  ---
-  duration_ms: 1.210636
-  type: 'test'
-  ...
-# Subtest: BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":true}
-ok 20 - BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":true}
-  ---
-  duration_ms: 2.410926
-  type: 'test'
-  ...
-# Subtest: rapid writes within one window remain ordered and reopen correctly
-ok 21 - rapid writes within one window remain ordered and reopen correctly
-  ---
-  duration_ms: 1.817811
-  type: 'test'
-  ...
-# Subtest: BR-12 requests persistence and handles denial or unsupported API
-ok 22 - BR-12 requests persistence and handles denial or unsupported API
-  ---
-  duration_ms: 1.990957
-  type: 'test'
-  ...
-1..22
-# tests 22
-# suites 0
-# pass 22
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 449.944338
+✔ search defers indexing and handles restored questions with reused IDs (90.601846ms)
+✔ history migration records the latest scored answer once (19.088033ms)
+✔ new drills use distinct choices without copied definitions or labels (44.690102ms)
+✔ a restored drill preserves old answers and updates unanswered questions (36.502095ms)
+✔ restore validates section scores and break position before replacing progress (21.359033ms)
+✔ appearance reset saves once and retains the daily goal (16.18657ms)
+✔ the last NCLEX response stays editable on cancel and rejects late changes (24.377671ms)
+✔ storage starts even if both browser storage APIs are denied (3.074599ms)
+✔ new exam pools exclude warnings and retain expected exam lengths (47.966635ms)
+✔ flagged items in saved sessions become unscored without changing historical records (17.911879ms)
+✔ all built-in answer choices can shuffle and explicit fixedOrder is respected (19.873396ms)
+✔ filter counts, reference-only ethics items and incomplete notes (33.204701ms)
+✔ empty or punctuation-only query returns nothing (1.6217ms)
+✔ medical abbreviations find the full topic (107.565256ms)
+✔ lay terms and synonyms find clinical topics (22.472287ms)
+✔ spelling mistakes are tolerated (57.857051ms)
+✔ multi-keyword queries rank notes covering more concepts first (6.18287ms)
+✔ related keywords reach notes through their content, not just titles (6.792767ms)
+✔ concepts report the understood medical meaning (0.255367ms)
+✔ exact terms and dotted abbreviations lead the ranked results (6.371864ms)
+✔ opposite electrolyte terms do not expand into one another (0.811363ms)
+✔ cache changes with the note source and results cannot mutate the cached rank (96.484483ms)
+✔ BR-01 rejects a sequential stale save {"idb":true,"local":true,"locks":false} (7.985056ms)
+✔ BR-01 rejects a sequential stale save {"idb":true,"local":false,"locks":false} (4.181949ms)
+✔ BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":true} (2.718297ms)
+✔ BR-01 rejects a sequential stale save {"idb":false,"local":true,"locks":false} (1.688317ms)
+✔ BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":false} (2.645942ms)
+✔ BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":false,"locks":false} (2.613931ms)
+✔ BR-01 competing writes cannot overwrite the first committed save {"idb":false,"local":true,"locks":true} (1.829544ms)
+✔ BR-01 competing writes cannot overwrite the first committed save {"idb":true,"local":true,"locks":true} (2.797693ms)
+✔ rapid writes within one window remain ordered and reopen correctly (2.639908ms)
+✔ BR-12 requests persistence and handles denial or unsupported API (2.685351ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 520.437976
